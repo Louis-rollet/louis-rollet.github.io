@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import SEO from '@components/SEO.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import Lightbox from '@components/Lightbox.astro';
 import type { ThemeId } from '@lib/themes';
 import { THEMES } from '@lib/themes';
 
@@ -55,6 +56,7 @@ const themeMeta = THEMES[theme];
       <slot />
     </main>
     <Footer />
+    <Lightbox />
     <script>
       // ClientRouter swaps <html> attributes from the incoming page, but make
       // the theme explicit so the swap can never leave a stale world behind.

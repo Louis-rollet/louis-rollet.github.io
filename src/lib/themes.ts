@@ -126,7 +126,12 @@ export function getProjectTheme(slug: string): ThemeMeta {
 
 /** Org logos available in assets (others render a monogram). */
 export const ORG_LOGO: Record<string, string> = {
+  coxidev: 'icons/coxidev/logo',
+  epitech: 'icons/epitech/logo',
+  geomatys: 'icons/geomatys/logo',
+  klesia: 'icons/klesia/logo',
   ninesliced: 'icons/modding/modding/ninesliced-modding-mascot',
+  tsinghua: 'icons/tsinghua/logo',
 };
 
 /** Experience / education id → org accent handled via [data-org] in orgs.css. */

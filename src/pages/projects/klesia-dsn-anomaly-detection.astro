@@ -2,29 +2,46 @@
 import ProjectLayout from '@layouts/ProjectLayout.astro';
 
 /**
- * Decorative neural network: 4-5-5-3 layers as an SVG whose edges draw
- * themselves on scroll. Geometry is generated at build time.
+ * Two build-time-generated SVG diagrams, animated on scroll:
+ * 1. Feature hunt: raw DSN data explored with several ML methods (KNN,
+ *    decision trees, statistical analysis) converging on selected features.
+ * 2. The final PyTorch network those features feed.
  */
+
+// ---- diagram 1: method exploration ----
+const EX_W = 900;
+const EX_H = 560;
+const dataBox = { x: 60, y: 230, w: 130, h: 100 };
+const methods = [
+  { x: 430, y: 95, label: 'KNN', sub: 'neighborhood structure' },
+  { x: 430, y: 275, label: 'Decision trees', sub: 'feature splits' },
+  { x: 430, y: 455, label: 'Statistics', sub: 'distributions & correlation' },
+];
+const featureBox = { x: 740, y: 275 };
+
+const flow = (x1: number, y1: number, x2: number, y2: number) =>
+  `M ${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2} ${y2}`;
+
+// ---- diagram 2: the final network ----
 const layers = [4, 5, 5, 3];
 const W = 760;
 const H = 380;
 const layerX = (i: number) => 80 + (i * (W - 160)) / (layers.length - 1);
 const nodeY = (count: number, j: number) => (H * (j + 1)) / (count + 1);
 
-const nodes = layers.flatMap((count, i) =>
+const nnNodes = layers.flatMap((count, i) =>
   Array.from({ length: count }, (_, j) => ({
     x: layerX(i),
     y: nodeY(count, j),
-    layer: i,
     anomaly: i === layers.length - 1 && j === 0,
   }))
 );
 
-const edges: { x1: number; y1: number; x2: number; y2: number; hot: boolean }[] = [];
+const nnEdges: { x1: number; y1: number; x2: number; y2: number; hot: boolean }[] = [];
 for (let i = 0; i < layers.length - 1; i++) {
   for (let a = 0; a < layers[i]!; a++) {
     for (let b = 0; b < layers[i + 1]!; b++) {
-      edges.push({
+      nnEdges.push({
         x1: layerX(i),
         y1: nodeY(layers[i]!, a),
         x2: layerX(i + 1),
@@ -34,22 +51,180 @@ for (let i = 0; i < layers.length - 1; i++) {
     }
   }
 }
+
+// scatter dots for the KNN glyph
+const knnDots = [
+  [-28, -6], [-16, 10], [-20, -18], [-2, -14], [6, 8], [18, -4], [26, 12], [12, 22], [-8, 24],
+] as const;
 ---
 
 <ProjectLayout slug="klesia-dsn-anomaly-detection">
-  <section aria-label="Neural network">
-    <h2>From raw DSN to red flags</h2>
+  <section aria-label="Feature exploration">
+    <h2>Hunting for the right features</h2>
     <p class="hint">
-      Company payroll declarations (DSN) go in; anomaly probabilities come
-      out. The network below draws itself the way the project came together -
-      data first, layers next, alerts last. (Illustrative - the real data is
-      confidential.)
+      DSN payroll declarations have hundreds of candidate signals, most of them
+      noise. Before building the final model I explored the data with several
+      methods - KNN for neighborhood structure, decision trees for split
+      importance, classical statistics for distributions - and kept only the
+      features that consistently carried signal. (Diagrams are illustrative -
+      the real data is confidential.)
     </p>
 
-    <figure class="nn-figure">
+    <figure class="diagram">
+      <svg
+        viewBox={`0 0 ${EX_W} ${EX_H}`}
+        role="img"
+        aria-label="Raw DSN data explored with KNN, decision trees and statistics, converging on selected features"
+      >
+        {/* flows: data → methods → features */}
+        {
+          methods.map((method) => (
+            <>
+              <path
+                class="edge"
+                d={flow(dataBox.x + dataBox.w, dataBox.y + dataBox.h / 2, method.x - 75, method.y)}
+                pathLength="1"
+                data-scrub="draw"
+              />
+              <path
+                class="edge edge-out"
+                d={flow(method.x + 75, method.y, featureBox.x - 70, featureBox.y)}
+                pathLength="1"
+                data-scrub="draw"
+              />
+            </>
+          ))
+        }
+
+        {/* raw data block */}
+        <g data-pulse class="block">
+          <rect x={dataBox.x} y={dataBox.y} width={dataBox.w} height={dataBox.h} rx="10" class="box"></rect>
+          {[0, 1, 2, 3].map((row) => (
+            <rect
+              x={dataBox.x + 14}
+              y={dataBox.y + 16 + row * 20}
+              width={dataBox.w - 28 - (row % 2) * 24}
+              height="8"
+              rx="4"
+              class="data-row"
+            />
+          ))}
+          <text x={dataBox.x + dataBox.w / 2} y={dataBox.y - 14} class="label">Raw DSN data</text>
+        </g>
+
+        {/* KNN glyph */}
+        <g data-pulse class="block">
+          <circle cx={methods[0]!.x} cy={methods[0]!.y} r="58" class="halo"></circle>
+          {knnDots.map(([dx, dy]) => (
+            <circle cx={methods[0]!.x + dx} cy={methods[0]!.y + dy} r="4" class="knn-dot" />
+          ))}
+          <circle cx={methods[0]!.x - 2} cy={methods[0]!.y + 2} r="6" class="knn-query"></circle>
+          <circle cx={methods[0]!.x - 2} cy={methods[0]!.y + 2} r="22" class="knn-radius"></circle>
+          <text x={methods[0]!.x} y={methods[0]!.y - 72} class="label">{methods[0]!.label}</text>
+          <text x={methods[0]!.x} y={methods[0]!.y + 84} class="sublabel">{methods[0]!.sub}</text>
+        </g>
+
+        {/* decision tree glyph */}
+        <g data-pulse class="block">
+          <circle cx={methods[1]!.x} cy={methods[1]!.y} r="58" class="halo"></circle>
+          {
+            (
+              [
+                [0, -28, -22, 0],
+                [0, -28, 22, 0],
+                [-22, 0, -34, 26],
+                [-22, 0, -10, 26],
+                [22, 0, 10, 26],
+                [22, 0, 34, 26],
+              ] as const
+            ).map(([x1, y1, x2, y2]) => (
+              <line
+                x1={methods[1]!.x + x1}
+                y1={methods[1]!.y + y1}
+                x2={methods[1]!.x + x2}
+                y2={methods[1]!.y + y2}
+                class="tree-edge"
+              />
+            ))
+          }
+          {
+            (
+              [
+                [0, -28, true],
+                [-22, 0, false],
+                [22, 0, false],
+                [-34, 26, false],
+                [-10, 26, false],
+                [10, 26, false],
+                [34, 26, false],
+              ] as const
+            ).map(([dx, dy, root]) => (
+              <circle
+                cx={methods[1]!.x + dx}
+                cy={methods[1]!.y + dy}
+                r={root ? 7 : 5}
+                class:list={['tree-node', { 'tree-root': root }]}
+              />
+            ))
+          }
+          <text x={methods[1]!.x} y={methods[1]!.y - 72} class="label">{methods[1]!.label}</text>
+          <text x={methods[1]!.x} y={methods[1]!.y + 84} class="sublabel">{methods[1]!.sub}</text>
+        </g>
+
+        {/* statistics glyph */}
+        <g data-pulse class="block">
+          <circle cx={methods[2]!.x} cy={methods[2]!.y} r="58" class="halo"></circle>
+          {
+            ([
+              [-30, 18],
+              [-12, 34],
+              [6, 26],
+              [24, 42],
+            ] as const).map(([dx, height]) => (
+              <rect
+                x={methods[2]!.x + dx}
+                y={methods[2]!.y + 28 - height}
+                width="12"
+                height={height}
+                rx="3"
+                class="bar"
+              />
+            ))
+          }
+          <text x={methods[2]!.x} y={methods[2]!.y - 72} class="label">{methods[2]!.label}</text>
+          <text x={methods[2]!.x} y={methods[2]!.y + 84} class="sublabel">{methods[2]!.sub}</text>
+        </g>
+
+        {/* selected features */}
+        <g data-pulse class="block">
+          {[0, 1, 2].map((row) => (
+            <rect
+              x={featureBox.x - 60}
+              y={featureBox.y - 40 + row * 28}
+              width="120"
+              height="20"
+              rx="10"
+              class="feature-chip"
+            />
+          ))}
+          <text x={featureBox.x} y={featureBox.y - 58} class="label">Selected features</text>
+          <text x={featureBox.x} y={featureBox.y + 52} class="sublabel">→ into the network below</text>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <section aria-label="Neural network">
+    <h2>The model those features feed</h2>
+    <p class="hint">
+      The surviving features train a PyTorch network on Azure ML, benchmarked
+      against Klesia's existing rule-based detector.
+    </p>
+
+    <figure class="diagram">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Neural network diagram with an anomaly output highlighted">
         {
-          edges.map((edge) => (
+          nnEdges.map((edge) => (
             <path
               d={`M${edge.x1} ${edge.y1} C ${(edge.x1 + edge.x2) / 2} ${edge.y1}, ${(edge.x1 + edge.x2) / 2} ${edge.y2}, ${edge.x2} ${edge.y2}`}
               pathLength="1"
@@ -59,7 +234,7 @@ for (let i = 0; i < layers.length - 1; i++) {
           ))
         }
         {
-          nodes.map((node) => (
+          nnNodes.map((node) => (
             <circle
               cx={node.x}
               cy={node.y}
@@ -71,7 +246,7 @@ for (let i = 0; i < layers.length - 1; i++) {
         }
       </svg>
       <figcaption>
-        <span class="legend"><span class="dot dot-in"></span> DSN features</span>
+        <span class="legend"><span class="dot dot-in"></span> selected features</span>
         <span class="legend"><span class="dot dot-hidden"></span> hidden layers (PyTorch)</span>
         <span class="legend"><span class="dot dot-anomaly"></span> anomaly alert</span>
       </figcaption>
@@ -87,11 +262,11 @@ for (let i = 0; i < layers.length - 1; i++) {
       </li>
       <li data-scrub="rise">
         <span class="step-n">02</span>
-        <div><strong>Clean</strong><p>Turn messy DSN declarations into modelling datasets (SAS + Python).</p></div>
+        <div><strong>Explore</strong><p>Probe the cleaned DSN data with KNN, decision trees and statistical analysis to find features that carry signal.</p></div>
       </li>
       <li data-scrub="rise">
         <span class="step-n">03</span>
-        <div><strong>Train</strong><p>PyTorch neural networks on Azure ML experiments.</p></div>
+        <div><strong>Train</strong><p>PyTorch networks on Azure ML, iterating on the selected feature set.</p></div>
       </li>
       <li data-scrub="rise">
         <span class="step-n">04</span>
@@ -109,11 +284,11 @@ for (let i = 0; i < layers.length - 1; i++) {
 
   .hint {
     color: var(--text-muted);
-    max-width: 46rem;
+    max-width: 48rem;
     margin-bottom: var(--space-l);
   }
 
-  .nn-figure {
+  .diagram {
     margin: 0;
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -127,10 +302,16 @@ for (let i = 0; i < layers.length - 1; i++) {
     height: auto;
   }
 
+  /* shared */
   .edge {
     fill: none;
-    stroke: color-mix(in srgb, var(--accent) 28%, transparent);
-    stroke-width: 1;
+    stroke: color-mix(in srgb, var(--accent) 30%, transparent);
+    stroke-width: 1.6;
+  }
+
+  .edge-out {
+    stroke: color-mix(in srgb, var(--accent) 55%, transparent);
+    stroke-width: 2;
   }
 
   .edge.hot {
@@ -138,6 +319,103 @@ for (let i = 0; i < layers.length - 1; i++) {
     stroke-width: 1.6;
   }
 
+  .label {
+    fill: var(--text);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  .sublabel {
+    fill: var(--text-muted);
+    font-size: 13px;
+    text-anchor: middle;
+  }
+
+  .halo {
+    fill: color-mix(in srgb, var(--accent) 7%, transparent);
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  /* data block */
+  .box {
+    fill: color-mix(in srgb, var(--accent) 10%, transparent);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .data-row {
+    fill: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  /* KNN */
+  .knn-dot {
+    fill: color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+
+  .knn-query {
+    fill: var(--accent-2);
+  }
+
+  .knn-radius {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+
+  /* tree */
+  .tree-edge {
+    stroke: color-mix(in srgb, var(--accent) 60%, transparent);
+    stroke-width: 1.5;
+  }
+
+  .tree-node {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.8;
+  }
+
+  .tree-root {
+    fill: var(--accent);
+  }
+
+  /* stats */
+  .bar {
+    fill: color-mix(in srgb, var(--accent) 60%, transparent);
+    stroke: var(--accent);
+    stroke-width: 1;
+  }
+
+  /* features */
+  .feature-chip {
+    fill: color-mix(in srgb, var(--accent-2) 16%, transparent);
+    stroke: var(--accent-2);
+    stroke-width: 1.5;
+  }
+
+  /* glyph entrance: pop once the route reaches them */
+  .block {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .block {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .block.is-pulsing {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* final network */
   .node {
     fill: var(--bg);
     stroke: var(--accent);
@@ -149,7 +427,6 @@ for (let i = 0; i < layers.length - 1; i++) {
     fill: color-mix(in srgb, var(--accent-2) 25%, var(--bg));
   }
 
-  /* pulse once arrived (class set by scroll-effects) */
   .node.is-pulsing {
     animation: node-pulse 2.6s ease-in-out infinite;
   }

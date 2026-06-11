@@ -29,7 +29,7 @@ const rows = nodes.map((node, index) => {
 });
 ---
 
-<section class="journey" id="journey" aria-labelledby="journey-title" data-route>
+<section class="journey" id="journey" aria-labelledby="journey-title">
   <div class="container">
     <header class="journey-head">
       <h2 id="journey-title">The journey</h2>
@@ -39,7 +39,20 @@ const rows = nodes.map((node, index) => {
       </p>
     </header>
 
-    <ol class="route-list">
+    <ol class="route-list" data-route>
+      {/* runtime route: one continuous path through every pin, drawn with scroll */}
+      <svg class="route-layer" data-route-layer aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <mask data-route-mask maskUnits="userSpaceOnUse">
+            <path data-route-maskpath fill="none" stroke="#fff" stroke-width="20"></path>
+          </mask>
+        </defs>
+        <path class="dyn-ghost" data-route-ghost fill="none"></path>
+        <path class="dyn-bright" data-route-bright fill="none"></path>
+      </svg>
+      <span class="traveler" data-route-traveler aria-hidden="true">
+        <span class="traveler-dot"></span>
+      </span>
       {
         rows.map(({ node, era, x, prevX, index }) => (
           <li
@@ -54,7 +67,7 @@ const rows = nodes.map((node, index) => {
                   {era}
                 </p>
               )}
-              <span class="pin" style={`left: ${x}%`} aria-hidden="true" />
+              <span class="pin" data-route-pin style={`left: ${x}%`} aria-hidden="true" />
             </div>
             <div class="content" data-route-node>
               {node.kind === 'teaser' ? (
@@ -68,7 +81,7 @@ const rows = nodes.map((node, index) => {
       }
     </ol>
 
-    <p class="road-ahead" data-route-node>
+    <p class="road-ahead" data-scrub="rise">
       <span aria-hidden="true">···</span> next stop: EPITECH graduation, 2027
     </p>
   </div>
@@ -98,6 +111,91 @@ const rows = nodes.map((node, index) => {
     list-style: none;
     margin: 0;
     padding: 0;
+    position: relative;
+  }
+
+  /* ---- dynamic route layer (shown once JS arms the container) ---- */
+  .route-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    display: none;
+  }
+
+  .route-list.js-anim .route-layer {
+    display: block;
+  }
+
+  /* static fallback curves disappear when the dynamic route takes over */
+  .route-list.js-anim .path-zone :global(.connector) {
+    display: none;
+  }
+
+  .dyn-ghost {
+    stroke: color-mix(in srgb, var(--ink) 20%, transparent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 13;
+  }
+
+  .dyn-bright {
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 13;
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 45%, transparent));
+  }
+
+  /* the marker that rides the route as you scroll */
+  .traveler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: none;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .route-list.js-anim .traveler {
+    display: block;
+  }
+
+  .traveler-dot {
+    position: absolute;
+    top: -11px;
+    left: -11px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3.5px solid var(--bg);
+    box-shadow:
+      0 0 0 2.5px var(--accent),
+      0 0 16px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+
+  .traveler-dot::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    animation: traveler-ring 1.8s ease-out infinite;
+  }
+
+  @keyframes traveler-ring {
+    0% {
+      transform: scale(0.5);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
   }
 
   .row {
@@ -190,13 +288,13 @@ const rows = nodes.map((node, index) => {
   }
 
   /* arrival animations (only when .js-anim is set by journey.ts) */
-  .journey.js-anim .content {
+  .route-list.js-anim .content {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.5s ease, transform 0.5s ease;
   }
 
-  .journey.js-anim .content.is-arrived {
+  .route-list.js-anim .content.is-arrived {
     opacity: 1;
     transform: translateY(0);
   }

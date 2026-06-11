@@ -32,7 +32,12 @@ const related = (experience.relatedProjectIds ?? [])
       <div class="org-mark" aria-hidden="true">
         {
           orgLogo ? (
-            <img src={orgLogo.src} alt="" width="64" height="64" />
+            <img
+              src={orgLogo.src}
+              alt=""
+              width={orgLogo.width ?? 64}
+              height={orgLogo.height ?? 64}
+            />
           ) : (
             <span class="org-monogram">{experience.organization[0]}</span>
           )
@@ -135,12 +140,17 @@ const related = (experience.relatedProjectIds ?? [])
   }
 
   .org-mark {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 64px;
     flex-shrink: 0;
   }
 
   .org-mark img {
-    width: 64px;
-    height: 64px;
+    width: auto;
+    max-width: 88px;
+    max-height: 64px;
     object-fit: contain;
   }
 

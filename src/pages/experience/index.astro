@@ -26,7 +26,13 @@ const experience = getExperience();
             <a class="card org-page" data-org={org} href={`/experience/${entry.id}/`}>
               <span class="org-mark" aria-hidden="true">
                 {logo ? (
-                  <img src={logo.src} alt="" width="52" height="52" />
+                  <img
+                    src={logo.src}
+                    alt=""
+                    width={logo.width ?? 52}
+                    height={logo.height ?? 52}
+                    loading="lazy"
+                  />
                 ) : (
                   <span class="org-monogram">{entry.organization[0]}</span>
                 )}
@@ -88,9 +94,18 @@ const experience = getExperience();
     transform: translate(-2px, -3px);
   }
 
-  .org-mark img {
-    width: 52px;
+  .org-mark {
+    display: grid;
+    place-items: center;
+    width: 72px;
     height: 52px;
+    flex-shrink: 0;
+  }
+
+  .org-mark img {
+    width: auto;
+    max-width: 72px;
+    max-height: 52px;
     object-fit: contain;
   }
 

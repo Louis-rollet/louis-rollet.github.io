@@ -2,7 +2,8 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
 import { getEducation, formatRange } from '@lib/portfolio';
-import { ORG_OF } from '@lib/themes';
+import { ORG_OF, ORG_LOGO } from '@lib/themes';
+import { getImage } from '@lib/assets';
 
 export function getStaticPaths() {
   return getEducation().map((education) => ({
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 
 const { education } = Astro.props;
 const org = ORG_OF[education.id];
+const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
 ---
 
 <BaseLayout
@@ -22,7 +24,20 @@ const org = ORG_OF[education.id];
 >
   <article class="container org-page" data-org={org}>
     <header class="edu-hero">
-      <span class="org-monogram" aria-hidden="true">{education.institution[0]}</span>
+      <div class="org-mark" aria-hidden="true">
+        {
+          orgLogo ? (
+            <img
+              src={orgLogo.src}
+              alt=""
+              width={orgLogo.width ?? 64}
+              height={orgLogo.height ?? 64}
+            />
+          ) : (
+            <span class="org-monogram">{education.institution[0]}</span>
+          )
+        }
+      </div>
       <div>
         <p class="kind">{education.type}</p>
         <h1>{education.institution}</h1>
@@ -93,12 +108,26 @@ const org = ORG_OF[education.id];
     margin-bottom: var(--space-xl);
   }
 
+  .org-mark {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+
+  .org-mark img {
+    width: auto;
+    max-width: 88px;
+    max-height: 64px;
+    object-fit: contain;
+  }
+
   .org-monogram {
     display: grid;
     place-items: center;
     width: 64px;
     height: 64px;
-    flex-shrink: 0;
     border-radius: var(--radius);
     background: var(--accent);
     color: var(--on-accent);

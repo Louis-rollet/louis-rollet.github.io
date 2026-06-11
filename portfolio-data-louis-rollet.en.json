@@ -1192,7 +1192,7 @@
       "status": "released",
       "startDate": "2026",
       "endDate": null,
-      "teamSize": "Core maintainers plus contributors",
+      "teamSize": "2 maintainers plus around 3 contributors",
       "role": "Original idea owner / core developer / maintainer",
       "shortDescription": "A Hytale map improvement mod built around persistent exploration: explored areas remain saved, caves can be mapped, waypoints are easier to manage, and the map becomes more useful for long-term play.",
       "longDescription": "BetterMap is a quality-of-life Hytale mod designed to solve the problem of the default map forgetting explored areas. It records visited map data across sessions, adds cave visualization, improves waypoint workflows, provides admin configuration, supports linked/shared exploration, and includes performance strategies for chunk loading and map quality settings.",

@@ -2,6 +2,7 @@
 import { getHomepage, getOwner } from '@lib/portfolio';
 import { getImage } from '@lib/assets';
 import { HERO_WORLDS, HERO_PLACES } from '@lib/curation';
+import { ORG_LOGO } from '@lib/themes';
 import Splash from '@components/Splash.astro';
 
 const { hero } = getHomepage();
@@ -72,12 +73,19 @@ const metricAccents = ['#e8702a', '#7c4dbe', '#3b5dc9', '#1f8a5f'];
         <ul>
           {
             HERO_PLACES.map((place) => {
-              const logo = place.logoKey ? getImage(place.logoKey) : undefined;
+              const logoKey = place.logoKey ?? (place.org ? ORG_LOGO[place.org] : undefined);
+              const logo = logoKey ? getImage(logoKey) : undefined;
               return (
                 <li>
                   <a href={place.href} data-org={place.org} class="place-badge">
                     {logo ? (
-                      <img src={logo.src} alt="" width="20" height="20" loading="eager" />
+                      <img
+                        src={logo.src}
+                        alt=""
+                        width={logo.width ?? 20}
+                        height={logo.height ?? 20}
+                        loading="eager"
+                      />
                     ) : (
                       <span class="monogram" aria-hidden="true">
                         {place.label[0]}
@@ -346,9 +354,11 @@ const metricAccents = ['#e8702a', '#7c4dbe', '#3b5dc9', '#1f8a5f'];
   }
 
   .place-badge img {
-    width: 20px;
+    width: auto;
+    max-width: 42px;
     height: 20px;
     object-fit: contain;
+    flex-shrink: 0;
   }
 
   .monogram {

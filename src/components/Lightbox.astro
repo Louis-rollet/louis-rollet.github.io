@@ -1,0 +1,125 @@
+---
+/**
+ * Global image lightbox. Any content image (inside a <figure> or gallery)
+ * opens enlarged in a native <dialog> with its caption; close with the X,
+ * Esc, or by clicking the backdrop. Images inside links, viewers or videos
+ * are left alone.
+ */
+---
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button type="button" class="lb-close" aria-label="Close image viewer">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M5 5l14 14M19 5 5 19"></path>
+    </svg>
+  </button>
+  <figure>
+    <img id="lb-img" src="" alt="" />
+    <figcaption id="lb-caption"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  function isEnlargeable(img: HTMLImageElement): boolean {
+    if (img.closest('a, button, .lite-yt, .map-viewer, .mv, [data-no-lightbox], .lightbox')) {
+      return false;
+    }
+    // only content imagery: figures, galleries, screenshot grids
+    return Boolean(img.closest('figure, .gallery, .shots, .screen'));
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+    if (!dialog) return;
+
+    // close interactions
+    if (dialog.open) {
+      if (target.closest('.lb-close') || target === dialog) dialog.close();
+      return;
+    }
+
+    const img = target.closest('img');
+    if (!img || !isEnlargeable(img)) return;
+
+    const big = document.getElementById('lb-img') as HTMLImageElement;
+    const caption = document.getElementById('lb-caption')!;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    big.className = img.classList.contains('pixelated') ? 'pixelated' : '';
+
+    const figcaption = img.closest('figure')?.querySelector('figcaption');
+    caption.textContent = figcaption?.textContent?.trim() || img.alt || '';
+
+    dialog.showModal();
+  });
+
+  // mark enlargeable images with a zoom cursor
+  function markZoomable() {
+    document.querySelectorAll<HTMLImageElement>('figure img, .gallery img, .shots img, .screen img').forEach((img) => {
+      if (isEnlargeable(img)) img.style.cursor = 'zoom-in';
+    });
+  }
+  document.addEventListener('astro:page-load', markZoomable);
+</script>
+
+<style>
+  .lightbox {
+    border: none;
+    background: transparent;
+    padding: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+    overflow: visible;
+  }
+
+  .lightbox::backdrop {
+    background: rgb(12 10 18 / 0.88);
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox figure {
+    margin: 0;
+    display: grid;
+    gap: var(--space-s);
+    justify-items: center;
+  }
+
+  .lightbox img {
+    max-width: min(92vw, 1400px);
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.6);
+  }
+
+  .lightbox figcaption {
+    color: #f4f0e6;
+    font-size: var(--step--1);
+    text-align: center;
+    max-width: 60ch;
+    min-height: 1.2em;
+  }
+
+  .lb-close {
+    position: fixed;
+    top: var(--space-m);
+    right: var(--space-m);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #f4f0e6;
+    background: rgb(0 0 0 / 0.45);
+    color: #f4f0e6;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .lb-close:hover {
+    transform: scale(1.08) rotate(90deg);
+    background: rgb(0 0 0 / 0.7);
+  }
+</style>

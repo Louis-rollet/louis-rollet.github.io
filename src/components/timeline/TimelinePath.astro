@@ -35,11 +35,23 @@ const stops = points.map((point, index) => ({
 
 {
   points.length > 0 && (
-    <section class="timeline" aria-label={title} data-route>
+    <section class="timeline" aria-label={title}>
       <h2>{title}</h2>
       {timeline.summary && <p class="summary">{timeline.summary}</p>}
 
-      <ol class="tl-route">
+      <ol class="tl-route" data-route>
+        <svg class="route-layer" data-route-layer aria-hidden="true" preserveAspectRatio="none">
+          <defs>
+            <mask data-route-mask maskUnits="userSpaceOnUse">
+              <path data-route-maskpath fill="none" stroke="#fff" stroke-width="18" />
+            </mask>
+          </defs>
+          <path class="dyn-ghost" data-route-ghost fill="none" />
+          <path class="dyn-bright" data-route-bright fill="none" />
+        </svg>
+        <span class="traveler" data-route-traveler aria-hidden="true">
+          <span class="traveler-dot" />
+        </span>
         {stops.map(({ point, x, prevX, isLast, index }) => (
           <li class="tl-row" data-route-row style={`--x: ${x}`}>
             <div class="tl-zone">
@@ -74,7 +86,12 @@ const stops = points.map((point, index) => ({
                   vector-effect="non-scaling-stroke"
                 />
               </svg>
-              <span class:list={['tl-pin', { 'tl-pin-last': isLast }]} style={`left: ${x}%`} aria-hidden="true" />
+              <span
+                class:list={['tl-pin', { 'tl-pin-last': isLast }]}
+                data-route-pin
+                style={`left: ${x}%`}
+                aria-hidden="true"
+              />
             </div>
 
             <div class="tl-card" data-route-node data-type={point.type}>
@@ -127,6 +144,89 @@ const stops = points.map((point, index) => ({
     list-style: none;
     padding: 0;
     margin: 0;
+    position: relative;
+  }
+
+  /* dynamic continuous route (JS) replaces the static per-row curves */
+  .route-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    display: none;
+  }
+
+  .tl-route.js-anim .route-layer {
+    display: block;
+  }
+
+  .tl-route.js-anim .tl-zone svg:not(.route-layer) {
+    display: none;
+  }
+
+  .dyn-ghost {
+    stroke: color-mix(in srgb, var(--text-muted) 30%, transparent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 11;
+  }
+
+  .dyn-bright {
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 11;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 40%, transparent));
+  }
+
+  .traveler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: none;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .tl-route.js-anim .traveler {
+    display: block;
+  }
+
+  .traveler-dot {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2.5px solid var(--bg);
+    box-shadow:
+      0 0 0 2px var(--accent),
+      0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  .traveler-dot::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    animation: tl-traveler-ring 1.8s ease-out infinite;
+  }
+
+  @keyframes tl-traveler-ring {
+    0% {
+      transform: scale(0.5);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
   }
 
   .tl-row {
