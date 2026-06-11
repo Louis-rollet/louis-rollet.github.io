@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Off the map — Louis Rollet" description="Page not found.">
+  <section class="lost container--narrow">
+    <svg
+      class="compass"
+      viewBox="0 0 64 64"
+      width="72"
+      height="72"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="32" cy="32" r="26"></circle>
+      <path d="M42 22 36.5 36.5 22 42l5.5-14.5Z" fill="currentColor" stroke="none"></path>
+    </svg>
+    <h1>Off the map</h1>
+    <p>
+      This waypoint doesn't exist — the fog of war hasn't been cleared here yet.
+    </p>
+    <a class="home-link" href="/">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      Back to the journey
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    min-height: 60dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-m);
+    padding-block: var(--space-2xl);
+  }
+
+  .compass {
+    color: var(--accent);
+    animation: spin-search 8s ease-in-out infinite;
+  }
+
+  @keyframes spin-search {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    40% {
+      transform: rotate(300deg);
+    }
+    60% {
+      transform: rotate(260deg);
+    }
+  }
+
+  h1 {
+    font-size: var(--step-4);
+  }
+
+  p {
+    color: var(--text-muted);
+    max-width: 28rem;
+  }
+
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: var(--space-s) var(--space-l);
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+</style>

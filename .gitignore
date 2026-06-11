@@ -1,0 +1,27 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# generated web-ready assets (built from /assets by scripts/prepare-assets.mjs)
+public/assets/
+public/og/
+public/apple-touch-icon.png
+src/lib/assets-manifest.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# dev verification
+.screenshots/

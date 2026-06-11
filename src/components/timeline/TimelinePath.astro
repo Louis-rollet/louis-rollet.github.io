@@ -1,0 +1,245 @@
+---
+/**
+ * Per-entity timeline (projects, experience, education): a vertical dashed
+ * route with waypoint nodes — the same visual grammar as the homepage
+ * journey, themed by whatever world the page lives in.
+ */
+import type { Timeline } from '@lib/types';
+import { dateValue, formatDate } from '@lib/portfolio';
+
+interface Props {
+  timeline: Timeline;
+  title?: string;
+}
+
+const { timeline, title = 'Timeline' } = Astro.props;
+
+const laneLabel = new Map(timeline.lanes.map((lane) => [lane.id, lane.label]));
+const points = [...timeline.timepoints].sort((a, b) => dateValue(a.date) - dateValue(b.date));
+const recurring = timeline.recurringTimepoints ?? [];
+---
+
+<section class="timeline" aria-label={title}>
+  <h2>{title}</h2>
+  {timeline.summary && <p class="summary">{timeline.summary}</p>}
+
+  <ol class="route">
+    {
+      points.map((point, index) => (
+        <li class="stop" data-type={point.type}>
+          <span class="marker" aria-hidden="true">
+            {index === points.length - 1 ? (
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--accent-2)" stroke-width="3.5" stroke-linecap="round">
+                <path d="M5 5l14 14M19 5 5 19" />
+              </svg>
+            ) : (
+              <span class="dot" />
+            )}
+          </span>
+          <div class="stop-body">
+            <p class="when">
+              {formatDate(point.date, point.date)}
+              {point.endDate && ` → ${formatDate(point.endDate)}`}
+              {point.approximate && <span class="approx" title="approximate"> ~</span>}
+              {laneLabel.get(point.lane) && <span class="lane">{laneLabel.get(point.lane)}</span>}
+            </p>
+            <h3>{point.title}</h3>
+            {point.description && <p class="what">{point.description}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    recurring.length > 0 && (
+      <ul class="recurring" aria-label="Recurring work">
+        {recurring.map((item) => (
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <div>
+              <strong>{item.title}</strong>
+              <span class="freq"> · {item.frequency}, since {formatDate(item.startDate)}</span>
+              {item.description && <p>{item.description}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-xs);
+  }
+
+  .summary {
+    color: var(--text-muted);
+    max-width: 44rem;
+    margin-bottom: var(--space-l);
+  }
+
+  .route {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+  }
+
+  /* the dashed route running through all stops */
+  .route::before {
+    content: '';
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.8rem;
+    left: calc(0.625rem - 1px);
+    border-left: 2px dashed color-mix(in srgb, var(--accent) 55%, var(--border));
+  }
+
+  .stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--space-m);
+    padding-bottom: var(--space-l);
+  }
+
+  .marker {
+    display: flex;
+    justify-content: center;
+    padding-top: 0.35rem;
+    background: var(--bg);
+    z-index: 1;
+    height: fit-content;
+  }
+
+  .dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid color-mix(in srgb, var(--accent) 35%, var(--bg));
+    box-shadow: 0 0 0 2px var(--bg);
+  }
+
+  .stop[data-type='award'] .dot,
+  .stop[data-type='milestone'] .dot {
+    background: var(--accent-2);
+  }
+
+  /* ---- per-world timeline flavors ---- */
+
+  /* Job Finder: numbered result markers, solid guide line */
+  :global([data-theme='job-finder']) .route {
+    counter-reset: stop;
+  }
+
+  :global([data-theme='job-finder']) .route::before {
+    border-left-style: solid;
+    border-left-color: var(--border);
+  }
+
+  :global([data-theme='job-finder']) .stop {
+    counter-increment: stop;
+  }
+
+  :global([data-theme='job-finder']) .dot {
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+  }
+
+  :global([data-theme='job-finder']) .dot::after {
+    content: counter(stop);
+    color: var(--on-accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+
+  /* BioTemporal: hollow data-point rings on a thin plot axis */
+  :global([data-theme='biotemporal']) .route::before {
+    border-left: 1.5px solid var(--border);
+  }
+
+  :global([data-theme='biotemporal']) .dot {
+    background: var(--bg);
+    border: 2.5px solid var(--accent);
+  }
+
+  /* Naucto: square pixel markers */
+  :global([data-theme='naucto']) .dot {
+    border-radius: 0;
+  }
+
+  /* Unstable Rifts: rift-shard diamonds */
+  :global([data-theme='unstable-rifts']) .dot {
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  .when {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .lane {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 var(--space-xs);
+    font-size: 0.85em;
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    margin-block: 2px var(--space-2xs);
+  }
+
+  .what {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    max-width: 44rem;
+  }
+
+  .recurring {
+    list-style: none;
+    padding: var(--space-m);
+    margin: var(--space-s) 0 0;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .recurring li {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+
+  .recurring svg {
+    flex-shrink: 0;
+    transform: translateY(2px);
+  }
+
+  .freq {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .recurring p {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

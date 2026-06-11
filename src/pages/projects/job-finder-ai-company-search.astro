@@ -1,0 +1,137 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+
+const results = [
+  {
+    title: 'AI-assisted NAF code mapping',
+    url: 'job-finder.search › sector-analysis',
+    snippet:
+      '"video game company" doesn\'t exist in the official registry — agents translate the intent into the right NAF activity codes before searching.',
+  },
+  {
+    title: 'French official company registry integration',
+    url: 'job-finder.search › sirene-registry',
+    snippet:
+      'Every result is a real registered company, filtered by city, sector and activity status.',
+  },
+  {
+    title: 'Deep research on each company',
+    url: 'job-finder.search › enrichment',
+    snippet:
+      'Agents dig for websites, contacts and signals that a company actually takes interns.',
+  },
+  {
+    title: 'Internship-oriented results',
+    url: 'job-finder.search › ranking',
+    snippet: 'Built by students who needed internships, for exactly that problem.',
+  },
+];
+---
+
+<ProjectLayout slug="job-finder-ai-company-search" hideFeatures>
+  <section aria-label="Search demo">
+    <div class="searchbox" data-scrub="rise">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.8-3.8"></path>
+      </svg>
+      <p class="query"><span class="typed">video game company in Montpellier</span><span class="caret" aria-hidden="true"></span></p>
+    </div>
+    <p class="result-count">About 23 genuinely relevant results (0.42 seconds, several LLM calls)</p>
+
+    <div class="results">
+      {
+        results.map((result) => (
+          <article class="result" data-scrub="rise">
+            <p class="url">{result.url}</p>
+            <h3>{result.title}</h3>
+            <p class="snippet">{result.snippet}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</ProjectLayout>
+
+<style>
+  .searchbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: var(--space-s) var(--space-l);
+    box-shadow: var(--shadow);
+    max-width: 36rem;
+    color: var(--text-muted);
+  }
+
+  .query {
+    font-size: var(--step-0);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* type-on effect, pure CSS; reduced-motion renders it complete */
+  .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 100%;
+    animation: typing 2.2s steps(34, end);
+  }
+
+  .caret {
+    width: 2px;
+    height: 1.2em;
+    background: var(--accent);
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 34ch; }
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .typed { animation: none; }
+    .caret { animation: none; }
+  }
+
+  .result-count {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    padding: var(--space-s) 0 var(--space-l);
+  }
+
+  .results {
+    display: grid;
+    gap: var(--space-l);
+    max-width: 42rem;
+  }
+
+  .url {
+    font-size: var(--step--1);
+    color: var(--accent-2);
+  }
+
+  .result h3 {
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--accent);
+    margin: 2px 0;
+  }
+
+  .snippet {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

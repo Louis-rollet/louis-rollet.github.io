@@ -1,0 +1,64 @@
+---
+interface Props {
+  features: string[];
+  title?: string;
+}
+
+const { features, title = 'Features' } = Astro.props;
+---
+
+{
+  features.length > 0 && (
+    <section class="features" aria-label={title}>
+      <h2>{title}</h2>
+      <ul>
+        {features.map((feature) => (
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-s) var(--space-l);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+  }
+
+  li svg {
+    flex-shrink: 0;
+    transform: translateY(2px);
+  }
+</style>

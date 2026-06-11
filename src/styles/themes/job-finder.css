@@ -1,0 +1,24 @@
+/* Job Finder — search engine. Crisp white results page, link blue,
+   confirmation green. */
+[data-theme='job-finder'] {
+  --bg: #ffffff;
+  --bg-raised: #f8f9fa;
+  --bg-overlay: #ffffffee;
+  --text: #202124;
+  --text-muted: #5f6368;
+  --accent: #1a56db;
+  --accent-2: #188038;
+  --on-accent: #ffffff;
+  --border: #dadce0;
+  --shadow-color: rgb(32 33 36 / 0.18);
+
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --radius: 24px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 6px var(--shadow-color);
+  --motif-bg: none;
+
+  color-scheme: light;
+}

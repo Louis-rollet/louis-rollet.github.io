@@ -1,0 +1,194 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { getProject } from '@lib/portfolio';
+import '@fontsource-variable/source-serif-4/index.css';
+
+const project = getProject('biotemporal-har');
+
+/**
+ * Decorative accelerometer-style traces (walking / running / standing),
+ * generated at build time, drawn on scroll like a plotter.
+ */
+function wave(amplitude: number, frequency: number, noise: number, baseline: number): string {
+  const points: string[] = [];
+  for (let x = 0; x <= 720; x += 6) {
+    const y =
+      baseline +
+      amplitude * Math.sin((x / 720) * Math.PI * 2 * frequency) +
+      noise * Math.sin(x * 1.7) * Math.cos(x * 0.61);
+    points.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`);
+  }
+  return points.join(' ');
+}
+
+const traces = [
+  { d: wave(26, 9, 7, 50), label: 'walking' },
+  { d: wave(38, 14, 10, 130), label: 'running' },
+  { d: wave(4, 2, 2.5, 205), label: 'standing' },
+];
+---
+
+<ProjectLayout slug="biotemporal-har">
+  <section aria-label="Signals">
+    <h2>One signal, two questions</h2>
+    <p class="hint">
+      Smartphone and smartwatch inertial streams carry more than activity —
+      they carry identity. BioTemporal-HAR asks whether one compact model can
+      answer both <em>what you are doing</em> and <em>whether you are you</em>.
+    </p>
+
+    <figure class="plot">
+      <svg viewBox="0 0 720 240" role="img" aria-label="Accelerometer traces for walking, running and standing">
+        {traces.map((trace) => <path d={trace.d} pathLength="1" class="trace" data-scrub="draw" />)}
+      </svg>
+      <figcaption>
+        {traces.map((trace) => <span class="tag">{trace.label}</span>)}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section aria-label="Approach">
+    <h2>Method</h2>
+    <ul class="method">
+      <li data-scrub="rise"><strong>Windowed signal processing</strong> — sliding windows over multi-sensor streams.</li>
+      <li data-scrub="rise"><strong>CNN-LSTM</strong> — compact sequence model for activity and identity heads.</li>
+      <li data-scrub="rise"><strong>Multi-sensor fusion</strong> — phone + watch inertial channels combined.</li>
+      <li data-scrub="rise"><strong>Signal Detection Theory</strong> — calibration that makes false-alarm behavior explicit.</li>
+    </ul>
+  </section>
+
+  <section aria-label="Citation" class="cite-section">
+    <h2>The paper</h2>
+    <blockquote class="citation" data-scrub="rise">
+      <p>
+        {(project.authors ?? []).join(', ')}.
+        <cite> “BioTemporal-HAR: Human Activity Recognition and Biometric Identity Verification from Wearable Sensors.”</cite>
+        Tsinghua University, Time Series Analysis, 2026. Under review on OpenReview.
+      </p>
+      {
+        project.links?.[0] && (
+          <a href={project.links[0].url} rel="noopener noreferrer" target="_blank">
+            {project.links[0].label} ↗
+          </a>
+        )
+      }
+    </blockquote>
+    {
+      project.keywords && (
+        <ul class="keywords">
+          {project.keywords.map((keyword) => (
+            <li>{keyword}</li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</ProjectLayout>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-s);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    max-width: 46rem;
+    margin-bottom: var(--space-l);
+  }
+
+  .plot {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+    box-shadow: var(--shadow);
+  }
+
+  .plot svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .trace {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+  }
+
+  .trace:nth-of-type(2) {
+    stroke: var(--accent-2);
+  }
+
+  .trace:nth-of-type(3) {
+    stroke: var(--text-muted);
+  }
+
+  figcaption {
+    display: flex;
+    gap: var(--space-s);
+    justify-content: center;
+    padding-top: var(--space-s);
+  }
+
+  .tag {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 var(--space-s);
+  }
+
+  .method {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-s);
+    max-width: 46rem;
+  }
+
+  .method li {
+    border-left: 3px solid var(--accent);
+    padding-left: var(--space-m);
+  }
+
+  .method p,
+  .method li {
+    color: var(--text);
+  }
+
+  .citation {
+    margin: 0 0 var(--space-l);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+    padding: var(--space-l);
+    font-style: normal;
+    max-width: 46rem;
+  }
+
+  .citation a {
+    font-weight: 600;
+  }
+
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .keywords li {
+    font-size: var(--step--1);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: var(--space-2xs) var(--space-s);
+    background: var(--bg-raised);
+    color: var(--text-muted);
+  }
+</style>

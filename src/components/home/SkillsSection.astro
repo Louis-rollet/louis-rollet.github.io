@@ -1,0 +1,224 @@
+---
+import { getSkills, getProject } from '@lib/portfolio';
+import { SKILL_DOMAINS, FEATURED_SLUGS } from '@lib/curation';
+
+const skills = getSkills();
+
+const LEVEL_PIPS: Record<string, number> = {
+  advanced: 3,
+  intermediate: 2,
+  basic_or_project: 1,
+};
+
+const domains = SKILL_DOMAINS.map((domain) => ({
+  ...domain,
+  projects: domain.projectSlugs.map((slug) => {
+    const project = getProject(slug);
+    return {
+      title: project.title,
+      href: (FEATURED_SLUGS as readonly string[]).includes(slug)
+        ? `/projects/${slug}/`
+        : '/projects/',
+    };
+  }),
+}));
+---
+
+<section class="skills container" id="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">Skills, with receipts</h2>
+  <p class="intro">
+    No endless keyword wall — each domain links straight to the shipped work
+    that proves it.
+  </p>
+
+  <div class="lang-grid" role="list" aria-label="Programming languages">
+    {
+      skills.programmingLanguages.map((lang) => {
+        const pips = LEVEL_PIPS[lang.level] ?? 1;
+        return (
+          <div class="lang" role="listitem">
+            <span class="lang-name">{lang.name}</span>
+            <span
+              class="pips"
+              role="img"
+              aria-label={`${lang.name}: ${lang.level.replaceAll('_', ' ')}`}
+            >
+              {[1, 2, 3].map((n) => (
+                <span class:list={['pip', { filled: n <= pips }]} />
+              ))}
+            </span>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <div class="domains">
+    {
+      domains.map((domain) => (
+        <article class="domain" data-theme={domain.theme} data-scrub="rise">
+          <h3>{domain.title}</h3>
+          <ul class="domain-skills">
+            {domain.skills.map((skill) => (
+              <li>{skill}</li>
+            ))}
+          </ul>
+          <p class="proof-label">Proven in</p>
+          <ul class="proof">
+            {domain.projects.map((project) => (
+              <li>
+                <a href={project.href}>{project.title}</a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .skills {
+    padding-block: var(--space-2xl);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-s);
+  }
+
+  .intro {
+    color: var(--text-muted);
+    max-width: 40rem;
+    margin-bottom: var(--space-l);
+  }
+
+  /* ---- languages as inventory tiles with level pips ---- */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: var(--space-xs);
+    margin-bottom: var(--space-xl);
+  }
+
+  .lang {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+    padding: var(--space-s);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .lang:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .lang-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-0);
+  }
+
+  .pips {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .pip {
+    width: 14px;
+    height: 7px;
+    background: color-mix(in srgb, var(--border) 60%, transparent);
+    clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
+  }
+
+  .pip.filled {
+    background: var(--accent);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  /* ---- themed domains ---- */
+  .domains {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+    gap: var(--space-m);
+  }
+
+  .domain {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    color: var(--text);
+    padding: var(--space-l);
+    box-shadow: var(--shadow);
+  }
+
+  .domain h3 {
+    font-size: var(--step-1);
+    color: var(--accent);
+    margin-bottom: var(--space-s);
+  }
+
+  .domain-skills {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-m);
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .domain-skills li {
+    position: relative;
+    padding-left: var(--space-m);
+    font-size: var(--step--1);
+  }
+
+  .domain-skills li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 7px;
+    height: 7px;
+    background: var(--accent-2);
+    border-radius: 2px;
+  }
+
+  .proof-label {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .proof a {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: var(--step--1);
+    font-weight: 600;
+    padding: 0 var(--space-s);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .proof a:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+</style>

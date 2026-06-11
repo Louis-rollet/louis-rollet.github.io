@@ -1,0 +1,251 @@
+---
+/**
+ * Themed card for the /projects archive. Featured projects link to their
+ * bespoke world; archive projects expand in place (native <details>).
+ */
+import type { Project } from '@lib/types';
+import { FEATURED_SLUGS } from '@lib/curation';
+import { getProjectTheme } from '@lib/themes';
+import { getImage, getImagesByPrefix } from '@lib/assets';
+import { formatRange } from '@lib/portfolio';
+import LinksRow from '@components/projects/shared/LinksRow.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const featured = (FEATURED_SLUGS as readonly string[]).includes(project.slug);
+const theme = getProjectTheme(project.slug);
+const logo = theme.logoKey ? getImage(theme.logoKey) : undefined;
+
+// Electrain ships 6 jam screenshots — show a small strip.
+const gallery =
+  project.slug === 'electrain' ? getImagesByPrefix('images/electrain/').slice(0, 3) : [];
+---
+
+<article
+  class="archive-card"
+  data-theme={theme.id}
+  data-project={project.slug}
+  transition:name={featured ? `proj-${project.slug}` : undefined}
+>
+  <div class="card-head">
+    {
+      logo && (
+        <img
+          src={logo.src}
+          alt=""
+          width="48"
+          height="48"
+          class:list={['card-logo', { pixelated: logo.pixelArt }]}
+          loading="lazy"
+        />
+      )
+    }
+    <div>
+      <p class="category">{project.category}</p>
+      <h3>
+        {
+          featured ? (
+            <a href={`/projects/${project.slug}/`}>{project.title}</a>
+          ) : (
+            project.title
+          )
+        }
+      </h3>
+      <p class="when">{formatRange(project.timeline.startDate || project.startDate, project.timeline.endDate ?? project.endDate)}</p>
+    </div>
+  </div>
+
+  <p class="desc">{project.shortDescription}</p>
+
+  {
+    gallery.length > 0 && (
+      <div class="gallery">
+        {gallery.map(({ key, image }) => (
+          <img
+            src={image.src}
+            alt={`${project.title} screenshot`}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            class:list={{ pixelated: image.pixelArt }}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    project.tags && (
+      <ul class="tags">
+        {project.tags.slice(0, 5).map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    featured ? (
+      <a class="enter" href={`/projects/${project.slug}/`}>
+        Enter this world
+        <span aria-hidden="true"> →</span>
+      </a>
+    ) : (
+      <details>
+        <summary>More details</summary>
+        <div class="details-body">
+          {project.longDescription && <p>{project.longDescription}</p>}
+          {project.features && (
+            <ul class="feature-list">
+              {project.features.map((feature) => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+          )}
+          <p class="tech-line">{project.technologies.join(' · ')}</p>
+          {project.links && <LinksRow links={project.links} />}
+        </div>
+      </details>
+    )
+  }
+</article>
+
+<style>
+  .archive-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-l);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+
+  .archive-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .card-head {
+    display: flex;
+    gap: var(--space-s);
+    align-items: center;
+  }
+
+  .card-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .category {
+    font-size: var(--step--1);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  h3 {
+    font-size: var(--step-1);
+  }
+
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--accent);
+  }
+
+  .when {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .desc {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    flex-grow: 1;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2xs);
+  }
+
+  .gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tags li {
+    font-size: var(--step--1);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 var(--space-xs);
+    color: var(--text-muted);
+  }
+
+  .enter {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: var(--step--1);
+  }
+
+  .enter:hover {
+    text-decoration: underline;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .details-body {
+    display: grid;
+    gap: var(--space-s);
+    padding-top: var(--space-s);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .feature-list {
+    padding-left: 1.2em;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .tech-line {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+</style>

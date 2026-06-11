@@ -1,0 +1,359 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+import ModelViewer from '@components/islands/ModelViewer.tsx';
+import LiteYouTube from '@components/LiteYouTube.astro';
+import Shot from '@components/projects/shared/Shot.astro';
+import Placeholder from '@components/Placeholder.astro';
+import { getImage, getModel } from '@lib/assets';
+import '@fontsource/unbounded/index.css';
+
+// Set the YouTube trailer id here when it's online.
+const TRAILER_ID: string | undefined = undefined;
+
+const poster = getImage('images/unstable-rifts/modding-contest-page-image');
+
+const bosses = [
+  { id: 'excavator', name: 'The Excavator', blurb: 'Smashes, spins and throws dirt.' },
+  { id: 'forkcliff', name: 'Forkcliff', blurb: 'A forklift with a grudge.' },
+  { id: 'ceo-tank', name: 'CEO Tank', blurb: 'Final-floor artillery nightmare.' },
+].map((boss) => ({ ...boss, model: getModel(boss.id) }));
+
+const enemies = [
+  { id: 'drone', name: 'Industrial Drone' },
+  { id: 'hazmat', name: 'Hazmat Trooper' },
+  { id: 'kweebec-deadwood', name: 'DeadWood Kweebec' },
+  { id: 'radioactive-wolf', name: 'Radioactive Wolf' },
+].map((enemy) => ({ ...enemy, model: getModel(enemy.id) }));
+
+const blunderbuss = getModel('crystal-blunderbuss');
+
+const weaponSprites = [
+  ['assault-rifle', 'Assault rifle'],
+  ['blunderbuss', 'Blunderbuss'],
+  ['musket-fire', 'Fire musket'],
+  ['musket-ice', 'Ice musket'],
+  ['musket-lightning', 'Lightning musket'],
+  ['musket-void', 'Void musket'],
+  ['crystal-sword', 'Crystal sword'],
+  ['voidlance', 'Void lance'],
+  ['corrupted-shotgun', 'Corrupted shotgun'],
+  ['kweebec-launcher', 'Kweebec launcher'],
+  ['blitzer-crystal', 'Blitzer crystal'],
+  ['taser', 'Taser'],
+  ['pistol', 'Pistol'],
+  ['rifle', 'Rifle'],
+] as const;
+
+const armorSets = [
+  ['bone-set', 'Bone set'],
+  ['crystal-set', 'Crystal set'],
+  ['shale-set', 'Shale set'],
+  ['vine-set', 'Vine set'],
+  ['void-set', 'Void set'],
+  ['warden-set', 'Warden set'],
+] as const;
+---
+
+<ProjectLayout slug="unstable-rifts">
+  {/* ---- trailer ---- */}
+  <section aria-label="Trailer">
+    <h2>See it in motion</h2>
+    <LiteYouTube
+      videoId={TRAILER_ID}
+      title="Unstable Rifts trailer"
+      posterSrc={poster?.src}
+    />
+  </section>
+
+  {/* ---- bosses, in actual 3D ---- */}
+  <section aria-label="Bosses">
+    <h2>The bosses — actual in-game models</h2>
+    <p class="hint">
+      These are the real Blockbench models that ship with the mod, loaded
+      straight from Hytale's format and animated in your browser. Drag to
+      rotate; pick an attack.
+    </p>
+    <div class="boss-grid">
+      {
+        bosses.map((boss) =>
+          boss.model ? (
+            <article class="boss-card" data-scrub="rise">
+              <h3>{boss.name}</h3>
+              <p class="blurb">{boss.blurb}</p>
+              <ModelViewer
+                client:visible
+                modelSrc={boss.model.model}
+                textureSrc={boss.model.texture}
+                animations={boss.model.animations}
+                label={boss.name}
+                height={340}
+                showControls
+              />
+            </article>
+          ) : (
+            <Placeholder label={boss.name} ratio="4 / 3" />
+          )
+        )
+      }
+    </div>
+  </section>
+
+  {/* ---- enemies ---- */}
+  <section aria-label="Enemies">
+    <h2>The bestiary</h2>
+    <p class="hint">I implemented every enemy in the mod — meet a few of them.</p>
+    <div class="enemy-grid">
+      {
+        enemies.map((enemy) =>
+          enemy.model ? (
+            <article class="enemy-card" data-scrub="rise">
+              <ModelViewer
+                client:visible
+                modelSrc={enemy.model.model}
+                textureSrc={enemy.model.texture}
+                animations={enemy.model.animations}
+                label={enemy.name}
+                height={240}
+              />
+              <h3>{enemy.name}</h3>
+            </article>
+          ) : (
+            <Placeholder label={enemy.name} ratio="1 / 1" />
+          )
+        )
+      }
+    </div>
+  </section>
+
+  {/* ---- armory ---- */}
+  <section aria-label="Weapons">
+    <h2>The armory</h2>
+    <p class="hint">
+      Custom guns and melee weapons with elemental variants — switch the
+      blunderbuss skins below, then browse the full arsenal.
+    </p>
+    {
+      blunderbuss && (
+        <div class="blunderbuss" data-scrub="rise">
+          <ModelViewer
+            client:visible
+            modelSrc={blunderbuss.model}
+            textureSrc={blunderbuss.texture}
+            variants={[
+              { name: 'acid', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/acid/acid-blunderbuss-texture.png' },
+              { name: 'fire', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/fire/fire-blunderbuss-texture.png' },
+              { name: 'ice', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/ice/ice-blunderbuss-texture.png' },
+              { name: 'lightning', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/lightning/lightning-blunderbuss-texture.png' },
+              { name: 'void', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/void/void-blunderbuss-texture.png' },
+            ]}
+            label="Crystal blunderbuss with elemental skins"
+            height={300}
+            showControls
+          />
+        </div>
+      )
+    }
+    <ul class="arsenal" role="list">
+      {
+        weaponSprites.map(([key, name]) => {
+          const sprite = getImage(`images/unstable-rifts/wiki/${key}`);
+          return (
+            <li class="weapon" data-scrub="rise">
+              {sprite ? (
+                <img
+                  src={sprite.src}
+                  alt={name}
+                  width={sprite.width}
+                  height={sprite.height}
+                  loading="lazy"
+                  class="pixelated"
+                />
+              ) : (
+                <span class="missing">?</span>
+              )}
+              <span>{name}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  {/* ---- armor ---- */}
+  <section aria-label="Armor sets">
+    <h2>Armor builds</h2>
+    <div class="sets">
+      {
+        armorSets.map(([key, name]) => (
+          <Shot
+            imageKey={`images/unstable-rifts/wiki/${key}`}
+            alt={`${name} armor`}
+            caption={name}
+            scrub="rise"
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  {/* ---- the dungeon ---- */}
+  <section aria-label="Dungeon">
+    <h2>Into the rift</h2>
+    <div class="dungeon">
+      <Shot
+        imageKey="images/unstable-rifts/wiki/gameplay-overview"
+        alt="Top-down co-op combat"
+        caption="Top-down co-op shooter combat"
+        scrub="fog"
+      />
+      <Shot
+        imageKey="images/unstable-rifts/wiki/dungeon-generation"
+        alt="Generated dungeon routes"
+        caption="Generated dungeon routes"
+        scrub="fog"
+      />
+      <Shot
+        imageKey="images/unstable-rifts/wiki/treasure-room"
+        alt="Treasure room"
+        caption="Treasure rooms & loot crates"
+        scrub="fog"
+      />
+      <Shot
+        imageKey="images/unstable-rifts/wiki/shop-room"
+        alt="Shop room with shopkeeper"
+        caption="Shops, altars & Rift Coins"
+        scrub="fog"
+      />
+      <Shot
+        imageKey="images/unstable-rifts/wiki/party-ui"
+        alt="Party UI"
+        caption="Party system — my code"
+        scrub="fog"
+      />
+      <Shot
+        imageKey="images/unstable-rifts/wiki/boss-health"
+        alt="Boss health bar"
+        caption="Floor bosses"
+        scrub="fog"
+      />
+    </div>
+  </section>
+</ProjectLayout>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-s);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    max-width: 46rem;
+    margin-bottom: var(--space-l);
+  }
+
+  .boss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+
+  .boss-card,
+  .enemy-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+    box-shadow: var(--shadow);
+  }
+
+  .boss-card h3 {
+    font-size: var(--step-1);
+    color: var(--accent);
+  }
+
+  .blurb {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    margin-bottom: var(--space-s);
+  }
+
+  .enemy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-m);
+  }
+
+  .enemy-card h3 {
+    font-size: var(--step-0);
+    text-align: center;
+    padding-top: var(--space-xs);
+  }
+
+  .blunderbuss {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+    margin-bottom: var(--space-l);
+    box-shadow: var(--shadow);
+  }
+
+  .arsenal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: var(--space-s);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .weapon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--void-deep, #0c0813) 60%, var(--bg-raised));
+    padding: var(--space-s);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .weapon img {
+    height: 48px;
+    width: auto;
+    image-rendering: pixelated;
+  }
+
+  .missing {
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: var(--border);
+    font-size: var(--step-2);
+  }
+
+  .sets,
+  .dungeon {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+
+  :global([data-theme='unstable-rifts'] .mv-chip) {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  :global([data-theme='unstable-rifts'] .mv-chip[data-active='true']) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>

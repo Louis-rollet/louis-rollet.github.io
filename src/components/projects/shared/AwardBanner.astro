@@ -1,0 +1,67 @@
+---
+import type { ProjectAward } from '@lib/types';
+import { formatDate } from '@lib/portfolio';
+
+interface Props {
+  award: ProjectAward;
+}
+
+const { award } = Astro.props;
+---
+
+<aside class="award" aria-label="Award">
+  <svg
+    class="trophy"
+    viewBox="0 0 24 24"
+    width="40"
+    height="40"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M8 21h8m-4-4v4m-5-9a5 5 0 0 0 10 0V4H7v8Z"></path>
+    <path d="M7 6H4a1 1 0 0 0-1 1v1a4 4 0 0 0 4 4m10-6h3a1 1 0 0 1 1 1v1a4 4 0 0 1-4 4"></path>
+  </svg>
+  <div>
+    <p class="title">{award.title}</p>
+    <p class="result">
+      {[award.placement, award.prize].filter(Boolean).join(' · ')}
+      {award.date && ` · ${formatDate(award.date)}`}
+      {award.organizers?.length ? ` · by ${award.organizers.join(' × ')}` : ''}
+    </p>
+  </div>
+</aside>
+
+<style>
+  .award {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg-raised));
+    padding: var(--space-m) var(--space-l);
+    box-shadow: var(--shadow);
+  }
+
+  .trophy {
+    color: var(--accent);
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 55%, transparent));
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+
+  .result {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

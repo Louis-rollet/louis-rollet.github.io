@@ -1,0 +1,50 @@
+/* Mini-theme refinements for archive cards. They already inherit a world
+   via data-theme; these selectors add per-project character. */
+
+/* Electrain — pixel-art jam game: hard pixels, electric yellow, steps() hover */
+.archive-card[data-project='electrain'] {
+  --accent: #ffe762;
+  --accent-2: #3cd2f0;
+  --radius: 0px;
+  --radius-sm: 0px;
+  border-width: 2px;
+  box-shadow: 6px 6px 0 rgb(0 0 0 / 0.45);
+}
+
+.archive-card[data-project='electrain'] img {
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive-card[data-project='electrain']:hover {
+    animation: electric-jitter 0.3s steps(2) infinite;
+  }
+}
+
+@keyframes electric-jitter {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+  100% {
+    transform: translate(-1px, 1px);
+  }
+}
+
+/* R-Type / Arcade — CRT-cabinet flavor on the naucto base */
+.archive-card[data-project='r-type'],
+.archive-card[data-project='arcade'] {
+  --accent: #ef7d57;
+}
+
+/* Raytracer — render-output flavor */
+.archive-card[data-project='raytracer'] {
+  --accent-2: #b45309;
+}
+
+/* Hylamity — toxic green lead over the rifts base */
+.archive-card[data-project='hylamity'] {
+  --accent: #8ec653;
+}

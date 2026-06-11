@@ -1,0 +1,165 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+import Shot from '@components/projects/shared/Shot.astro';
+
+const conversation = [
+  {
+    from: 'user',
+    text: 'Show me the dengue risk projection for southern France in August.',
+  },
+  {
+    from: 'agent',
+    text: 'Switching the map to the dengue risk layer and setting the date to August. The southern coastal departments show elevated risk — here is the current projection.',
+    action: 'changed layer → dengue-risk · set date → 2025-08',
+  },
+  {
+    from: 'user',
+    text: 'Why is the risk higher around Montpellier?',
+  },
+  {
+    from: 'agent',
+    text: 'I queried the WFS layer behind this projection: the model weights summer temperature, standing-water indices and historical vector presence. Around Montpellier all three indicators are elevated.',
+    action: 'tool call → WFS feature query',
+  },
+  {
+    from: 'user',
+    text: 'Great — send me a report of what we just looked at.',
+  },
+  {
+    from: 'agent',
+    text: 'Done. The report includes our discussion history, screenshots of each map state and the model parameters used.',
+    action: 'generated report → screenshots + discussion summary',
+  },
+];
+---
+
+<ProjectLayout slug="epiwise-geospatial-llm-chatbot">
+  <section aria-label="The platform">
+    <h2>The platform</h2>
+    <p class="hint">
+      EpiWise turns satellite and epidemiological data into risk projections on
+      an interactive map — this is the application the agent operates.
+    </p>
+    <Shot
+      imageKey="images/epiwise/app"
+      alt="The EpiWise geospatial platform showing an epidemic risk map"
+      caption="The EpiWise platform — map layers, dates and model parameters, all drivable by the agent"
+      scrub="rise"
+      eager
+    />
+  </section>
+
+  <section aria-label="How the agent works">
+    <h2>Talk to the map</h2>
+    <p class="hint">
+      EpiWise's models are powerful but dense — the agent I built at Geomatys
+      lets non-scientists drive them in plain language. A typical session:
+    </p>
+
+    <div class="chat" role="log">
+      {
+        conversation.map((message) => (
+          <div class:list={['bubble-row', message.from]} data-scrub="rise">
+            <div class="bubble">
+              <p>{message.text}</p>
+              {'action' in message && message.action && (
+                <p class="action">
+                  <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a5 5 0 0 0-7 7l-4 4 3 3 4-4a5 5 0 0 0 7-7l-3 3-3-3 3-3Z" />
+                  </svg>
+                  {message.action}
+                </p>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-label="Architecture">
+    <h2>Under the hood</h2>
+    <ol class="pipeline">
+      <li data-scrub="rise"><strong>ReAct agent</strong> — LangChain/LangGraph loop reasons about each request before acting.</li>
+      <li data-scrub="rise"><strong>Tool calling</strong> — map layers, dates and model parameters are real application controls the agent operates.</li>
+      <li data-scrub="rise"><strong>WFS / WMS</strong> — geospatial standards give the agent ground-truth context for its answers.</li>
+      <li data-scrub="rise"><strong>Reporting</strong> — screenshots + discussion history compiled into a final document.</li>
+      <li data-scrub="rise"><strong>MCP / A2A</strong> — explored as the long-term protocol layer for maintainability.</li>
+    </ol>
+  </section>
+</ProjectLayout>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-s);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    max-width: 44rem;
+    margin-bottom: var(--space-l);
+  }
+
+  .chat {
+    display: grid;
+    gap: var(--space-m);
+    max-width: 44rem;
+  }
+
+  .bubble-row {
+    display: flex;
+  }
+
+  .bubble-row.user {
+    justify-content: flex-end;
+  }
+
+  .bubble {
+    max-width: 85%;
+    border-radius: var(--radius);
+    padding: var(--space-s) var(--space-m);
+    box-shadow: var(--shadow);
+  }
+
+  .user .bubble {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-bottom-right-radius: 4px;
+  }
+
+  .agent .bubble {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+  }
+
+  .action {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin-top: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    border-top: 1px dashed var(--border);
+    padding-top: var(--space-xs);
+  }
+
+  .pipeline {
+    display: grid;
+    gap: var(--space-s);
+    padding-left: 1.4em;
+    max-width: 44rem;
+    margin: 0;
+  }
+
+  .pipeline li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .pipeline strong {
+    color: var(--accent);
+  }
+</style>

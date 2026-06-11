@@ -1,0 +1,242 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TimelinePath from '@components/timeline/TimelinePath.astro';
+import LinksRow from '@components/projects/shared/LinksRow.astro';
+import { getExperience, getProjectById, formatRange } from '@lib/portfolio';
+import { ORG_OF, getProjectTheme } from '@lib/themes';
+import { FEATURED_SLUGS } from '@lib/curation';
+
+export function getStaticPaths() {
+  return getExperience().map((experience) => ({
+    params: { id: experience.id },
+    props: { experience },
+  }));
+}
+
+const { experience } = Astro.props;
+const org = ORG_OF[experience.id];
+
+const related = (experience.relatedProjectIds ?? [])
+  .map((id) => getProjectById(id))
+  .filter((p) => p !== undefined);
+---
+
+<BaseLayout
+  title={`${experience.role} @ ${experience.organization} — Louis Rollet`}
+  description={experience.summary}
+  ogType="article"
+>
+  <article class="container" data-org={org}>
+    <header class="exp-hero">
+      <p class="kind">{experience.type}</p>
+      <h1>
+        {experience.role}
+        <span class="org">@ {experience.organization}</span>
+      </h1>
+      <p class="meta">
+        {formatRange(experience.startDate, experience.endDate)}
+        {experience.location && ` · ${experience.location}`}
+        {experience.current && <span class="current">current</span>}
+      </p>
+      <p class="summary">{experience.summary}</p>
+    </header>
+
+    <div class="body">
+      {
+        experience.achievements && experience.achievements.length > 0 && (
+          <section aria-label="Achievements">
+            <h2>Highlights</h2>
+            <ul class="achievements">
+              {experience.achievements.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        experience.responsibilities && experience.responsibilities.length > 0 && (
+          <section aria-label="Responsibilities">
+            <h2>What I did</h2>
+            <ul class="resp">
+              {experience.responsibilities.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <TimelinePath timeline={experience.timeline} title="How it unfolded" />
+
+      {
+        experience.technologies && (
+          <section aria-label="Technologies">
+            <h2>Stack</h2>
+            <ul class="tech">
+              {experience.technologies.map((tech) => (
+                <li>{tech}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        related.length > 0 && (
+          <section aria-label="Related projects">
+            <h2>Projects from this period</h2>
+            <div class="related">
+              {related.map((project) => {
+                const featured = (FEATURED_SLUGS as readonly string[]).includes(project.slug);
+                const theme = getProjectTheme(project.slug);
+                return (
+                  <a
+                    class="related-card"
+                    data-theme={theme.id}
+                    href={featured ? `/projects/${project.slug}/` : '/projects/'}
+                  >
+                    <span class="related-title">{project.title}</span>
+                    <span class="related-desc">{project.subtitle ?? project.category}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )
+      }
+
+      <LinksRow
+        links={[{ label: 'Back to the journey', url: '/#journey' }]}
+      />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .exp-hero {
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-bottom: 4px solid var(--org-accent, var(--accent));
+    margin-bottom: var(--space-xl);
+  }
+
+  .kind {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-xs);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-xs);
+  }
+
+  .org {
+    color: var(--org-accent-soft, var(--accent));
+    display: inline-block;
+  }
+
+  .meta {
+    color: var(--text-muted);
+    margin-bottom: var(--space-m);
+  }
+
+  .current {
+    margin-left: var(--space-xs);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0 var(--space-xs);
+    font-size: var(--step--1);
+  }
+
+  .summary {
+    font-size: var(--step-1);
+    max-width: 48rem;
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+
+  .achievements,
+  .resp {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: 1.2em;
+    margin: 0;
+    max-width: 50rem;
+  }
+
+  .achievements li::marker {
+    content: '★ ';
+    color: var(--org-accent-soft, var(--accent-2));
+  }
+
+  .resp li::marker {
+    color: var(--org-accent, var(--accent));
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tech li {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: var(--space-2xs) var(--space-s);
+    font-size: var(--step--1);
+    background: var(--bg-raised);
+  }
+
+  .related {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-m);
+  }
+
+  /* each related card previews its project's world */
+  .related-card {
+    display: grid;
+    gap: var(--space-2xs);
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-l);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+
+  .related-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .related-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .related-desc {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+</style>

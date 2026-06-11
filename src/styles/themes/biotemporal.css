@@ -1,0 +1,24 @@
+/* BioTemporal-HAR — academic paper. Warm paper white, serif typography,
+   teal signal traces and a deep oxblood for emphasis. */
+[data-theme='biotemporal'] {
+  --bg: #faf8f4;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffee;
+  --text: #1c1917;
+  --text-muted: #57534e;
+  --accent: #0d9488;
+  --accent-2: #7f1d1d;
+  --on-accent: #faf8f4;
+  --border: #e0dad1;
+  --shadow-color: rgb(28 25 23 / 0.12);
+
+  --font-display: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --font-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+
+  --radius: 4px;
+  --radius-sm: 2px;
+  --shadow: 0 1px 2px var(--shadow-color), 0 8px 20px -12px var(--shadow-color);
+  --motif-bg: none;
+
+  color-scheme: light;
+}

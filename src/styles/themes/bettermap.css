@@ -1,0 +1,32 @@
+/* BetterMap — cartography & exploration.
+   Grounded in the logo: orange splash, folded map blues/greens, pin red,
+   gold star, cream-parchment paper. */
+[data-theme='bettermap'] {
+  --bg: #f6ead0;
+  --bg-raised: #fdf6e6;
+  --bg-overlay: #fdf6e6ee;
+  --text: #2a2237;
+  --text-muted: #6b5b46;
+  --accent: #d96f1f;
+  --accent-2: #4a90c9;
+  --on-accent: #fdf6e6;
+  --border: #d9c294;
+  --shadow-color: rgb(99 71 31 / 0.25);
+
+  --map-green: #4e9b6f;
+  --pin-red: #e2443b;
+  --star-gold: #ecc94b;
+  --ink: #1e1a2e;
+
+  --font-display: 'Alegreya Variable', Alegreya, Georgia, serif;
+  --font-body: 'Alegreya Variable', Alegreya, Georgia, serif;
+
+  --radius: 6px;
+  --radius-sm: 3px;
+  --shadow: 0 2px 0 rgb(99 71 31 / 0.2), 0 10px 24px -12px var(--shadow-color);
+  /* subtle paper grain via layered gradients (no asset needed) */
+  --motif-bg: radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / 0.5), transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgb(217 111 31 / 0.06), transparent 60%);
+
+  color-scheme: light;
+}

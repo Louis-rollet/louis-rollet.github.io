@@ -1,0 +1,125 @@
+/**
+ * Theme registry. Palettes are grounded in the actual project logos
+ * (assets/icons/*) and company branding — see src/styles/themes/*.css for
+ * the CSS custom-property definitions; this file carries the metadata the
+ * layouts need (meta theme-color, logo asset key, accent for OG images).
+ */
+import type { FeaturedSlug } from './curation';
+
+export type ThemeId =
+  | 'louis'
+  | 'bettermap'
+  | 'unstable-rifts'
+  | 'naucto'
+  | 'epiwise'
+  | 'klesia'
+  | 'biotemporal'
+  | 'job-finder';
+
+export interface ThemeMeta {
+  id: ThemeId;
+  /** <meta name="theme-color"> — the page background. */
+  themeColor: string;
+  /** Main accent, used for OG images and decorations. */
+  accent: string;
+  /** Manifest key of the project logo, when one exists. */
+  logoKey?: string;
+  /** Short label describing the world, shown on teaser cards. */
+  vibe: string;
+}
+
+export const THEMES: Record<ThemeId, ThemeMeta> = {
+  louis: {
+    id: 'louis',
+    themeColor: '#0e1420',
+    accent: '#5eead4',
+    vibe: 'The journey',
+  },
+  bettermap: {
+    id: 'bettermap',
+    themeColor: '#f6ead0',
+    accent: '#ee8a3c',
+    logoKey: 'icons/bettermap/bettermap/bettermap-logo-vec-orange-nostar',
+    vibe: 'Cartography & exploration',
+  },
+  'unstable-rifts': {
+    id: 'unstable-rifts',
+    themeColor: '#16101e',
+    accent: '#c9a227',
+    logoKey: 'icons/unstablerifts/unstablerifts/unstablerifts-logo-transp',
+    vibe: 'Voxel dungeon crawl',
+  },
+  naucto: {
+    id: 'naucto',
+    themeColor: '#1a1c2c',
+    accent: '#e0d068',
+    logoKey: 'icons/naucto/logo',
+    vibe: 'Fantasy console',
+  },
+  epiwise: {
+    id: 'epiwise',
+    themeColor: '#f4f9fb',
+    accent: '#3dafa3',
+    logoKey: 'icons/epiwise/logo',
+    vibe: 'Geospatial intelligence',
+  },
+  klesia: {
+    id: 'klesia',
+    themeColor: '#0b1220',
+    accent: '#22d3ee',
+    vibe: 'Neural networks',
+  },
+  biotemporal: {
+    id: 'biotemporal',
+    themeColor: '#faf8f4',
+    accent: '#0d9488',
+    vibe: 'Time-series research',
+  },
+  'job-finder': {
+    id: 'job-finder',
+    themeColor: '#ffffff',
+    accent: '#1a56db',
+    vibe: 'Intelligent search',
+  },
+};
+
+/** Featured project slug → theme. */
+export const PROJECT_THEME: Record<FeaturedSlug, ThemeId> = {
+  bettermap: 'bettermap',
+  'unstable-rifts': 'unstable-rifts',
+  naucto: 'naucto',
+  'epiwise-geospatial-llm-chatbot': 'epiwise',
+  'klesia-dsn-anomaly-detection': 'klesia',
+  'biotemporal-har': 'biotemporal',
+  'job-finder-ai-company-search': 'job-finder',
+};
+
+/** Archive (non-featured) projects reuse the closest world as a mini-theme. */
+export const ARCHIVE_PROJECT_THEME: Record<string, ThemeId> = {
+  'movie-recommendation-system': 'klesia',
+  hylamity: 'unstable-rifts',
+  electrain: 'naucto', // pixel-art mini theme refined in archive-cards.css
+  'r-type': 'naucto',
+  raytracer: 'biotemporal',
+  zappy: 'klesia',
+  arcade: 'naucto',
+  corewar: 'klesia',
+  'neural-network-scratch': 'klesia',
+  area: 'job-finder',
+};
+
+export function getProjectTheme(slug: string): ThemeMeta {
+  const id = (PROJECT_THEME as Record<string, ThemeId>)[slug] ?? ARCHIVE_PROJECT_THEME[slug] ?? 'louis';
+  return THEMES[id];
+}
+
+/** Experience / education id → org accent handled via [data-org] in orgs.css. */
+export const ORG_OF: Record<string, string> = {
+  'exp-ninesliced': 'ninesliced',
+  'exp-geomatys-epiwise': 'geomatys',
+  'exp-coxidev': 'coxidev',
+  'exp-klesia': 'klesia',
+  'education-tsinghua-exchange': 'tsinghua',
+  'education-epitech': 'epitech',
+  'education-baccalaureate': 'lycee',
+};

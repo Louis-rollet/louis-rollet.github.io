@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/home/Hero.astro';
+import AboutCards from '@components/home/AboutCards.astro';
+import Journey from '@components/home/journey/Journey.astro';
+import SkillsSection from '@components/home/SkillsSection.astro';
+import ContactSection from '@components/home/ContactSection.astro';
+
+// Theme display fonts for the journey's world-preview teaser cards.
+import '@fontsource/press-start-2p/index.css';
+import '@fontsource/unbounded/index.css';
+import '@fontsource-variable/alegreya/index.css';
+import '@fontsource-variable/source-serif-4/index.css';
+---
+
+<BaseLayout>
+  <Hero />
+  <AboutCards />
+  <Journey />
+  <SkillsSection />
+  <ContactSection />
+</BaseLayout>

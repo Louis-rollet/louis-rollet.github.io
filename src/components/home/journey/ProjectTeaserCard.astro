@@ -1,0 +1,169 @@
+---
+/**
+ * Homepage teaser for a featured project. Carries the destination page's
+ * data-theme so the card IS a preview of that world — palette, fonts, motif —
+ * and morphs into the page hero via the shared transition name.
+ */
+import type { Project } from '@lib/types';
+import { getProjectTheme } from '@lib/themes';
+import { getImage } from '@lib/assets';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const theme = getProjectTheme(project.slug);
+const logo = theme.logoKey ? getImage(theme.logoKey) : undefined;
+const headlineMetric = project.metrics?.[0];
+const award = project.awards?.[0];
+---
+
+<a
+  class="teaser"
+  data-theme={theme.id}
+  href={`/projects/${project.slug}/`}
+  transition:name={`proj-${project.slug}`}
+>
+  <span class="vibe">{theme.vibe}</span>
+  <span class="teaser-head">
+    {
+      logo && (
+        <img
+          src={logo.src}
+          alt=""
+          width="56"
+          height="56"
+          class:list={['teaser-logo', { pixelated: logo.pixelArt }]}
+          loading="lazy"
+        />
+      )
+    }
+    <span>
+      <span class="title">{project.title}</span>
+      <span class="category">{project.category}</span>
+    </span>
+  </span>
+  <span class="desc">{project.shortDescription}</span>
+  <span class="badges">
+    {
+      headlineMetric && (
+        <span class="badge badge-metric">
+          {headlineMetric.displayValue ?? headlineMetric.value} {headlineMetric.label}
+        </span>
+      )
+    }
+    {award && <span class="badge badge-award">🏆 {award.placement ?? award.title}</span>}
+  </span>
+  <span class="enter">Enter this world →</span>
+</a>
+
+<style>
+  /* The card lives inside the journey but renders entirely in its own theme. */
+  .teaser {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-l);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .teaser:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  .vibe {
+    font-size: var(--step--1);
+    color: var(--accent);
+    font-family: var(--font-display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .teaser-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .teaser-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    animation: logo-bob 4.5s ease-in-out infinite;
+  }
+
+  @keyframes logo-bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-4px) rotate(2deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .teaser-logo {
+      animation: none;
+    }
+  }
+
+  .title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .category {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .desc {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .badge {
+    border-radius: 999px;
+    padding: var(--space-2xs) var(--space-s);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+
+  .badge-metric {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .badge-award {
+    border: 1px solid var(--accent-2);
+    color: var(--accent-2);
+  }
+
+  .enter {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step--1);
+  }
+</style>

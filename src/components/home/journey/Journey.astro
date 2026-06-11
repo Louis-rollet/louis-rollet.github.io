@@ -1,0 +1,260 @@
+---
+/**
+ * The scroll journey: a dotted treasure route through every major milestone
+ * from 2020 to now, with featured projects docked as themed world-previews.
+ * Era (year) markers appear when the route crosses into a new year.
+ */
+import { getJourneyNodes } from '@lib/curation';
+import JourneyConnector from './JourneyConnector.astro';
+import MilestoneCard from './MilestoneCard.astro';
+import ProjectTeaserCard from './ProjectTeaserCard.astro';
+
+const nodes = getJourneyNodes();
+
+const rows = nodes.map((node, index) => {
+  const year = node.date.slice(0, 4);
+  const previousYear = index > 0 ? nodes[index - 1]!.date.slice(0, 4) : null;
+  return {
+    node,
+    era: year !== previousYear ? year : null,
+    side: (index % 2 === 0 ? 'left' : 'right') as 'left' | 'right',
+    index,
+  };
+});
+---
+
+<section class="journey" id="journey" aria-labelledby="journey-title" data-journey>
+  <div class="container">
+    <header class="journey-head">
+      <h2 id="journey-title">The journey so far</h2>
+      <p>
+        Follow the route — every waypoint is a milestone from my education, work or
+        projects. The big stops are worlds you can enter.
+      </p>
+    </header>
+
+    <ol class="route-list">
+      {
+        rows.map(({ node, era, side, index }) => (
+          <li
+            class:list={['row', `row-${side}`, { 'row-teaser': node.kind === 'teaser' }]}
+            data-journey-row
+          >
+            {era && <p class="era" aria-label={`Year ${era}`}>{era}</p>}
+            <div class="track">
+              <div class="spine">
+                <JourneyConnector {index} {side} />
+                <span class="pin" aria-hidden="true" />
+              </div>
+              <div class="content" data-journey-node>
+                {node.kind === 'teaser' ? (
+                  <ProjectTeaserCard project={node.project} />
+                ) : (
+                  <MilestoneCard point={node.point} />
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="road-ahead" data-journey-node>
+      <span aria-hidden="true">···</span> the road continues — EPITECH graduation expected 2027
+    </p>
+  </div>
+</section>
+
+<script>
+  import { onPageLoad } from '@scripts/motion';
+  import { initJourney } from '@scripts/journey';
+
+  onPageLoad(initJourney);
+</script>
+
+<style>
+  .journey {
+    padding-block: var(--space-2xl);
+    overflow: clip;
+  }
+
+  .journey-head {
+    max-width: 44rem;
+    margin-bottom: var(--space-xl);
+  }
+
+  .journey-head h2 {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-s);
+  }
+
+  .journey-head p {
+    color: var(--text-muted);
+  }
+
+  .route-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .era {
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    color: var(--accent-2);
+    letter-spacing: 0.2em;
+    padding-block: var(--space-s);
+  }
+
+  /* ---- desktop: content alternates around a central spine ---- */
+  .track {
+    display: grid;
+    grid-template-columns: 1fr clamp(4rem, 12vw, 11rem) 1fr;
+    min-height: 8rem;
+  }
+
+  .spine {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+  }
+
+  .pin {
+    position: absolute;
+    top: 50%;
+    /* sits on the curve's mid-bulge (x=12/88 in the connector's viewBox) */
+    left: 12%;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--accent-2);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent-2);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .row-right .pin {
+    left: 88%;
+  }
+
+  .row-teaser .pin {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  /* idle sonar ring on every pin */
+  .pin::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-2);
+    opacity: 0;
+    animation: pin-sonar 3.2s ease-out infinite;
+  }
+
+  @keyframes pin-sonar {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin::after {
+      animation: none;
+    }
+  }
+
+  .content {
+    grid-row: 1;
+    align-self: center;
+    padding-block: var(--space-s);
+    min-width: 0;
+  }
+
+  .row-left .content {
+    grid-column: 1;
+    justify-self: end;
+    width: min(100%, 30rem);
+  }
+
+  .row-right .content {
+    grid-column: 3;
+    justify-self: start;
+    width: min(100%, 30rem);
+  }
+
+  .row-teaser .content {
+    width: min(100%, 34rem);
+  }
+
+  /* ---- arrival animations (only when .js-anim is set by journey.ts) ---- */
+  [data-journey].js-anim .content {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  [data-journey].js-anim .content.is-arrived {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  [data-journey].js-anim .pin {
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+  }
+
+  [data-journey].js-anim .content.is-arrived ~ .pin,
+  [data-journey].js-anim .track:has(.content.is-arrived) .pin {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .road-ahead {
+    text-align: center;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    padding-top: var(--space-l);
+    letter-spacing: 0.05em;
+  }
+
+  .road-ahead span {
+    display: block;
+    font-size: var(--step-2);
+    color: var(--accent);
+    letter-spacing: 0.4em;
+  }
+
+  /* ---- mobile: spine on the left, everything in one column ---- */
+  @media (max-width: 767px) {
+    .track {
+      grid-template-columns: 2.75rem 1fr;
+      min-height: 7rem;
+    }
+
+    .spine {
+      grid-column: 1;
+    }
+
+    .row-left .content,
+    .row-right .content,
+    .row-teaser .content {
+      grid-column: 2;
+      justify-self: stretch;
+      width: 100%;
+    }
+
+    .era {
+      text-align: left;
+      padding-left: 3.5rem;
+    }
+  }
+</style>

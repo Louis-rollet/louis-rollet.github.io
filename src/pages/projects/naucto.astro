@@ -1,0 +1,145 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { getImage } from '@lib/assets';
+import Placeholder from '@components/Placeholder.astro';
+import '@fontsource/press-start-2p/index.css';
+
+const screens = [
+  { key: 'images/naucto/hub', label: 'COMMUNITY HUB', desc: 'Publish, play, comment and like games made by others.' },
+  { key: 'images/naucto/code', label: 'CODE EDITOR', desc: 'The collaborative code editor — my WebRTC/Yjs sync underneath.' },
+  { key: 'images/naucto/popular-category', label: 'DISCOVER', desc: 'Browse popular creations.' },
+  { key: 'images/naucto/profile', label: 'PROFILE', desc: 'Creator profiles with published cartridges.' },
+].map((screen) => ({ ...screen, image: getImage(screen.key) }));
+---
+
+<ProjectLayout slug="naucto">
+  <section aria-label="Platform tour">
+    <h2>Insert cartridge</h2>
+    <p class="hint">
+      Naucto is a fantasy console living in the browser — here are real screens
+      from the beta, framed the way they deserve.
+    </p>
+
+    <div class="consoles">
+      {
+        screens.map((screen) => (
+          <article class="console" data-scrub="rise">
+            <p class="console-label">{screen.label}</p>
+            <div class="screen">
+              {screen.image ? (
+                <img
+                  src={screen.image.src}
+                  alt={`Naucto — ${screen.label.toLowerCase()}`}
+                  width={screen.image.width}
+                  height={screen.image.height}
+                  loading="lazy"
+                />
+              ) : (
+                <Placeholder label={screen.label} />
+              )}
+            </div>
+            <p class="console-desc">{screen.desc}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-label="Collaboration" class="collab">
+    <h2>Multiplayer, even in the editor</h2>
+    <p class="hint">
+      I built the real-time collaboration core: WebRTC mesh + Yjs CRDTs so
+      friends edit the same game at once — shared cursors, conflict-free,
+      peer-to-peer.
+    </p>
+    <div class="collab-stats">
+      <div class="stat" data-scrub="rise"><span class="n">WebRTC</span><span>peer-to-peer sync</span></div>
+      <div class="stat" data-scrub="rise"><span class="n">Yjs</span><span>conflict-free editing</span></div>
+      <div class="stat" data-scrub="rise"><span class="n">829</span><span>frontend commits</span></div>
+      <div class="stat" data-scrub="rise"><span class="n">399</span><span>backend commits</span></div>
+    </div>
+  </section>
+</ProjectLayout>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-s);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    max-width: 44rem;
+    margin-bottom: var(--space-l);
+  }
+
+  .consoles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: var(--space-xl);
+  }
+
+  /* CRT console bezel */
+  .console {
+    background: #11121f;
+    border: 3px solid var(--border);
+    border-radius: 8px;
+    padding: var(--space-m);
+    box-shadow: var(--shadow), inset 0 0 0 2px #000;
+  }
+
+  .console-label {
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: var(--space-s);
+  }
+
+  .screen {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 2px solid #000;
+    background: #000;
+  }
+
+  .screen img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .console-desc {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    padding-top: var(--space-s);
+  }
+
+  .collab-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: var(--space-m);
+  }
+
+  .stat {
+    border: 2px solid var(--border);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+    display: grid;
+    gap: var(--space-2xs);
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .stat .n {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--accent);
+  }
+
+  .stat span:last-child {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

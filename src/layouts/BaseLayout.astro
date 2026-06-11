@@ -1,0 +1,74 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import SEO from '@components/SEO.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import type { ThemeId } from '@lib/themes';
+import { THEMES } from '@lib/themes';
+
+// base fonts (every page)
+import '@fontsource-variable/space-grotesk/index.css';
+import '@fontsource-variable/inter/index.css';
+
+// design system: tokens first, then base styles, then the theme worlds.
+// Theme files are tiny custom-property blocks — loading them globally lets
+// homepage teaser cards preview any world via data-theme.
+import '@styles/tokens.css';
+import '@styles/global.css';
+import '@styles/themes/bettermap.css';
+import '@styles/themes/unstable-rifts.css';
+import '@styles/themes/naucto.css';
+import '@styles/themes/epiwise.css';
+import '@styles/themes/klesia.css';
+import '@styles/themes/biotemporal.css';
+import '@styles/themes/job-finder.css';
+import '@styles/themes/orgs.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  theme?: ThemeId;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+}
+
+const { title, description, theme = 'louis', ogImage, ogType } = Astro.props;
+const themeMeta = THEMES[theme];
+---
+
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <SEO {title} {description} themeColor={themeMeta.themeColor} {ogImage} {ogType} />
+    <slot name="head" />
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // ClientRouter swaps <html> attributes from the incoming page, but make
+      // the theme explicit so the swap can never leave a stale world behind.
+      document.addEventListener('astro:before-swap', (event) => {
+        const next = (event as any).newDocument as Document;
+        const theme = next.documentElement.dataset.theme;
+        if (theme) document.documentElement.dataset.theme = theme;
+      });
+    </script>
+    <script>
+      import { onPageLoad } from '@scripts/motion';
+      import { initScrollEffects } from '@scripts/scroll-effects';
+
+      onPageLoad(initScrollEffects);
+    </script>
+  </body>
+</html>

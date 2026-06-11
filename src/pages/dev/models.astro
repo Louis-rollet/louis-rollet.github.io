@@ -1,0 +1,109 @@
+---
+/**
+ * QA harness: every blocky model from the manifest, with clip + skin
+ * switchers. Not linked from anywhere and noindexed — used to verify the
+ * custom Hytale loader against the whole bestiary.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ModelViewer from '@components/islands/ModelViewer.tsx';
+import { getAllModels } from '@lib/assets';
+
+const models = getAllModels();
+---
+
+<BaseLayout title="Model harness — dev" description="Internal model QA page." theme="unstable-rifts">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+  </Fragment>
+  <div class="container">
+    <h1>Blocky model harness</h1>
+    <p class="hint">{models.length} models from the manifest. Drag to rotate. Buttons switch clips/skins.</p>
+    <div class="grid">
+      {
+        models.map((model) => (
+          <section class="cell">
+            <h2>
+              {model.name} <span class="cat">{model.category}</span>
+            </h2>
+            <ModelViewer
+              client:visible
+              modelSrc={model.model}
+              textureSrc={model.texture}
+              animations={model.animations}
+              variants={
+                model.textures.length > 1
+                  ? model.textures.map((src) => ({
+                      name: src.split('/').pop()!.replace('.png', '').slice(0, 14),
+                      src,
+                    }))
+                  : []
+              }
+              label={model.name}
+              height={300}
+              showControls
+            />
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--step-3);
+    padding-top: var(--space-xl);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    margin-bottom: var(--space-l);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+    gap: var(--space-l);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .cell {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+  }
+
+  .cell h2 {
+    font-size: var(--step-0);
+    margin-bottom: var(--space-s);
+  }
+
+  .cat {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    font-weight: 400;
+  }
+
+  :global(.mv-chip) {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  :global(.mv-chip[data-active='true']) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  :global(.mv-fallback) {
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+  }
+</style>

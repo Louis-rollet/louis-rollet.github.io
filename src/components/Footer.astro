@@ -1,0 +1,58 @@
+---
+import { getOwner } from '@lib/portfolio';
+
+const owner = getOwner();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {owner.fullName} · {owner.location.base}</p>
+    <ul class="social">
+      {
+        (owner.socialLinks ?? []).map((link) => (
+          <li>
+            <a href={link.url} rel="noopener noreferrer" target="_blank">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: var(--space-3xl);
+    padding-block: var(--space-l);
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .social a {
+    color: var(--text-muted);
+  }
+
+  .social a:hover {
+    color: var(--accent);
+  }
+</style>

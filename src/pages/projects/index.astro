@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ArchiveCard from '@components/archive/ArchiveCard.astro';
+import {
+  assertFeaturedPagesExist,
+  getArchiveProjects,
+  getFeaturedProjects,
+} from '@lib/curation';
+import '@styles/themes/archive-cards.css';
+import '@fontsource/press-start-2p/index.css';
+
+// Build-time guard: a featured slug without a bespoke page fails the build.
+assertFeaturedPagesExist(import.meta.glob('./*.astro'));
+
+const featured = getFeaturedProjects();
+const archive = getArchiveProjects();
+---
+
+<BaseLayout
+  title="Projects — Louis Rollet"
+  description="All projects: Hytale mods, AI agents, machine learning research, web platforms, game jams and systems programming."
+>
+  <div class="container">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p>
+        Each featured project is a world of its own — click through to explore it.
+        The rest of the archive expands in place.
+      </p>
+    </header>
+
+    <section aria-label="Featured projects">
+      <h2>Featured worlds</h2>
+      <div class="grid">
+        {featured.map((project) => <ArchiveCard {project} />)}
+      </div>
+    </section>
+
+    <section aria-label="More projects">
+      <h2>The archive</h2>
+      <div class="grid">
+        {archive.map((project) => <ArchiveCard {project} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--space-2xl) var(--space-xl);
+    max-width: 44rem;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    margin-bottom: var(--space-s);
+  }
+
+  .page-head p {
+    color: var(--text-muted);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-l);
+  }
+
+  section {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+</style>

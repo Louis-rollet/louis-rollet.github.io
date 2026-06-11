@@ -1,0 +1,39 @@
+{
+  "name": "louis-rollet.github.io",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run prep && astro dev",
+    "prep": "node scripts/prepare-assets.mjs && node scripts/generate-og.mjs",
+    "prebuild": "npm run prep",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^5.0.7",
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/alegreya": "^5.2.8",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/source-serif-4": "^5.2.9",
+    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "@fontsource/press-start-2p": "^5.2.7",
+    "@fontsource/unbounded": "^5.2.8",
+    "astro": "^6.4.6",
+    "gsap": "^3.15.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.184.1",
+    "playwright": "^1.60.0",
+    "sharp": "^0.35.0",
+    "typescript": "^6.0.3"
+  }
+}

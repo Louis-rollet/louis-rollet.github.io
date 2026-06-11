@@ -1,0 +1,66 @@
+---
+import type { LinkRef } from '@lib/types';
+
+interface Props {
+  links: LinkRef[];
+}
+
+const { links } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <ul class="links">
+      {links.map((link) => (
+        <li>
+          <a href={link.url} rel="noopener noreferrer" target="_blank">
+            {link.label}
+            <svg
+              viewBox="0 0 24 24"
+              width="13"
+              height="13"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: var(--space-xs) var(--space-m);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step--1);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  a:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+</style>

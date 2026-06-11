@@ -1,0 +1,36 @@
+/* Naucto — fantasy console night.
+   Grounded in the pixel moon logo + TIC-80/PICO-8 style limited palettes. */
+[data-theme='naucto'] {
+  --bg: #1a1c2c;
+  --bg-raised: #29366f;
+  --bg-overlay: #29366fe6;
+  --text: #f4f4f4;
+  --text-muted: #94b0c2;
+  --accent: #e0d068;
+  --accent-2: #41a6f6;
+  --on-accent: #1a1c2c;
+  --border: #3b5dc9;
+  --shadow-color: rgb(0 0 0 / 0.5);
+
+  --console-pink: #ef7d57;
+  --console-green: #38b764;
+
+  --font-display: 'Press Start 2P', 'Space Grotesk', monospace;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --radius: 0px;
+  --radius-sm: 0px;
+  --shadow: 4px 4px 0 rgb(0 0 0 / 0.4);
+  --motif-bg: none;
+
+  color-scheme: dark;
+}
+
+/* Pixel display font runs huge — compensate. */
+[data-theme='naucto'] h1,
+[data-theme='naucto'] h2,
+[data-theme='naucto'] h3 {
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-size: 0.8em;
+}

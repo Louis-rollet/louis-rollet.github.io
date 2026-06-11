@@ -1,0 +1,233 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+
+/**
+ * Decorative neural network: 4-5-5-3 layers as an SVG whose edges draw
+ * themselves on scroll. Geometry is generated at build time.
+ */
+const layers = [4, 5, 5, 3];
+const W = 760;
+const H = 380;
+const layerX = (i: number) => 80 + (i * (W - 160)) / (layers.length - 1);
+const nodeY = (count: number, j: number) => (H * (j + 1)) / (count + 1);
+
+const nodes = layers.flatMap((count, i) =>
+  Array.from({ length: count }, (_, j) => ({
+    x: layerX(i),
+    y: nodeY(count, j),
+    layer: i,
+    anomaly: i === layers.length - 1 && j === 0,
+  }))
+);
+
+const edges: { x1: number; y1: number; x2: number; y2: number; hot: boolean }[] = [];
+for (let i = 0; i < layers.length - 1; i++) {
+  for (let a = 0; a < layers[i]!; a++) {
+    for (let b = 0; b < layers[i + 1]!; b++) {
+      edges.push({
+        x1: layerX(i),
+        y1: nodeY(layers[i]!, a),
+        x2: layerX(i + 1),
+        y2: nodeY(layers[i + 1]!, b),
+        hot: i === layers.length - 2 && b === 0 && a % 2 === 0,
+      });
+    }
+  }
+}
+---
+
+<ProjectLayout slug="klesia-dsn-anomaly-detection">
+  <section aria-label="Neural network">
+    <h2>From raw DSN to red flags</h2>
+    <p class="hint">
+      Company payroll declarations (DSN) go in; anomaly probabilities come
+      out. The network below draws itself the way the project came together —
+      data first, layers next, alerts last. (Illustrative — the real data is
+      confidential.)
+    </p>
+
+    <figure class="nn-figure">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Neural network diagram with an anomaly output highlighted">
+        {
+          edges.map((edge) => (
+            <path
+              d={`M${edge.x1} ${edge.y1} C ${(edge.x1 + edge.x2) / 2} ${edge.y1}, ${(edge.x1 + edge.x2) / 2} ${edge.y2}, ${edge.x2} ${edge.y2}`}
+              pathLength="1"
+              class:list={['edge', { hot: edge.hot }]}
+              data-scrub="draw"
+            />
+          ))
+        }
+        {
+          nodes.map((node) => (
+            <circle
+              cx={node.x}
+              cy={node.y}
+              r={node.anomaly ? 13 : 9}
+              class:list={['node', { anomaly: node.anomaly }]}
+              data-pulse
+            />
+          ))
+        }
+      </svg>
+      <figcaption>
+        <span class="legend"><span class="dot dot-in"></span> DSN features</span>
+        <span class="legend"><span class="dot dot-hidden"></span> hidden layers (PyTorch)</span>
+        <span class="legend"><span class="dot dot-anomaly"></span> anomaly alert</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section aria-label="Pipeline">
+    <h2>The pipeline</h2>
+    <ol class="steps">
+      <li data-scrub="rise">
+        <span class="step-n">01</span>
+        <div><strong>Extract</strong><p>Query Klesia's warehouses with SAS Enterprise Guide.</p></div>
+      </li>
+      <li data-scrub="rise">
+        <span class="step-n">02</span>
+        <div><strong>Clean</strong><p>Turn messy DSN declarations into modelling datasets (SAS + Python).</p></div>
+      </li>
+      <li data-scrub="rise">
+        <span class="step-n">03</span>
+        <div><strong>Train</strong><p>PyTorch neural networks on Azure ML experiments.</p></div>
+      </li>
+      <li data-scrub="rise">
+        <span class="step-n">04</span>
+        <div><strong>Compare</strong><p>Benchmark against the existing rule-based detector to find where ML wins.</p></div>
+      </li>
+    </ol>
+  </section>
+</ProjectLayout>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-s);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    max-width: 46rem;
+    margin-bottom: var(--space-l);
+  }
+
+  .nn-figure {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+    box-shadow: var(--shadow);
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .edge {
+    fill: none;
+    stroke: color-mix(in srgb, var(--accent) 28%, transparent);
+    stroke-width: 1;
+  }
+
+  .edge.hot {
+    stroke: color-mix(in srgb, var(--accent-2) 65%, transparent);
+    stroke-width: 1.6;
+  }
+
+  .node {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .node.anomaly {
+    stroke: var(--accent-2);
+    fill: color-mix(in srgb, var(--accent-2) 25%, var(--bg));
+  }
+
+  /* pulse once arrived (class set by scroll-effects) */
+  .node.is-pulsing {
+    animation: node-pulse 2.6s ease-in-out infinite;
+  }
+
+  .node.anomaly.is-pulsing {
+    animation: anomaly-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes node-pulse {
+    0%, 100% { stroke-width: 2; }
+    50% { stroke-width: 3.5; }
+  }
+
+  @keyframes anomaly-pulse {
+    0%, 100% { r: 13; }
+    50% { r: 16; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .node.is-pulsing,
+    .node.anomaly.is-pulsing {
+      animation: none;
+    }
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    justify-content: center;
+    padding-top: var(--space-s);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .dot-in { background: var(--accent); }
+  .dot-hidden { background: color-mix(in srgb, var(--accent) 45%, var(--bg)); border: 1px solid var(--accent); }
+  .dot-anomaly { background: var(--accent-2); }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-m);
+  }
+
+  .steps li {
+    display: flex;
+    gap: var(--space-s);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+  }
+
+  .step-n {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: var(--step-1);
+  }
+
+  .steps p {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

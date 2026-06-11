@@ -1,0 +1,56 @@
+---
+/**
+ * Designed stand-in shown wherever an expected asset is missing from
+ * assets/. Keeps every page presentable while content is still arriving.
+ */
+interface Props {
+  label?: string;
+  ratio?: string;
+}
+
+const { label = 'Visual coming soon', ratio = '16 / 9' } = Astro.props;
+---
+
+<div class="placeholder" style={`aspect-ratio: ${ratio};`} role="img" aria-label={label}>
+  <svg
+    viewBox="0 0 24 24"
+    width="32"
+    height="32"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+  </svg>
+  <span>{label}</span>
+</div>
+
+<style>
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    width: 100%;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 12px,
+        color-mix(in srgb, var(--border) 18%, transparent) 12px,
+        color-mix(in srgb, var(--border) 18%, transparent) 13px
+      ),
+      var(--bg-raised);
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    text-align: center;
+    padding: var(--space-m);
+  }
+</style>

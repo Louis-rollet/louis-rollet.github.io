@@ -1,0 +1,5723 @@
+{
+  "schemaVersion": "2.0-data-only-with-timelines",
+  "generatedAt": "2026-06-11",
+  "language": "en",
+  "owner": {
+    "fullName": "Louis Rollet",
+    "preferredName": "Louis",
+    "currentTitle": "4th-year EPITECH student and visiting Computer Science student at Tsinghua University",
+    "headline": "Computer science student focused on AI, machine learning, full-stack engineering, real-time collaboration systems, and game development.",
+    "shortBio": "I am a French computer science student at EPITECH and a visiting Computer Science student at Tsinghua University. I work across data science, machine learning, LLM agents, full-stack development, real-time collaborative systems, and game development. My recent work includes Hytale mods used by a large community, a collaborative browser-based game creation platform, and AI systems for geospatial and insurance-data use cases.",
+    "longBio": "I am currently finishing my 4th year at EPITECH while completing a one-year exchange at Tsinghua University in Beijing. My academic path focuses on computer science, AI, data science, distributed systems, big data, NLP, computer graphics, time-series analysis, and web information retrieval. Professionally, I have worked as a data science intern at Klesia, a full-stack developer at CoxiDev, an AI intern at Geomatys on the EpiWise geospatial platform, and a game programmer at Ninesliced. In parallel, I build Hytale mods, game jam projects, machine learning research prototypes, and Naucto, a collaborative web platform for creating and publishing browser-based games.",
+    "location": {
+      "base": "Montpellier, Occitanie, France",
+      "currentContext": "Visiting student at Tsinghua University, Beijing, China"
+    },
+    "contacts": {
+      "email": "lrollet66@gmail.com",
+      "academicEmail": "louis.rollet@epitech.eu",
+      "phone": "+33 6 02 27 09 49",
+      "github": "https://github.com/Louis-rollet",
+      "linkedin": "https://www.linkedin.com/in/louis-rollet",
+      "openreview": "https://openreview.net/profile?id=~Louis_Rollet1",
+      "ninesliced": "https://ninesliced.com/"
+    },
+    "availability": {
+      "status": "open_to_opportunities",
+      "summary": "Open to AI, machine learning, software engineering, data science, and game development opportunities.",
+      "preferredDomains": [
+        "AI / Machine Learning",
+        "Software Engineering",
+        "Data Science",
+        "Game Development"
+      ]
+    },
+    "socialLinks": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Louis-rollet"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/louis-rollet"
+      },
+      {
+        "label": "Ninesliced",
+        "url": "https://ninesliced.com/"
+      },
+      {
+        "label": "OpenReview",
+        "url": "https://openreview.net/profile?id=~Louis_Rollet1"
+      }
+    ]
+  },
+  "homepage": {
+    "hero": {
+      "eyebrow": "AI · Software Engineering · Game Development",
+      "title": "Building intelligent tools, collaborative platforms, and game systems.",
+      "subtitle": "I am Louis Rollet, a French EPITECH student currently on exchange at Tsinghua University. I work across AI agents, machine learning, backend/frontend engineering, WebRTC collaboration, and Hytale modding.",
+      "highlightMetrics": [
+        {
+          "label": "BetterMap downloads",
+          "value": "824K+"
+        },
+        {
+          "label": "Unstable Rifts contest result",
+          "value": "5th place / $1,000 prize"
+        },
+        {
+          "label": "Naucto development",
+          "value": "2+ years / 6-person team"
+        },
+        {
+          "label": "EPITECH projects",
+          "value": "20+ technical projects"
+        }
+      ]
+    },
+    "aboutCards": [
+      {
+        "title": "AI & Data Science",
+        "description": "Built ML and agentic systems with PyTorch, Azure ML, LangChain, LangGraph, geospatial APIs, and SAS/Python data pipelines."
+      },
+      {
+        "title": "Web & Systems Engineering",
+        "description": "Developed full-stack products with React, TypeScript, NestJS, Prisma, PostgreSQL, Docker, WebRTC, Yjs, S3/CDN infrastructure, and generated API clients."
+      },
+      {
+        "title": "Game Development & Modding",
+        "description": "Created Hytale systems, custom weapons, persistent maps, party mechanics, Godot jam games, C++ engines, raytracers, and collaborative browser-based game tooling."
+      }
+    ]
+  },
+  "education": [
+    {
+      "id": "education-tsinghua-exchange",
+      "institution": "Tsinghua University",
+      "schoolOrDepartment": "Department of Computer Science",
+      "location": "Beijing, China",
+      "type": "Exchange year",
+      "degreeOrProgram": "Visiting Student, Computer Science",
+      "startDate": "2025-09",
+      "endDate": "2026-07",
+      "gpa": "3.0",
+      "status": "current",
+      "description": "One-year exchange in the Department of Computer Science with theoretical and applied coursework in machine learning, distributed databases, big data, NLP, computer graphics, web information retrieval, time-series analysis, parallelization, database query optimization, linear programming, and the mathematics underpinning machine learning algorithms.",
+      "courses": [
+        "Advanced Machine Learning",
+        "Distributed Databases",
+        "Big Data",
+        "Combinatorics and Algorithms",
+        "Natural Language Processing",
+        "Computer Graphics",
+        "Web Information Retrieval",
+        "Time Series Analysis"
+      ],
+      "activities": [
+        "Game Development Club",
+        "Competitive Swimming Club"
+      ],
+      "timeline": {
+        "startDate": "2025-09",
+        "endDate": "2026-07",
+        "precision": "month",
+        "summary": "Tsinghua exchange year progression across advanced CS coursework, research/course projects, and student activities.",
+        "lanes": [
+          {
+            "id": "start",
+            "label": "Start",
+            "order": 1
+          },
+          {
+            "id": "coursework",
+            "label": "Coursework",
+            "order": 2
+          },
+          {
+            "id": "projects",
+            "label": "Projects",
+            "order": 3
+          },
+          {
+            "id": "activities",
+            "label": "Activities",
+            "order": 4
+          },
+          {
+            "id": "milestone",
+            "label": "Milestone",
+            "order": 5
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "tsinghua-exchange-start",
+            "date": "2025-09",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "Exchange year started",
+            "description": "Started the one-year Computer Science exchange at Tsinghua University in Beijing.",
+            "tags": [
+              "Tsinghua",
+              "exchange"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "start"
+          },
+          {
+            "id": "tsinghua-core-courses",
+            "date": "2025-09",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "coursework",
+            "title": "Advanced CS coursework",
+            "description": "Started coursework in advanced machine learning, distributed databases, big data, NLP, computer graphics, web information retrieval, and time-series analysis.",
+            "tags": [
+              "machine learning",
+              "distributed databases",
+              "NLP",
+              "time series"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "coursework"
+          },
+          {
+            "id": "tsinghua-projects",
+            "date": "2025-12",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "projects",
+            "title": "Course projects and research work",
+            "description": "Completed or developed major course projects such as movie recommendation, Job Finder, and BioTemporal-HAR.",
+            "tags": [
+              "course projects",
+              "research"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "projects"
+          },
+          {
+            "id": "tsinghua-activities",
+            "date": "2026",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "activity",
+            "title": "Game development and swimming clubs",
+            "description": "Participated in the Game Development Club and Competitive Swimming Club during the exchange year.",
+            "tags": [
+              "game development club",
+              "swimming"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "activities"
+          },
+          {
+            "id": "tsinghua-exchange-end",
+            "date": "2026-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "milestone",
+            "title": "Exchange year completion",
+            "description": "Expected completion of the Tsinghua exchange year.",
+            "tags": [
+              "exchange completion"
+            ],
+            "status": "planned",
+            "metrics": [],
+            "links": [],
+            "lane": "milestone"
+          }
+        ],
+        "recurringTimepoints": []
+      }
+    },
+    {
+      "id": "education-epitech",
+      "institution": "EPITECH - European Institute of Technology",
+      "schoolOrDepartment": "European Institute of Technology",
+      "location": "Montpellier, France",
+      "type": "Master-level engineering curriculum",
+      "degreeOrProgram": "Expert in Information Technologies, Computer Science",
+      "startDate": "2022-09",
+      "endDate": "2027-08",
+      "gpa": "3.44",
+      "status": "in_progress",
+      "description": "Project-based computer science curriculum covering low-level programming, advanced C++, artificial intelligence, machine learning, cybersecurity, DevOps, functional programming, object-oriented programming, and software engineering.",
+      "courses": [
+        "C programming",
+        "Advanced C++",
+        "Artificial Intelligence / Machine Learning",
+        "Cybersecurity",
+        "DevOps",
+        "Functional programming",
+        "Object-oriented programming"
+      ],
+      "highlights": [
+        "20+ individual and group software projects",
+        "Games and engines developed with C/C++ and constrained libraries",
+        "Linux systems projects including re-implementations of standard C library tools",
+        "Machine learning projects including a neural network built from scratch",
+        "Two-year end-of-studies web game-creation platform project named Naucto"
+      ],
+      "timeline": {
+        "startDate": "2022-09",
+        "endDate": "2027-08",
+        "precision": "month",
+        "summary": "EPITECH progression from systems programming foundations to C++ projects, internships, Tsinghua exchange, and end-of-studies project.",
+        "lanes": [
+          {
+            "id": "start",
+            "label": "Start",
+            "order": 1
+          },
+          {
+            "id": "coursework",
+            "label": "Coursework",
+            "order": 2
+          },
+          {
+            "id": "projects",
+            "label": "Projects",
+            "order": 3
+          },
+          {
+            "id": "activities",
+            "label": "Activities",
+            "order": 4
+          },
+          {
+            "id": "milestone",
+            "label": "Milestone",
+            "order": 5
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "epitech-start",
+            "date": "2022-09",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "EPITECH program started",
+            "description": "Started the RNCP 7 Expert in Information Technologies program at EPITECH Montpellier.",
+            "tags": [
+              "EPITECH"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "start"
+          },
+          {
+            "id": "epitech-c-foundations",
+            "date": "2023",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "coursework",
+            "title": "C and systems foundations",
+            "description": "Worked on Linux, C programming, reimplementing standard functions, systems programming, and team projects.",
+            "tags": [
+              "C",
+              "Linux",
+              "systems programming"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "coursework"
+          },
+          {
+            "id": "epitech-corewar",
+            "date": "2023",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "projects",
+            "title": "Corewar project",
+            "description": "Built a VM where assembly-like programs battle in memory.",
+            "tags": [
+              "Corewar",
+              "VM"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "projects"
+          },
+          {
+            "id": "epitech-advanced-cpp-projects",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "projects",
+            "title": "Advanced C++ projects",
+            "description": "Worked on larger C++ projects such as R-Type, Raytracer, Arcade, and Zappy.",
+            "tags": [
+              "C++",
+              "R-Type",
+              "Raytracer",
+              "Arcade",
+              "Zappy"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "projects"
+          },
+          {
+            "id": "epitech-naucto-start",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "projects",
+            "title": "Naucto end-of-studies project started",
+            "description": "Started the long-term Naucto end-of-studies project with a team of six.",
+            "tags": [
+              "Naucto",
+              "WebRTC",
+              "Yjs"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "projects"
+          },
+          {
+            "id": "epitech-tsinghua-exchange",
+            "date": "2025-09",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "milestone",
+            "title": "Tsinghua exchange year",
+            "description": "Started the Tsinghua University exchange year as part of the EPITECH curriculum progression.",
+            "tags": [
+              "Tsinghua",
+              "exchange"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "milestone"
+          },
+          {
+            "id": "epitech-naucto-greenlight",
+            "date": "2026-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "milestone",
+            "title": "Naucto greenlight jury",
+            "description": "Planned greenlight jury for evaluating project advancement and work sufficiency.",
+            "tags": [
+              "Naucto",
+              "greenlight jury"
+            ],
+            "status": "planned",
+            "metrics": [],
+            "links": [],
+            "lane": "milestone"
+          },
+          {
+            "id": "epitech-graduation",
+            "date": "2027-08",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "milestone",
+            "title": "Expected graduation",
+            "description": "Expected completion of the EPITECH program.",
+            "tags": [
+              "graduation"
+            ],
+            "status": "planned",
+            "metrics": [],
+            "links": [],
+            "lane": "milestone"
+          }
+        ],
+        "recurringTimepoints": []
+      }
+    },
+    {
+      "id": "education-baccalaureate",
+      "institution": "Lycée Jean-Henri Fabre",
+      "location": "France",
+      "type": "High school",
+      "degreeOrProgram": "Baccalauréat général with Mathematics and Computer Science focus",
+      "startDate": "2020-09",
+      "endDate": "2022-07",
+      "timeline": {
+        "startDate": "2020-09",
+        "endDate": "2022-07",
+        "precision": "month",
+        "summary": "French Baccalaureate in Mathematics and Computer Science.",
+        "lanes": [
+          {
+            "id": "start",
+            "label": "Start",
+            "order": 1
+          },
+          {
+            "id": "coursework",
+            "label": "Coursework",
+            "order": 2
+          },
+          {
+            "id": "projects",
+            "label": "Projects",
+            "order": 3
+          },
+          {
+            "id": "activities",
+            "label": "Activities",
+            "order": 4
+          },
+          {
+            "id": "milestone",
+            "label": "Milestone",
+            "order": 5
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "bac-start",
+            "date": "2020-09",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "Baccalaureate started",
+            "description": "Started the French general baccalaureate path at Lycée Jean-Henri Fabre.",
+            "tags": [
+              "baccalaureate"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "start"
+          },
+          {
+            "id": "bac-specialization",
+            "date": "2021",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "coursework",
+            "title": "Mathematics and computer science focus",
+            "description": "Focused on mathematics and computer science before higher education in software engineering.",
+            "tags": [
+              "mathematics",
+              "computer science"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "coursework"
+          },
+          {
+            "id": "bac-graduation",
+            "date": "2022-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "milestone",
+            "title": "Baccalaureate completed",
+            "description": "Completed the Baccalauréat général.",
+            "tags": [
+              "graduation"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "milestone"
+          }
+        ],
+        "recurringTimepoints": []
+      }
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-ninesliced",
+      "organization": "Ninesliced",
+      "role": "Game Programmer",
+      "location": "Remote / Game development community",
+      "startDate": "2026-01",
+      "endDate": null,
+      "current": true,
+      "type": "Game development / Hytale modding",
+      "summary": "Game programmer working on Hytale modding and game development projects including BetterMap, Unstable Rifts, Hylamity, and Electrain.",
+      "responsibilities": [
+        "Implemented Hytale gameplay systems in Java, including enemies, custom weapons, armor mechanics, party systems, map systems, cave mode, and waypoint improvements.",
+        "Reviewed pull requests from contributors, handled user tickets, coordinated beta testing phases, and validated releases for BetterMap.",
+        "Maintained compatibility with frequent Hytale pre-release updates by shipping weekly patches when game changes broke mod behavior.",
+        "Helped recruit and coordinate multi-disciplinary teams including developers, builders, 3D artists, animators, weapon artists, and prop artists."
+      ],
+      "achievements": [
+        "BetterMap became the most downloaded Hytale mod and reached a large user base.",
+        "Unstable Rifts placed 5th in the Hytale x CurseForge New Worlds modding contest Experience category and won a $1,000 prize.",
+        "Handled high-volume community support during BetterMap peak usage, including 10+ tickets per day."
+      ],
+      "technologies": [
+        "Java",
+        "Hytale modding",
+        "Game systems",
+        "Godot",
+        "GitHub",
+        "Community support",
+        "Release management",
+        "Team management"
+      ],
+      "relatedProjectIds": [
+        "project-bettermap",
+        "project-unstable-rifts",
+        "project-hylamity",
+        "project-electrain"
+      ],
+      "timeline": {
+        "startDate": "2026-01",
+        "endDate": null,
+        "precision": "month",
+        "summary": "Current game-programming role across BetterMap, Unstable Rifts, Hylamity, and game-jam work.",
+        "lanes": [
+          {
+            "id": "onboarding",
+            "label": "Onboarding",
+            "order": 1
+          },
+          {
+            "id": "research",
+            "label": "Research / Discovery",
+            "order": 2
+          },
+          {
+            "id": "implementation",
+            "label": "Implementation",
+            "order": 3
+          },
+          {
+            "id": "delivery",
+            "label": "Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact",
+            "order": 5
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "ninesliced-start",
+            "date": "2026-01",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "Game Programmer role started",
+            "description": "Started working on game development and Hytale modding projects under Ninesliced.",
+            "tags": [
+              "Ninesliced",
+              "game development"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "onboarding"
+          },
+          {
+            "id": "ninesliced-bettermap",
+            "date": "2026-01",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "implementation",
+            "title": "BetterMap development and maintenance",
+            "description": "Built and maintained BetterMap, handling PR reviews, releases, tickets, and weekly compatibility updates.",
+            "tags": [
+              "BetterMap",
+              "Java",
+              "maintenance"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          },
+          {
+            "id": "ninesliced-unstable-rifts",
+            "date": "2026-03",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "implementation",
+            "title": "Unstable Rifts contest production",
+            "description": "Coordinated and implemented gameplay systems for Unstable Rifts during the Hytale x CurseForge contest.",
+            "tags": [
+              "Unstable Rifts",
+              "team management"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          },
+          {
+            "id": "ninesliced-contest-result",
+            "date": "2026-05-11",
+            "endDate": null,
+            "precision": "day",
+            "approximate": false,
+            "type": "impact",
+            "title": "Top-5 contest result",
+            "description": "Unstable Rifts placed 5th and won a $1,000 prize.",
+            "tags": [
+              "award"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "impact"
+          },
+          {
+            "id": "ninesliced-hylamity",
+            "date": "2026-05",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "implementation",
+            "title": "Hylamity volunteer contribution",
+            "description": "Started contributing to Hylamity custom systems and weapons.",
+            "tags": [
+              "Hylamity",
+              "volunteer"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          }
+        ],
+        "recurringTimepoints": [
+          {
+            "id": "ninesliced-release-maintenance",
+            "startDate": "2026-01",
+            "endDate": null,
+            "precision": "month",
+            "frequency": "weekly",
+            "title": "Release and community maintenance loop",
+            "description": "Recurring release validation, communication, PR review, and user support work around active Hytale mods.",
+            "tags": [
+              "release management",
+              "community support"
+            ],
+            "lane": "delivery"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exp-geomatys-epiwise",
+      "organization": "Geomatys",
+      "role": "Artificial Intelligence Intern",
+      "location": "Montpellier, Occitanie, France",
+      "startDate": "2025-03",
+      "endDate": "2025-08",
+      "current": false,
+      "type": "Internship",
+      "summary": "Developed a geospatial LLM chatbot for EpiWise, an epidemic-risk application, enabling non-scientific users to interact with map layers, dates, model parameters, screenshots, and generated reports through an agentic interface.",
+      "responsibilities": [
+        "Implemented a ReAct agent with LangChain and LangGraph to interact with the Examind geospatial API and update map visualizations.",
+        "Built LLM tools for WFS and WMS APIs to retrieve geospatial context and change the displayed map state.",
+        "Integrated chatbot actions for changing layers, dates, and model parameters in the geospatial interface.",
+        "Implemented screenshot and report-generation workflows so users could receive a final report with the conversation history, map screenshots, and results.",
+        "Started implementation work around LLM protocols such as MCP and A2A for future interoperability."
+      ],
+      "achievements": [
+        "Contributed to the EpiWise project context during the period in which the project won the ESA Phi-Lab Grand Marathon first prize according to the CV."
+      ],
+      "technologies": [
+        "Python",
+        "LangChain",
+        "LangGraph",
+        "ReAct agents",
+        "Mistral",
+        "Examind",
+        "WFS",
+        "WMS",
+        "MCP",
+        "A2A",
+        "Geospatial APIs"
+      ],
+      "relatedProjectIds": [
+        "project-epiwise-chatbot"
+      ],
+      "timeline": {
+        "startDate": "2025-03",
+        "endDate": "2025-08",
+        "precision": "month",
+        "summary": "AI internship at Geomatys centered on a geospatial LLM chatbot for EpiWise.",
+        "lanes": [
+          {
+            "id": "onboarding",
+            "label": "Onboarding",
+            "order": 1
+          },
+          {
+            "id": "research",
+            "label": "Research / Discovery",
+            "order": 2
+          },
+          {
+            "id": "implementation",
+            "label": "Implementation",
+            "order": 3
+          },
+          {
+            "id": "delivery",
+            "label": "Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact",
+            "order": 5
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "geomatys-start",
+            "date": "2025-03",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "AI internship started",
+            "description": "Started the Artificial Intelligence internship at Geomatys in Montpellier.",
+            "tags": [
+              "Geomatys"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "onboarding"
+          },
+          {
+            "id": "geomatys-agent",
+            "date": "2025-04",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "implementation",
+            "title": "LangGraph/LangChain ReAct agent",
+            "description": "Implemented a ReAct agent to interact with the geospatial application and Examind APIs.",
+            "tags": [
+              "LangGraph",
+              "LangChain",
+              "ReAct"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          },
+          {
+            "id": "geomatys-tools",
+            "date": "2025-05",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "implementation",
+            "title": "Geospatial tool integration",
+            "description": "Added WFS/WMS tool calls and richer map context for chatbot answers.",
+            "tags": [
+              "WFS",
+              "WMS"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          },
+          {
+            "id": "geomatys-reporting",
+            "date": "2025-06",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Map screenshot and report workflow",
+            "description": "Enabled the chatbot to manipulate map state, take screenshots, and generate user-facing reports.",
+            "tags": [
+              "screenshots",
+              "reports"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "delivery"
+          },
+          {
+            "id": "geomatys-finish",
+            "date": "2025-08",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "end",
+            "title": "Internship completed",
+            "description": "Completed the 6-month AI internship and delivered the chatbot work.",
+            "tags": [
+              "internship"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "delivery"
+          }
+        ],
+        "recurringTimepoints": []
+      }
+    },
+    {
+      "id": "exp-coxidev",
+      "organization": "CoxiDev",
+      "role": "Full-Stack Developer / Microsoft Expert Intern",
+      "location": "France",
+      "startDate": "2024-09",
+      "endDate": "2025-03",
+      "current": false,
+      "type": "Internship",
+      "summary": "Contributed to full-stack development for CRM and Power BI client applications, focusing on custom applications, technical fixes, extensions, and deployed performance optimizations.",
+      "responsibilities": [
+        "Built custom CRM and Power BI applications for clients.",
+        "Resolved technical issues on deployed applications.",
+        "Developed new application extensions and implemented performance optimizations."
+      ],
+      "technologies": [
+        "Power BI",
+        "CRM",
+        "Full-stack development",
+        "Client applications",
+        "Performance optimization"
+      ],
+      "timeline": {
+        "startDate": "2024-09",
+        "endDate": "2025-03",
+        "precision": "month",
+        "summary": "Full-stack internship focused on CRM, Power BI, custom client applications, app extensions, and performance optimization.",
+        "lanes": [
+          {
+            "id": "onboarding",
+            "label": "Onboarding",
+            "order": 1
+          },
+          {
+            "id": "research",
+            "label": "Research / Discovery",
+            "order": 2
+          },
+          {
+            "id": "implementation",
+            "label": "Implementation",
+            "order": 3
+          },
+          {
+            "id": "delivery",
+            "label": "Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact",
+            "order": 5
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "coxidev-start",
+            "date": "2024-09",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "Full-stack internship started",
+            "description": "Started at CoxiDev on CRM, Power BI, and Microsoft-oriented client application work.",
+            "tags": [
+              "CoxiDev",
+              "CRM",
+              "Power BI"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "onboarding"
+          },
+          {
+            "id": "coxidev-custom-apps",
+            "date": "2024-10",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "implementation",
+            "title": "Custom client applications",
+            "description": "Contributed to full-stack development by building custom applications for clients.",
+            "tags": [
+              "full-stack",
+              "client apps"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          },
+          {
+            "id": "coxidev-extensions-optimization",
+            "date": "2025-01",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "implementation",
+            "title": "Extensions and performance optimization",
+            "description": "Resolved technical issues, developed app extensions, and implemented performance optimizations on deployed applications.",
+            "tags": [
+              "optimization",
+              "extensions"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          },
+          {
+            "id": "coxidev-end",
+            "date": "2025-03",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "end",
+            "title": "Internship completed",
+            "description": "Completed the full-stack internship period.",
+            "tags": [
+              "internship"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "delivery"
+          }
+        ],
+        "recurringTimepoints": []
+      }
+    },
+    {
+      "id": "exp-klesia",
+      "organization": "Klesia",
+      "role": "Data Scientist",
+      "location": "Montreuil, Île-de-France, France",
+      "startDate": "2023-07",
+      "endDate": "2023-12",
+      "current": false,
+      "type": "Internship",
+      "summary": "Worked with the data science department on a research-oriented machine learning project for detecting company insurance payment anomalies in DSN data and improving an existing non-ML anomaly detection approach.",
+      "responsibilities": [
+        "Learned and used SAS Enterprise Guide to understand and query Klesia databases.",
+        "Created datasets from raw, uncleaned internal data using SAS Enterprise Guide and Python.",
+        "Designed feature engineering and embedding approaches for company-level anomaly detection.",
+        "Built a PyTorch neural network trained and evaluated through Azure ML to detect DSN anomalies."
+      ],
+      "technologies": [
+        "SAS Enterprise Guide",
+        "Python",
+        "PyTorch",
+        "Azure ML",
+        "Data cleaning",
+        "Feature engineering",
+        "Machine learning"
+      ],
+      "relatedProjectIds": [
+        "project-klesia-dsn-anomaly-detection"
+      ],
+      "timeline": {
+        "startDate": "2023-07",
+        "endDate": "2023-12",
+        "precision": "month",
+        "summary": "Data-science internship from SAS data extraction to PyTorch/Azure ML anomaly-detection experiments.",
+        "lanes": [
+          {
+            "id": "onboarding",
+            "label": "Onboarding",
+            "order": 1
+          },
+          {
+            "id": "research",
+            "label": "Research / Discovery",
+            "order": 2
+          },
+          {
+            "id": "implementation",
+            "label": "Implementation",
+            "order": 3
+          },
+          {
+            "id": "delivery",
+            "label": "Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact",
+            "order": 5
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "exp-klesia-start",
+            "date": "2023-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "Data Scientist internship started",
+            "description": "Started the Klesia internship in the Data Science department.",
+            "tags": [
+              "Klesia"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "onboarding"
+          },
+          {
+            "id": "exp-klesia-sas",
+            "date": "2023-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "research",
+            "title": "SAS and DSN data access",
+            "description": "Learned SAS and queried Klesia databases to understand and extract DSN-related data.",
+            "tags": [
+              "SAS",
+              "DSN"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "research"
+          },
+          {
+            "id": "exp-klesia-dataset",
+            "date": "2023-08",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "implementation",
+            "title": "Dataset built from scratch",
+            "description": "Built datasets from raw enterprise data using SAS Enterprise Guide and Python.",
+            "tags": [
+              "Python",
+              "dataset"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          },
+          {
+            "id": "exp-klesia-model",
+            "date": "2023-10",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "implementation",
+            "title": "PyTorch model on Azure ML",
+            "description": "Created neural-network experiments with PyTorch to detect DSN anomalies on Azure ML.",
+            "tags": [
+              "PyTorch",
+              "Azure ML"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "implementation"
+          },
+          {
+            "id": "exp-klesia-end",
+            "date": "2023-12",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "end",
+            "title": "Internship completed",
+            "description": "Completed the 6-month data-science internship.",
+            "tags": [
+              "internship"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "delivery"
+          }
+        ],
+        "recurringTimepoints": []
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-bettermap",
+      "slug": "bettermap",
+      "title": "BetterMap",
+      "subtitle": "The most downloaded Hytale mod: persistent exploration, cave maps, waypoints, shared mapping, and fast weekly compatibility updates.",
+      "category": "Hytale mod",
+      "status": "released",
+      "startDate": "2026",
+      "endDate": null,
+      "teamSize": "Core maintainers plus contributors",
+      "role": "Original idea owner / core developer / maintainer",
+      "shortDescription": "A Hytale map improvement mod built around persistent exploration: explored areas remain saved, caves can be mapped, waypoints are easier to manage, and the map becomes more useful for long-term play.",
+      "longDescription": "BetterMap is a quality-of-life Hytale mod designed to solve the problem of the default map forgetting explored areas. It records visited map data across sessions, adds cave visualization, improves waypoint workflows, provides admin configuration, supports linked/shared exploration, and includes performance strategies for chunk loading and map quality settings.",
+      "problem": "The default Hytale map only shows a local circular area and forgets where players have been after they move away.",
+      "solution": "Persist exploration data per world, add cave-specific mapping, improve waypoint management, and optimize rendering/loading so exploration remains useful at scale.",
+      "responsibilities": [
+        "Defined the original product idea: improving the Hytale map with persistent exploration and quality-of-life map tooling.",
+        "Implemented the base persistent map system and core mod behavior.",
+        "Reviewed pull requests from contributors and validated changes before release.",
+        "Handled user tickets and feedback from a large user base, including 10+ tickets per day at peak usage.",
+        "Managed release communication, beta testing phases, and release validation.",
+        "Designed and implemented cave mode and the improved waypoint system.",
+        "Shipped frequent compatibility patches for weekly Hytale pre-release updates that often broke the mod."
+      ],
+      "features": [
+        "Persistent exploration map",
+        "Cave mode",
+        "Better waypoint system",
+        "Shared map functionality",
+        "Configurable UI",
+        "Performance-oriented rendering",
+        "Community support workflow"
+      ],
+      "metrics": [
+        {
+          "label": "CurseForge downloads",
+          "value": "824,090"
+        },
+        {
+          "label": "GitHub stars",
+          "value": "49"
+        },
+        {
+          "label": "GitHub forks",
+          "value": "12"
+        },
+        {
+          "label": "GitHub commits",
+          "value": "293"
+        },
+        {
+          "label": "CurseForge comments",
+          "value": "1.1K"
+        },
+        {
+          "label": "User base handled",
+          "value": "20,000+"
+        }
+      ],
+      "technologies": [
+        "Java",
+        "Hytale modding",
+        "Config systems",
+        "Performance optimization",
+        "GitHub PR review",
+        "Community support",
+        "Release management"
+      ],
+      "links": [
+        {
+          "type": "curseforge",
+          "label": "CurseForge",
+          "url": "https://www.curseforge.com/hytale/mods/bettermap"
+        },
+        {
+          "type": "github",
+          "label": "Source code",
+          "url": "https://github.com/ninesliced/Hytale-BetterMap"
+        },
+        {
+          "type": "team",
+          "label": "Ninesliced",
+          "url": "https://ninesliced.com/"
+        }
+      ],
+      "timeline": {
+        "startDate": "2026-01",
+        "endDate": null,
+        "precision": "month",
+        "summary": "From the original persistent-map idea at Hytale release to major releases, community support, and weekly compatibility patches.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "bettermap-original-idea",
+            "date": "2026-01",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "idea",
+            "title": "Original persistent-map idea",
+            "description": "Started BetterMap around the Hytale release period with the core idea of improving the default map through persistent exploration.",
+            "tags": [
+              "Hytale",
+              "modding",
+              "product idea"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "idea"
+          },
+          {
+            "id": "bettermap-base-system",
+            "date": "2026-01",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "development",
+            "title": "Base persistent map system implemented",
+            "description": "Implemented the first core system for saving explored areas and making map exploration useful across sessions.",
+            "tags": [
+              "Java",
+              "map persistence"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "bettermap-release-1-2-0",
+            "date": "2026-01-18",
+            "endDate": null,
+            "precision": "day",
+            "approximate": false,
+            "type": "release",
+            "title": "Version 1.2.0 released",
+            "description": "Released BetterMap 1.2.0, an important early release in the mod lifecycle.",
+            "tags": [
+              "release",
+              "BetterMap 1.2.0"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          },
+          {
+            "id": "bettermap-release-1-3-0",
+            "date": "2026-02-17",
+            "endDate": null,
+            "precision": "day",
+            "approximate": false,
+            "type": "release",
+            "title": "Version 1.3.0 released",
+            "description": "Released BetterMap 1.3.0, described as the biggest update of the project so far.",
+            "tags": [
+              "release",
+              "BetterMap 1.3.0",
+              "major update"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          },
+          {
+            "id": "bettermap-cave-waypoint-system",
+            "date": "2026-02",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "feature",
+            "title": "Cave mode and better waypoints",
+            "description": "Designed and implemented cave mode and an improved waypoint system to make exploration and navigation more useful.",
+            "tags": [
+              "cave mode",
+              "waypoints",
+              "navigation"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "bettermap-community-support-peak",
+            "date": "2026-02",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "impact",
+            "title": "Large user-support workflow",
+            "description": "Handled support and tickets from a large user base, reaching around 10+ tickets per day at peak usage.",
+            "tags": [
+              "community support",
+              "tickets",
+              "release validation"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "impact"
+          },
+          {
+            "id": "bettermap-most-downloaded-mod",
+            "date": "2026",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "impact",
+            "title": "Most downloaded Hytale mod",
+            "description": "BetterMap became the most downloaded Hytale mod and reached a large player base.",
+            "tags": [
+              "impact",
+              "CurseForge",
+              "Hytale"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "impact"
+          }
+        ],
+        "recurringTimepoints": [
+          {
+            "id": "bettermap-weekly-compatibility-patches",
+            "startDate": "2026-01",
+            "endDate": null,
+            "precision": "month",
+            "frequency": "weekly",
+            "title": "Weekly Hytale pre-release compatibility patches",
+            "description": "Shipped regular patches after weekly Hytale pre-release updates broke mod behavior or required adaptation.",
+            "tags": [
+              "maintenance",
+              "compatibility",
+              "Hytale pre-release"
+            ],
+            "lane": "maintenance"
+          }
+        ]
+      },
+      "tags": [
+        "Hytale",
+        "Java",
+        "Most downloaded mod",
+        "Map tooling",
+        "Community"
+      ]
+    },
+    {
+      "id": "project-unstable-rifts",
+      "slug": "unstable-rifts",
+      "title": "Unstable Rifts",
+      "subtitle": "Top-5 Hytale x CurseForge mod jam roguelike shooter experience with custom enemies, weapons, armor, party systems, and balancing.",
+      "category": "Hytale mod / Game mode",
+      "status": "released",
+      "startDate": "2026",
+      "endDate": null,
+      "teamSize": "7-9 people",
+      "role": "Gameplay programmer / team coordinator",
+      "shortDescription": "An award-winning Hytale experience developed for the Hytale x CurseForge New Worlds mod jam: a top-down roguelike shooter with custom enemies, weapons, armor, party creation, and team-based production across developers, artists, and builders.",
+      "longDescription": "Unstable Rifts was built for the Hytale x CurseForge New Worlds Modding Contest. The mod creates a full gameplay experience inside Hytale: top-down camera combat, generated dungeon runs, custom enemies, ranged/melee weapons, armor sets, bosses, party mechanics, shops, crates, missions, Rift Coins, and longer-term progression.",
+      "responsibilities": [
+        "Implemented all enemies and core combat behaviors.",
+        "Implemented custom weapons, armor systems, party creation, and gameplay systems.",
+        "Handled balance adjustments across enemies, weapons, progression, and encounter pacing.",
+        "Recruited and coordinated a team of roughly 7–9 people including builders, artists, and developers.",
+        "Helped ship the mod under contest deadlines and release constraints."
+      ],
+      "features": [
+        "Top-down roguelike shooter gameplay",
+        "Custom enemies",
+        "Custom weapons",
+        "Armor system",
+        "Party creation",
+        "Co-op-oriented combat",
+        "Contest-ready release"
+      ],
+      "awards": [
+        {
+          "title": "Hytale New Worlds Modding Contest - Experiences category",
+          "placement": "5th place",
+          "prize": "$1,000",
+          "date": "2026-05",
+          "organizers": [
+            "Hytale",
+            "CurseForge"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Contest category placement",
+          "value": "5th"
+        },
+        {
+          "label": "Prize",
+          "value": "$1,000"
+        },
+        {
+          "label": "Approved contest entries",
+          "value": "close to 400"
+        },
+        {
+          "label": "Experience entries",
+          "value": "~200"
+        },
+        {
+          "label": "CurseForge downloads",
+          "value": "1.0K+"
+        }
+      ],
+      "technologies": [
+        "Java",
+        "Hytale modding",
+        "Gameplay programming",
+        "Combat systems",
+        "Game balancing",
+        "Team management"
+      ],
+      "links": [
+        {
+          "type": "curseforge",
+          "label": "CurseForge",
+          "url": "https://www.curseforge.com/hytale/mods/unstable-rifts"
+        },
+        {
+          "type": "official_contest",
+          "label": "Contest results",
+          "url": "https://hytale.curseforge.com/newworldscontest/"
+        },
+        {
+          "type": "hytale_blog",
+          "label": "Hytale winner spotlight",
+          "url": "https://hytale.com/news/2026/5/hytale-new-worlds-modding-contest-retrospective"
+        },
+        {
+          "type": "team",
+          "label": "Ninesliced",
+          "url": "https://ninesliced.com/"
+        }
+      ],
+      "timeline": {
+        "startDate": "2026-03-05",
+        "endDate": "2026-05-11",
+        "precision": "day",
+        "summary": "Contest project timeline: ideation and recruitment, core gameplay systems, first playable version, weekly level updates, and final Top-5 placement.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "unstable-rifts-contest-start",
+            "date": "2026-03-05",
+            "endDate": null,
+            "precision": "day",
+            "approximate": false,
+            "type": "start",
+            "title": "Mod jam started",
+            "description": "Started Unstable Rifts at the launch of the Hytale x CurseForge New Worlds Modding Contest.",
+            "tags": [
+              "Hytale",
+              "CurseForge",
+              "mod jam"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "unstable-rifts-ideation-recruitment",
+            "date": "2026-03-05",
+            "endDate": "2026-03-12",
+            "precision": "day",
+            "approximate": false,
+            "type": "planning",
+            "title": "Ideation and recruitment week",
+            "description": "Spent the first week defining the concept, recruiting artists/builders/developers, organizing the team, and assigning production directions.",
+            "tags": [
+              "team management",
+              "ideation",
+              "recruitment"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "unstable-rifts-core-development",
+            "date": "2026-03-12",
+            "endDate": null,
+            "precision": "day",
+            "approximate": false,
+            "type": "development",
+            "title": "Core systems development",
+            "description": "Started implementing core gameplay systems and distributing tasks to the team for enemies, weapons, armor, level design, and art assets.",
+            "tags": [
+              "Java",
+              "gameplay systems",
+              "task coordination"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "unstable-rifts-first-release",
+            "date": "2026-04-05",
+            "endDate": null,
+            "precision": "day",
+            "approximate": true,
+            "type": "release",
+            "title": "First version released",
+            "description": "Released the first playable version about one month after the beginning of the jam.",
+            "tags": [
+              "release",
+              "first playable version"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          },
+          {
+            "id": "unstable-rifts-level-2-update",
+            "date": "2026-04-12",
+            "endDate": null,
+            "precision": "day",
+            "approximate": true,
+            "type": "update",
+            "title": "Weekly update: second level",
+            "description": "Updated the mod with a new level as part of the weekly release rhythm.",
+            "tags": [
+              "weekly update",
+              "level design"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          },
+          {
+            "id": "unstable-rifts-level-3-update",
+            "date": "2026-04-19",
+            "endDate": null,
+            "precision": "day",
+            "approximate": true,
+            "type": "update",
+            "title": "Weekly update: third level",
+            "description": "Updated the mod with the third level, bringing the experience to three levels in total.",
+            "tags": [
+              "weekly update",
+              "level design"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          },
+          {
+            "id": "unstable-rifts-balancing-polish",
+            "date": "2026-04",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "polish",
+            "title": "Balancing and polish",
+            "description": "Iterated on enemy behavior, custom weapons, armor systems, party creation, and balance adjustments before the contest result.",
+            "tags": [
+              "balancing",
+              "combat",
+              "party system"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "unstable-rifts-contest-result",
+            "date": "2026-05-11",
+            "endDate": null,
+            "precision": "day",
+            "approximate": false,
+            "type": "award",
+            "title": "Top-5 contest placement",
+            "description": "Placed 5th in the Experience category of the Hytale x CurseForge New Worlds contest and won a $1,000 prize.",
+            "tags": [
+              "award",
+              "Top 5",
+              "$1,000 prize"
+            ],
+            "status": null,
+            "metrics": [
+              {
+                "label": "Placement",
+                "value": "5th"
+              },
+              {
+                "label": "Prize",
+                "value": "$1,000"
+              }
+            ],
+            "links": [],
+            "lane": "impact"
+          }
+        ],
+        "recurringTimepoints": [
+          {
+            "id": "unstable-rifts-weekly-level-updates",
+            "startDate": "2026-04-05",
+            "endDate": "2026-04-26",
+            "precision": "day",
+            "frequency": "weekly",
+            "title": "Weekly content updates during the contest",
+            "description": "After the first release, the mod was updated every week until the end with additional levels and balancing improvements.",
+            "tags": [
+              "weekly updates",
+              "levels",
+              "contest"
+            ],
+            "lane": "release"
+          }
+        ]
+      },
+      "tags": [
+        "Hytale",
+        "Java",
+        "Roguelike",
+        "Contest winner",
+        "Team lead"
+      ]
+    },
+    {
+      "id": "project-naucto",
+      "slug": "naucto",
+      "title": "Naucto",
+      "subtitle": "Collaborative browser-based fantasy console and game-creation platform.",
+      "category": "End-of-studies project / Web platform",
+      "status": "in_progress_beta",
+      "startDate": "2024",
+      "endDate": null,
+      "teamSize": "6 people",
+      "role": "Full-stack developer, real-time collaboration engineer, reviewer",
+      "shortDescription": "A web platform inspired by TIC-80/PICO-8 where users can create, code, debug, publish, and play 2D pixel-art games directly in the browser, including collaborative development through WebRTC/Yjs and multiplayer possibilities.",
+      "longDescription": "Naucto is a two-year EPITECH end-of-studies project built by a team of six. It aims to be an online creative platform where users can build games directly from the website, collaborate with friends in real time, publish their games, play other users' creations, and interact through a community hub.",
+      "responsibilities": [
+        "Implemented the base WebRTC collaboration system with Yjs.",
+        "Implemented the code editor and debugging features.",
+        "Reviewed frontend and backend pull requests.",
+        "Implemented backend APIs.",
+        "Implemented frontend features.",
+        "Implemented CDN caching and project retrieval flows.",
+        "Built project settings features.",
+        "Implemented hub/community interactions such as comments and likes."
+      ],
+      "features": [
+        "Browser-based game editor",
+        "Real-time collaborative editing",
+        "WebRTC/Yjs synchronization",
+        "Game publishing and play hub",
+        "Project settings",
+        "Code editor",
+        "Debugging",
+        "Backend APIs",
+        "CDN caching",
+        "Comments, likes, and user interactions"
+      ],
+      "metrics": [
+        {
+          "label": "Team size",
+          "value": "6"
+        },
+        {
+          "label": "Development duration",
+          "value": "2+ years"
+        },
+        {
+          "label": "Frontend commits",
+          "value": "829"
+        },
+        {
+          "label": "Backend commits",
+          "value": "399"
+        }
+      ],
+      "technologies": [
+        "TypeScript",
+        "React",
+        "NestJS",
+        "Prisma",
+        "PostgreSQL",
+        "WebRTC",
+        "Yjs",
+        "Docker",
+        "AWS S3",
+        "CDN",
+        "JWT",
+        "OpenAPI",
+        "Cypress",
+        "Jest"
+      ],
+      "links": [
+        {
+          "type": "website",
+          "label": "Beta website",
+          "url": "https://beta.naucto.net/"
+        },
+        {
+          "type": "github_org",
+          "label": "GitHub organization",
+          "url": "https://github.com/Naucto"
+        },
+        {
+          "type": "github",
+          "label": "Frontend",
+          "url": "https://github.com/Naucto/Frontend"
+        },
+        {
+          "type": "github",
+          "label": "Backend",
+          "url": "https://github.com/Naucto/Backend"
+        }
+      ],
+      "timeline": {
+        "startDate": "2025",
+        "endDate": "2027-08",
+        "precision": "year",
+        "summary": "Long-term end-of-studies platform timeline from ideation to collaborative editor architecture, backend/frontend delivery, beta, and greenlight jury.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "naucto-ideation",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "idea",
+            "title": "Initial ideation",
+            "description": "Started the concept of Naucto as a browser-based TIC-80/PICO-8-style platform for creating, publishing, and playing games online.",
+            "tags": [
+              "ideation",
+              "fantasy console",
+              "game platform"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "idea"
+          },
+          {
+            "id": "naucto-end-third-year-development",
+            "date": "2025-06",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "development",
+            "title": "End-of-3rd-year development phase",
+            "description": "Began turning the idea into a real full-stack project with the team during the end of EPITECH 3rd year.",
+            "tags": [
+              "EPITECH",
+              "team project",
+              "full-stack"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "naucto-collaborative-editor-architecture",
+            "date": "2025-09",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "development",
+            "title": "Collaborative editor architecture",
+            "description": "Implemented the base real-time collaboration architecture using WebRTC and Yjs for shared browser-based game development.",
+            "tags": [
+              "WebRTC",
+              "Yjs",
+              "collaboration",
+              "editor"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "naucto-tsinghua-development-year",
+            "date": "2026",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "4th-year development during Tsinghua exchange",
+            "description": "Continued development during the 4th year at Tsinghua, including frontend/backend work, PR reviews, APIs, project retrieval, settings, hub features, comments, likes, CDN caching, editor, and debugging tools.",
+            "tags": [
+              "React",
+              "NestJS",
+              "Prisma",
+              "CDN",
+              "hub",
+              "debugging"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "naucto-beta-access",
+            "date": "2026",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "release",
+            "title": "Beta platform accessible",
+            "description": "Maintained the beta website for testing and iteration on the online game-creation workflow.",
+            "tags": [
+              "beta",
+              "web platform"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          },
+          {
+            "id": "naucto-greenlight-jury",
+            "date": "2026-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "milestone",
+            "title": "Greenlight jury",
+            "description": "Planned greenlight jury to evaluate whether the project advanced enough and has sufficient work completed to continue toward the final phase.",
+            "tags": [
+              "jury",
+              "greenlight",
+              "EPITECH"
+            ],
+            "status": "planned",
+            "metrics": [],
+            "links": [],
+            "lane": "impact"
+          },
+          {
+            "id": "naucto-expected-final-delivery",
+            "date": "2027-08",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "delivery",
+            "title": "Expected end-of-studies delivery",
+            "description": "Expected completion window for the end-of-studies project.",
+            "tags": [
+              "final delivery",
+              "end-of-studies"
+            ],
+            "status": "planned",
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "React",
+        "NestJS",
+        "WebRTC",
+        "Yjs",
+        "Game creation",
+        "EIP"
+      ]
+    },
+    {
+      "id": "project-epiwise-chatbot",
+      "slug": "epiwise-geospatial-llm-chatbot",
+      "title": "EpiWise Geospatial LLM Chatbot",
+      "subtitle": "LangChain/LangGraph agent for interacting with epidemic-risk geospatial maps.",
+      "category": "AI / Geospatial / Professional internship",
+      "status": "professional_project",
+      "startDate": "2025-03",
+      "endDate": "2025-08",
+      "role": "AI intern / agent developer",
+      "shortDescription": "A chatbot embedded in EpiWise to help non-scientific users control geospatial layers, dates, and model parameters, inspect maps, take screenshots, and generate final reports.",
+      "longDescription": "EpiWise is a geospatial epidemic risk platform providing risk projections, datasets, and an integrated decision platform. During the Geomatys internship, the AI chatbot work focused on making complex geospatial models easier to explore through natural language. The agent could operate application controls, reason over geospatial API outputs, capture map views, and report results in a user-friendly way.",
+      "responsibilities": [
+        "Designed a ReAct-style agent with LangChain and LangGraph.",
+        "Connected the agent to geospatial app controls and APIs.",
+        "Added tool workflows for map layer/date/parameter changes.",
+        "Integrated WFS/WMS tool usage for better response context.",
+        "Added screenshot and final report generation flows.",
+        "Explored MCP/A2A protocol directions for future maintainability."
+      ],
+      "features": [
+        "Natural-language map interaction",
+        "Layer/date/model parameter control",
+        "Screenshot capture",
+        "Discussion-history based reporting",
+        "Geospatial API tool calling",
+        "Non-expert user assistance"
+      ],
+      "technologies": [
+        "Python",
+        "LangChain",
+        "LangGraph",
+        "Mistral",
+        "ReAct",
+        "WFS",
+        "WMS",
+        "Geospatial APIs",
+        "MCP",
+        "A2A"
+      ],
+      "links": [
+        {
+          "type": "product",
+          "label": "EpiWise",
+          "url": "https://www.epiwise.com/index.html"
+        },
+        {
+          "type": "esa",
+          "label": "ESA EpiWise project",
+          "url": "https://business.esa.int/projects/epiwise"
+        }
+      ],
+      "timeline": {
+        "startDate": "2025-03",
+        "endDate": "2025-08",
+        "precision": "month",
+        "summary": "Professional AI internship project: LangGraph/LangChain geospatial agent integrated into EpiWise map workflows.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "epiwise-start",
+            "date": "2025-03",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "Internship and chatbot project started",
+            "description": "Started the Geomatys AI internship and the EpiWise geospatial chatbot project.",
+            "tags": [
+              "Geomatys",
+              "EpiWise"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "epiwise-react-agent",
+            "date": "2025-04",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "development",
+            "title": "ReAct agent implemented",
+            "description": "Implemented a LangChain/LangGraph ReAct agent capable of interacting with geospatial APIs and application state.",
+            "tags": [
+              "LangGraph",
+              "LangChain",
+              "ReAct agent"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "epiwise-geospatial-tools",
+            "date": "2025-05",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "development",
+            "title": "WFS/WMS tool integration",
+            "description": "Built LLM tools to interact with geospatial WFS/WMS APIs and gather context for better map-based answers.",
+            "tags": [
+              "WFS",
+              "WMS",
+              "geospatial APIs"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "epiwise-map-reporting",
+            "date": "2025-06",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "feature",
+            "title": "Map actions and reporting workflow",
+            "description": "Enabled the chatbot to change layers, dates, model parameters, take screenshots, and report results to non-scientific users.",
+            "tags": [
+              "screenshots",
+              "reports",
+              "UX"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "epiwise-protocols",
+            "date": "2025-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "research",
+            "title": "LLM protocol exploration",
+            "description": "Started implementing future-oriented LLM protocols such as MCP and A2A for maintainability and extensibility.",
+            "tags": [
+              "MCP",
+              "A2A",
+              "LLM protocols"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "epiwise-handoff",
+            "date": "2025-08",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "delivery",
+            "title": "Internship delivery and handoff",
+            "description": "Delivered the professional internship work and contributed to the EpiWise project context.",
+            "tags": [
+              "delivery",
+              "handoff"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "LLM agents",
+        "LangGraph",
+        "Geospatial",
+        "EpiWise",
+        "Python"
+      ]
+    },
+    {
+      "id": "project-klesia-dsn-anomaly-detection",
+      "slug": "klesia-dsn-anomaly-detection",
+      "title": "Insurance Payment Anomaly Detection",
+      "subtitle": "PyTorch/Azure ML neural network for DSN company insurance anomaly detection.",
+      "category": "Data Science / Machine Learning / Professional internship",
+      "status": "professional_research_project",
+      "startDate": "2023-07",
+      "endDate": "2023-12",
+      "role": "Data science intern",
+      "shortDescription": "A research-oriented ML project at Klesia to detect anomalies in company DSN declarations and improve the current non-ML anomaly detection algorithm.",
+      "responsibilities": [
+        "Queried large Klesia datasets using SAS Enterprise Guide.",
+        "Created clean modelling datasets from raw DSN data.",
+        "Combined SAS Enterprise Guide and Python preprocessing.",
+        "Built and trained PyTorch neural network models in Azure ML.",
+        "Compared ML anomaly detection with existing business algorithms."
+      ],
+      "features": [
+        "DSN anomaly detection",
+        "Company insurance payment anomaly prediction",
+        "SAS/Python preprocessing pipeline",
+        "PyTorch neural network",
+        "Azure ML experimentation"
+      ],
+      "technologies": [
+        "SAS Enterprise Guide",
+        "Python",
+        "PyTorch",
+        "Azure ML",
+        "Machine Learning",
+        "Data cleaning",
+        "Feature engineering"
+      ],
+      "timeline": {
+        "startDate": "2023-07",
+        "endDate": "2023-12",
+        "precision": "month",
+        "summary": "Data science internship timeline from SAS data extraction to dataset construction and PyTorch anomaly-detection experiments on Azure ML.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "klesia-project-start",
+            "date": "2023-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "Research internship started",
+            "description": "Started the Klesia data science internship focused on company insurance payment anomaly detection.",
+            "tags": [
+              "Klesia",
+              "data science"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "klesia-sas-data-access",
+            "date": "2023-07",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "research",
+            "title": "SAS and database discovery",
+            "description": "Learned SAS Enterprise Guide and queried Klesia databases to understand available DSN data.",
+            "tags": [
+              "SAS",
+              "DSN",
+              "SQL"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "klesia-dataset-creation",
+            "date": "2023-08",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "development",
+            "title": "Dataset created from raw data",
+            "description": "Created machine-learning datasets from uncleaned enterprise data using SAS and Python processing.",
+            "tags": [
+              "Python",
+              "dataset creation",
+              "feature engineering"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "klesia-embedding-experiments",
+            "date": "2023-09",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "research",
+            "title": "Embedding and feature experiments",
+            "description": "Explored feature engineering and embedding techniques for DSN anomaly detection.",
+            "tags": [
+              "embeddings",
+              "features"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "klesia-pytorch-azureml",
+            "date": "2023-10",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "development",
+            "title": "PyTorch model on Azure ML",
+            "description": "Developed neural-network experiments with PyTorch and Azure ML to predict or detect payment anomalies.",
+            "tags": [
+              "PyTorch",
+              "Azure ML",
+              "neural network"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "klesia-final-results",
+            "date": "2023-12",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "delivery",
+            "title": "Final internship results",
+            "description": "Delivered the internship research work comparing ML-based anomaly detection against the existing non-ML algorithmic approach.",
+            "tags": [
+              "delivery",
+              "anomaly detection"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "Data Science",
+        "PyTorch",
+        "SAS",
+        "Azure ML",
+        "Insurance"
+      ]
+    },
+    {
+      "id": "project-biotemporal-har",
+      "slug": "biotemporal-har",
+      "title": "BioTemporal-HAR",
+      "subtitle": "Time-series research proposal for activity recognition and biometric identity verification.",
+      "category": "Research / Time Series / Machine Learning",
+      "status": "submitted",
+      "startDate": "2026-04",
+      "endDate": null,
+      "role": "Author",
+      "shortDescription": "A Tsinghua time-series analysis project exploring whether a compact multi-sensor model can perform both human activity recognition and biometric identity verification.",
+      "longDescription": "BioTemporal-HAR studies smartphone and smartwatch inertial data for activity classification, closed-set subject identification, and identity verification. The proposal combines windowed signal processing, feature selection, compact CNN-LSTM sequence modeling, multi-sensor fusion, and Signal Detection Theory calibration to make false-alarm behavior explicit.",
+      "authors": [
+        "Louis Rollet",
+        "Vincent Montero Fontaine"
+      ],
+      "keywords": [
+        "Human Activity Recognition",
+        "Time Series Classification",
+        "Behavioral Biometrics",
+        "Wearable Sensing",
+        "Multi-Sensor Fusion",
+        "Signal Detection Theory",
+        "CNN-LSTM",
+        "Identity Verification",
+        "Feature Selection"
+      ],
+      "technologies": [
+        "Python",
+        "Time-series ML",
+        "CNN-LSTM",
+        "Signal Detection Theory",
+        "Wearable sensing",
+        "Feature selection"
+      ],
+      "links": [
+        {
+          "type": "openreview",
+          "label": "OpenReview submission",
+          "url": "https://openreview.net/forum?id=NJuHp3NLdk"
+        }
+      ],
+      "timeline": {
+        "startDate": "2026-03",
+        "endDate": "2026-05",
+        "precision": "month",
+        "summary": "Tsinghua time-series research project exploring whether a single model can handle both activity recognition and biometric identification.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "biotemporal-har-hypothesis",
+            "date": "2026-03",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "idea",
+            "title": "Research hypothesis defined",
+            "description": "Defined the hypothesis that a single model could perform both human activity recognition and biometric identification from time-series data.",
+            "tags": [
+              "time series",
+              "HAR",
+              "biometrics"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "idea"
+          },
+          {
+            "id": "biotemporal-har-experiments",
+            "date": "2026-04",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "research",
+            "title": "Modeling and experiments",
+            "description": "Worked on the research experiments and model comparison for the time-series analysis course.",
+            "tags": [
+              "experiments",
+              "machine learning"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "biotemporal-har-paper",
+            "date": "2026-05",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Paper submission / publication draft",
+            "description": "Prepared the research-paper style project submission and public paper entry.",
+            "tags": [
+              "paper",
+              "OpenReview"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "Research",
+        "Time Series",
+        "HAR",
+        "Biometrics",
+        "CNN-LSTM"
+      ]
+    },
+    {
+      "id": "project-job-finder",
+      "slug": "job-finder-ai-company-search",
+      "title": "Job Finder",
+      "subtitle": "AI-assisted company search platform using the French official company registry.",
+      "category": "Web Information Retrieval / AI Agents",
+      "status": "course_project",
+      "startDate": "2025",
+      "endDate": null,
+      "role": "Developer / AI & search pipeline contributor",
+      "shortDescription": "A platform built for a Web Information Retrieval course to analyze a natural-language query such as 'video game company in Montpellier' and identify relevant companies from the French official company registry.",
+      "longDescription": "The project tackles the difficulty of finding companies for internships when a sector and city do not map cleanly to official NAF activity codes. AI agents help interpret the user query, identify relevant business sectors and NAF codes, search the official French company registry, and perform deeper research for contacts, links, and internship opportunities.",
+      "responsibilities": [
+        "Worked on the design and implementation of the company search platform.",
+        "Helped define AI-assisted mapping from user sector queries to official NAF codes.",
+        "Used the French official company registry as a structured data source.",
+        "Implemented or contributed to backend/frontend search flows and export/research capabilities."
+      ],
+      "features": [
+        "Natural-language company search",
+        "City and sector filters",
+        "AI-assisted NAF code mapping",
+        "French official company registry integration",
+        "Deep research for contact information and company links",
+        "Internship-oriented results"
+      ],
+      "technologies": [
+        "Web Information Retrieval",
+        "AI agents",
+        "RAG",
+        "React",
+        "Backend APIs",
+        "French company registry",
+        "NAF codes"
+      ],
+      "timeline": {
+        "startDate": "2025",
+        "endDate": "2025",
+        "precision": "year",
+        "summary": "Web Information Retrieval course project using AI agents and the French company registry to find internship-relevant companies.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "job-finder-problem",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "idea",
+            "title": "Problem and motivation",
+            "description": "Identified the internship-search problem: finding all companies in a sector and city is time-consuming and poorly supported by existing tools.",
+            "tags": [
+              "internship search",
+              "company search"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "idea"
+          },
+          {
+            "id": "job-finder-naf-research",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "research",
+            "title": "NAF-code and registry research",
+            "description": "Built the approach around the French official company registry and NAF-code mapping, including AI help because sector-code mapping can be vague.",
+            "tags": [
+              "NAF codes",
+              "annuaire entreprises",
+              "RAG"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "job-finder-ai-agent-pipeline",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "AI-agent search pipeline",
+            "description": "Implemented a query-analysis pipeline where agents map a user query such as “video game company in Montpellier” to candidate company sectors and contact research.",
+            "tags": [
+              "AI agents",
+              "web IR",
+              "contact discovery"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "job-finder-final-delivery",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Course delivery",
+            "description": "Delivered the Web Information Retrieval platform as a course project.",
+            "tags": [
+              "course project"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "Web IR",
+        "AI agents",
+        "Company search",
+        "Internship search"
+      ]
+    },
+    {
+      "id": "project-movie-recommendation-system",
+      "slug": "movie-recommendation-system",
+      "title": "Movie Recommendation System",
+      "subtitle": "Movie recommendation: from Matrix Factorization to hybrid Neural CF, benchmarked against a zero-shot LLM.",
+      "category": "Machine Learning / Recommender Systems",
+      "status": "course_project",
+      "startDate": "2025",
+      "endDate": "2025",
+      "role": "Machine learning project contributor",
+      "shortDescription": "A Tsinghua machine learning course project comparing classical recommender-system methods, neural collaborative filtering, and a zero-shot LLM baseline for movie recommendation.",
+      "responsibilities": [
+        "Implemented recommendation approaches based on matrix factorization and collaborative filtering concepts.",
+        "Built or contributed to a hybrid Neural Collaborative Filtering pipeline for personalized movie recommendations.",
+        "Benchmarked model behavior against a zero-shot LLM recommendation baseline.",
+        "Compared approaches from both recommendation quality and implementation complexity perspectives."
+      ],
+      "technologies": [
+        "Python",
+        "Machine Learning",
+        "Recommendation Systems",
+        "Matrix Factorization",
+        "Neural Collaborative Filtering",
+        "LLM evaluation",
+        "Collaborative filtering"
+      ],
+      "problem": "Recommend movies to users from historical preferences while comparing whether specialized recommender models outperform a general-purpose LLM used without task-specific training.",
+      "features": [
+        "Matrix Factorization baseline",
+        "Hybrid Neural Collaborative Filtering model",
+        "Zero-shot LLM benchmark",
+        "Movie preference modeling from user interaction history"
+      ],
+      "timeline": {
+        "startDate": "2025",
+        "endDate": "2025",
+        "precision": "year",
+        "summary": "Machine-learning course project comparing matrix factorization, hybrid neural collaborative filtering, and a zero-shot LLM recommender baseline.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "movie-rec-problem",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "idea",
+            "title": "Recommendation problem defined",
+            "description": "Defined the movie-recommendation task from user interaction history such as liked and viewed movies.",
+            "tags": [
+              "recommendation systems"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "idea"
+          },
+          {
+            "id": "movie-rec-mf-baseline",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "Matrix factorization baseline",
+            "description": "Implemented or evaluated matrix-factorization style collaborative filtering as a classical recommender baseline.",
+            "tags": [
+              "matrix factorization",
+              "collaborative filtering"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "movie-rec-neural-cf",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "Hybrid Neural CF model",
+            "description": "Extended the recommender comparison toward a hybrid Neural Collaborative Filtering approach.",
+            "tags": [
+              "Neural CF",
+              "hybrid model"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "movie-rec-llm-benchmark",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "evaluation",
+            "title": "Zero-shot LLM benchmark",
+            "description": "Benchmarked recommender results against a zero-shot LLM baseline.",
+            "tags": [
+              "LLM evaluation",
+              "benchmark"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "impact"
+          },
+          {
+            "id": "movie-rec-final",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Final course project",
+            "description": "Delivered the movie recommendation project for the machine-learning course.",
+            "tags": [
+              "course project"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "ML",
+        "Recommender systems",
+        "Matrix Factorization",
+        "Neural CF",
+        "LLM benchmark",
+        "Tsinghua"
+      ]
+    },
+    {
+      "id": "project-hylamity",
+      "slug": "hylamity",
+      "title": "Hylamity",
+      "subtitle": "Community Hytale mod bringing Terraria and Calamity-inspired content into Hytale.",
+      "category": "Hytale mod / Volunteer contribution",
+      "status": "active_contribution",
+      "startDate": "2026-05",
+      "endDate": null,
+      "teamSize": "Large volunteer team",
+      "role": "Volunteer gameplay systems contributor",
+      "shortDescription": "A large volunteer Hytale mod inspired by Terraria/Calamity where I contribute to custom systems and weapon implementation.",
+      "responsibilities": [
+        "Joined the volunteer team in May to help implement custom systems and weapons.",
+        "Contributed gameplay programming work inside a large multidisciplinary modding team.",
+        "Worked with existing systems and design constraints from a Terraria/Calamity-inspired Hytale mod."
+      ],
+      "features": [
+        "Calamity/Terraria-inspired Hytale content",
+        "Wulfrum-themed weapons, armor, enemies, and prefabs",
+        "Community-maintained development model"
+      ],
+      "metrics": [
+        {
+          "label": "CurseForge downloads",
+          "value": "4.6K+"
+        }
+      ],
+      "technologies": [
+        "Java",
+        "Hytale modding",
+        "Gameplay systems",
+        "Weapons implementation",
+        "Volunteer collaboration"
+      ],
+      "links": [
+        {
+          "type": "curseforge",
+          "label": "CurseForge",
+          "url": "https://www.curseforge.com/hytale/mods/hylamity"
+        },
+        {
+          "type": "project_page",
+          "label": "Hytale Modding project page",
+          "url": "https://hytalemodding.dev/en/projects/hylamity"
+        }
+      ],
+      "timeline": {
+        "startDate": "2026-05",
+        "endDate": null,
+        "precision": "month",
+        "summary": "Volunteer contribution timeline for custom systems and weapons in the Hylamity Hytale mod project.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "hylamity-start",
+            "date": "2026-05",
+            "endDate": null,
+            "precision": "month",
+            "approximate": false,
+            "type": "start",
+            "title": "Volunteer contribution started",
+            "description": "Joined Hylamity as a volunteer contributor and started helping with custom systems and weapons.",
+            "tags": [
+              "Hytale",
+              "volunteer",
+              "modding"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "hylamity-systems-weapons",
+            "date": "2026-05",
+            "endDate": null,
+            "precision": "month",
+            "approximate": true,
+            "type": "development",
+            "title": "Custom systems and weapons implementation",
+            "description": "Contributed implementation work on custom systems and weapon mechanics for the Hylamity project.",
+            "tags": [
+              "Java",
+              "weapons",
+              "custom systems"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "Hytale",
+        "Volunteer",
+        "Java",
+        "Calamity-inspired"
+      ]
+    },
+    {
+      "id": "project-electrain",
+      "slug": "electrain",
+      "title": "Electrain",
+      "subtitle": "An electric robot that must protect a train from bomb monsters.",
+      "category": "Game jam / Godot",
+      "status": "released",
+      "startDate": "2025",
+      "endDate": "2025",
+      "teamSize": "4 contributors",
+      "role": "Programmer",
+      "shortDescription": "A Godot game jam project built around electricity, speed, and train defense: the player controls an electric robot protecting a merchandise train from bomb monsters.",
+      "responsibilities": [
+        "Contributed gameplay code during the game jam.",
+        "Helped implement electric mechanics, train-defense gameplay, enemy interactions, and player actions.",
+        "Worked in a small team under a short deadline to produce a playable game."
+      ],
+      "features": [
+        "Electric robot gameplay",
+        "Train defense loop",
+        "Bomb monster enemies",
+        "Fast game jam iteration",
+        "Godot implementation"
+      ],
+      "technologies": [
+        "Godot",
+        "GDScript",
+        "Game jam development",
+        "Gameplay programming"
+      ],
+      "links": [
+        {
+          "type": "itch",
+          "label": "Play on itch.io",
+          "url": "https://ninesliced.itch.io/electrain"
+        },
+        {
+          "type": "github",
+          "label": "Source code",
+          "url": "https://github.com/ninesliced/ElecTrain"
+        }
+      ],
+      "timeline": {
+        "startDate": "2025",
+        "endDate": "2025",
+        "precision": "year",
+        "summary": "Game-jam project timeline for a Godot train-defense game built around electricity, lightning, speed, and fast action.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "electrain-jam-start",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "start",
+            "title": "Game jam started",
+            "description": "Started the Chinese game-jam project around the themes of lightning, electricity, speed, and fast gameplay.",
+            "tags": [
+              "game jam",
+              "Godot"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "electrain-core-loop",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "Core train-defense loop implemented",
+            "description": "Implemented gameplay where an electric robot protects a merchandise train from bomb monsters.",
+            "tags": [
+              "gameplay programming",
+              "train defense"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "electrain-final-submission",
+            "date": "2025",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "release",
+            "title": "Final jam submission",
+            "description": "Submitted the playable Godot game at the end of the jam.",
+            "tags": [
+              "submission",
+              "itch.io"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "Godot",
+        "Game jam",
+        "GDScript",
+        "Gameplay"
+      ]
+    },
+    {
+      "id": "project-r-type",
+      "slug": "r-type",
+      "title": "R-Type",
+      "subtitle": "A networked multiplayer shoot-em-up and its engine, in C++.",
+      "category": "School project / C++ game engine",
+      "status": "completed",
+      "startDate": "2024",
+      "endDate": "2024",
+      "teamSize": "6 people",
+      "role": "C++ developer",
+      "shortDescription": "A 6-person EPITECH project to design and implement a cross-platform multiplayer 2D shoot-em-up engine in C++ and recreate the R-Type gameplay experience on Windows and Linux.",
+      "features": [
+        "Networked multiplayer gameplay",
+        "C++ game engine",
+        "Shoot-em-up mechanics",
+        "Cross-platform Windows/Linux support",
+        "6-person team project"
+      ],
+      "technologies": [
+        "C++",
+        "Networking",
+        "Game engine architecture",
+        "Multiplayer systems",
+        "Linux",
+        "Windows"
+      ],
+      "responsibilities": [
+        "Contributed to the implementation of a C++ multiplayer game engine.",
+        "Worked on cross-platform architecture for Windows and Linux.",
+        "Helped build the gameplay layer around a networked shoot-em-up experience."
+      ],
+      "timeline": {
+        "startDate": "2024",
+        "endDate": "2024",
+        "precision": "year",
+        "summary": "EPITECH 6-person C++ project: multiplayer shoot-em-up engine and R-Type recreation.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "rtype-architecture",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "planning",
+            "title": "Engine architecture and protocol design",
+            "description": "Designed the architecture of a cross-platform C++ multiplayer game engine and its networking model.",
+            "tags": [
+              "C++",
+              "networking",
+              "architecture"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "rtype-engine-development",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "Multiplayer engine implementation",
+            "description": "Implemented core engine and networking systems required for the multiplayer 2D shoot-em-up.",
+            "tags": [
+              "C++",
+              "game engine",
+              "multiplayer"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "rtype-cross-platform-delivery",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Windows/Linux delivery",
+            "description": "Delivered a version compatible with Windows and Linux and recreating the R-Type gameplay loop.",
+            "tags": [
+              "Windows",
+              "Linux",
+              "delivery"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "C++",
+        "Game engine",
+        "Multiplayer",
+        "Networking"
+      ]
+    },
+    {
+      "id": "project-raytracer",
+      "slug": "raytracer",
+      "title": "Raytracer",
+      "subtitle": "A ray-tracing renderer, extensible through plugins.",
+      "category": "Computer graphics / C++",
+      "status": "completed",
+      "teamSize": "4 people",
+      "role": "C++ developer",
+      "shortDescription": "A C++ ray-tracing renderer designed around extensible rendering components and plugin-style architecture for shapes, materials, lights, and scene configuration.",
+      "features": [
+        "Ray tracing renderer",
+        "Plugin-style extensibility",
+        "Scene configuration files",
+        "Materials and lighting",
+        "3D object rendering",
+        "PPM image output"
+      ],
+      "technologies": [
+        "C++",
+        "Computer graphics",
+        "Ray tracing",
+        "Plugin architecture",
+        "Makefile"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "label": "Source code",
+          "url": "https://github.com/Louis-rollet/raytracer"
+        }
+      ],
+      "startDate": "2024",
+      "endDate": "2024",
+      "responsibilities": [
+        "Contributed to the renderer architecture and C++ implementation.",
+        "Worked on rendering primitives, scene parsing, materials, lights, and extensibility mechanisms.",
+        "Helped structure the project so new rendering components could be added through plugins or modular extensions."
+      ],
+      "timeline": {
+        "startDate": "2024",
+        "endDate": "2024",
+        "precision": "year",
+        "summary": "C++ rendering project with plugin-based extensibility for ray-traced scenes.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "raytracer-core-renderer",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "Core renderer implemented",
+            "description": "Implemented the base ray-tracing renderer pipeline.",
+            "tags": [
+              "C++",
+              "ray tracing"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "raytracer-plugin-architecture",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "feature",
+            "title": "Plugin architecture added",
+            "description": "Designed extensibility through plugin-style architecture for shapes, materials, lights, and scene configuration.",
+            "tags": [
+              "plugins",
+              "architecture"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "raytracer-final",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Final renderer delivery",
+            "description": "Delivered the extensible ray-tracing renderer project.",
+            "tags": [
+              "computer graphics"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "C++",
+        "Graphics",
+        "Ray tracing",
+        "Plugins"
+      ]
+    },
+    {
+      "id": "project-zappy",
+      "slug": "zappy",
+      "title": "Zappy",
+      "subtitle": "A concurrent game server in C, visualized inside Minecraft.",
+      "category": "Systems / Networking / Game simulation",
+      "status": "completed",
+      "role": "Developer",
+      "shortDescription": "A concurrent server project simulating teams of autonomous players in a shared world, with the simulation visualized inside Minecraft.",
+      "features": [
+        "Concurrent C game server",
+        "Client/server protocol",
+        "Multi-team world simulation",
+        "Minecraft-based visualization",
+        "AI/client behavior"
+      ],
+      "technologies": [
+        "C",
+        "Networking",
+        "Concurrency",
+        "Protocol design",
+        "Minecraft visualization",
+        "Simulation"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "label": "Source code",
+          "url": "https://github.com/Louis-rollet/zappy"
+        }
+      ],
+      "startDate": "2024",
+      "endDate": "2024",
+      "responsibilities": [
+        "Contributed to the C server handling concurrent clients, world state, protocol commands, and game rules.",
+        "Worked on real-time visualization concepts to represent the simulation inside Minecraft.",
+        "Implemented or integrated systems around AI clients, communication, and game-state updates."
+      ],
+      "timeline": {
+        "startDate": "2024",
+        "endDate": "2024",
+        "precision": "year",
+        "summary": "Concurrent C server project with autonomous teams and a Minecraft-based visualization layer.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "zappy-server-design",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "planning",
+            "title": "Concurrent server design",
+            "description": "Designed the C server architecture for a concurrent multiplayer simulation.",
+            "tags": [
+              "C",
+              "server",
+              "concurrency"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "zappy-protocol-simulation",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "Protocol and simulation implementation",
+            "description": "Implemented protocol handling and the simulation of autonomous players competing in a shared world.",
+            "tags": [
+              "protocol",
+              "simulation"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "zappy-minecraft-visualization",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "feature",
+            "title": "Minecraft visualization",
+            "description": "Connected the simulation to a visualization layer inside Minecraft.",
+            "tags": [
+              "Minecraft",
+              "visualization"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "impact"
+          },
+          {
+            "id": "zappy-final",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Final project delivery",
+            "description": "Delivered the concurrent game-server project.",
+            "tags": [
+              "EPITECH"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "C",
+        "Networking",
+        "Concurrency",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "project-arcade",
+      "slug": "arcade",
+      "title": "Arcade",
+      "subtitle": "A retro-gaming platform with hot-swappable graphics libraries.",
+      "category": "School project / C++ platform",
+      "status": "completed",
+      "startDate": "2024",
+      "endDate": "2024",
+      "role": "C++ developer",
+      "shortDescription": "A modular retro-gaming platform where games and graphics backends can be dynamically swapped at runtime through a shared interface.",
+      "responsibilities": [
+        "Implemented C++ abstractions for loading games and graphical libraries dynamically.",
+        "Worked on the runtime interface between the arcade core, game modules, and rendering backends.",
+        "Helped design a platform architecture that allows hot-swapping libraries without recompiling the whole project."
+      ],
+      "features": [
+        "Dynamic library loading",
+        "Hot-swappable graphics backends",
+        "Game module abstraction",
+        "Retro-gaming platform architecture"
+      ],
+      "technologies": [
+        "C++",
+        "Dynamic libraries",
+        "Runtime loading",
+        "Architecture design",
+        "Graphics abstraction"
+      ],
+      "timeline": {
+        "startDate": "2024",
+        "endDate": "2024",
+        "precision": "year",
+        "summary": "C++ modular arcade platform with hot-swappable games and graphics libraries.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "arcade-interface-design",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "planning",
+            "title": "Shared interface designed",
+            "description": "Designed the shared interface between games and graphics libraries.",
+            "tags": [
+              "C++",
+              "interfaces"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "arcade-runtime-loading",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "Runtime library loading",
+            "description": "Implemented runtime dynamic-library loading to hot-swap games and graphics backends.",
+            "tags": [
+              "dynamic libraries",
+              "runtime loading"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "arcade-final",
+            "date": "2024",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Final retro-gaming platform",
+            "description": "Delivered the modular arcade platform.",
+            "tags": [
+              "EPITECH"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "C++",
+        "Dynamic libraries",
+        "Architecture",
+        "Games"
+      ]
+    },
+    {
+      "id": "project-corewar",
+      "slug": "corewar",
+      "title": "Corewar",
+      "subtitle": "A virtual machine where assembly programs battle in memory.",
+      "category": "School project / Virtual machine",
+      "status": "completed",
+      "startDate": "2023",
+      "endDate": "2023",
+      "role": "Developer",
+      "shortDescription": "A virtual-machine project inspired by Core War, where assembly-like programs are loaded into memory and compete by executing instructions against each other.",
+      "responsibilities": [
+        "Implemented or contributed to low-level VM behavior for executing assembly-like instructions.",
+        "Worked on memory simulation, process execution, and battle rules between programs.",
+        "Handled systems-programming constraints around parsing, instruction execution, and deterministic simulation."
+      ],
+      "features": [
+        "Virtual machine",
+        "Assembly-like instruction execution",
+        "Memory battle simulation",
+        "Low-level systems programming"
+      ],
+      "technologies": [
+        "C",
+        "Virtual machine",
+        "Assembly",
+        "Memory simulation",
+        "Systems programming"
+      ],
+      "timeline": {
+        "startDate": "2023",
+        "endDate": "2023",
+        "precision": "year",
+        "summary": "C virtual-machine project where assembly-like programs battle in simulated memory.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "corewar-vm-spec",
+            "date": "2023",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "planning",
+            "title": "VM behavior and instruction model",
+            "description": "Designed or implemented the virtual-machine behavior and instruction execution model.",
+            "tags": [
+              "C",
+              "VM",
+              "assembly"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "corewar-battle-simulation",
+            "date": "2023",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "development",
+            "title": "Memory battle simulation",
+            "description": "Implemented memory loading and battle execution between assembly-like programs.",
+            "tags": [
+              "memory",
+              "simulation"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "corewar-final",
+            "date": "2023",
+            "endDate": null,
+            "precision": "year",
+            "approximate": true,
+            "type": "delivery",
+            "title": "Final VM delivery",
+            "description": "Delivered the Corewar virtual-machine project.",
+            "tags": [
+              "systems programming"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          }
+        ],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "C",
+        "VM",
+        "Assembly",
+        "Systems"
+      ]
+    },
+    {
+      "id": "project-neural-network-scratch",
+      "slug": "neural-network-scratch",
+      "title": "Neural Network from Scratch",
+      "subtitle": "Custom neural network for chess board state classification.",
+      "category": "Machine Learning / From scratch",
+      "status": "completed",
+      "role": "Developer",
+      "shortDescription": "A Python project implementing a neural network from scratch to classify chess board states such as checkmate, check, stalemate, or normal positions.",
+      "features": [
+        "Custom configurable neural network",
+        "ReLU hidden layers",
+        "Softmax output layer",
+        "Six-class chess board state classification"
+      ],
+      "technologies": [
+        "Python",
+        "Machine Learning",
+        "Neural networks",
+        "ReLU",
+        "Softmax"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "label": "Source code",
+          "url": "https://github.com/Louis-rollet/NeuralNetworkScratch"
+        }
+      ],
+      "startDate": "2023",
+      "endDate": "2023",
+      "timeline": {
+        "startDate": "2023",
+        "endDate": "2023",
+        "precision": "year",
+        "summary": "EPITECH machine-learning project: a neural network implemented from scratch in Python to classify chess board states.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "Python",
+        "ML",
+        "From scratch"
+      ]
+    },
+    {
+      "id": "project-area",
+      "slug": "area",
+      "title": "AREA",
+      "subtitle": "Full-stack automation-style school project with frontend, backend, and Docker setup.",
+      "category": "School project / Full-stack",
+      "status": "completed",
+      "role": "Full-stack developer",
+      "shortDescription": "A project composed of frontend and backend services, runnable through Docker, with Flutter frontend and Yarn backend workflows.",
+      "features": [
+        "Frontend and backend services",
+        "Docker-based launch",
+        "Flutter frontend setup",
+        "Backend setup with Yarn"
+      ],
+      "technologies": [
+        "TypeScript",
+        "Flutter",
+        "Docker",
+        "Yarn"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "label": "Source code",
+          "url": "https://github.com/Louis-rollet/AREA"
+        }
+      ],
+      "startDate": "2024",
+      "endDate": "2024",
+      "timeline": {
+        "startDate": "2024",
+        "endDate": "2024",
+        "precision": "year",
+        "summary": "EPITECH full-stack project: an automation platform with frontend, backend and Docker setup.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idea",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planning / Research",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Development",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Release / Delivery",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Result",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [],
+        "recurringTimepoints": []
+      },
+      "tags": [
+        "Full-stack",
+        "Docker",
+        "Flutter"
+      ]
+    }
+  ],
+  "skills": {
+    "programmingLanguages": [
+      {
+        "name": "C",
+        "level": "advanced"
+      },
+      {
+        "name": "C++",
+        "level": "advanced"
+      },
+      {
+        "name": "Python",
+        "level": "advanced"
+      },
+      {
+        "name": "Java",
+        "level": "advanced"
+      },
+      {
+        "name": "TypeScript",
+        "level": "advanced"
+      },
+      {
+        "name": "JavaScript",
+        "level": "advanced"
+      },
+      {
+        "name": "SQL",
+        "level": "intermediate"
+      },
+      {
+        "name": "Shell",
+        "level": "intermediate"
+      },
+      {
+        "name": "Haskell",
+        "level": "intermediate"
+      },
+      {
+        "name": "GDScript",
+        "level": "intermediate"
+      },
+      {
+        "name": "GLSL",
+        "level": "basic_or_project"
+      }
+    ],
+    "aiAndData": [
+      "PyTorch",
+      "Azure ML",
+      "SAS Enterprise Guide",
+      "Machine Learning",
+      "Neural Networks",
+      "Recommendation Systems",
+      "Time-Series Analysis",
+      "Human Activity Recognition",
+      "Signal Detection Theory",
+      "Feature Engineering",
+      "LangChain",
+      "LangGraph",
+      "ReAct Agents",
+      "Mistral",
+      "LLM Tool Calling",
+      "RAG",
+      "MCP",
+      "A2A"
+    ],
+    "webAndBackend": [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "CI/CD",
+      "GitHub Actions",
+      "GitLab Actions",
+      "JWT Authentication",
+      "OpenAPI / Swagger",
+      "Generated API clients",
+      "AWS S3",
+      "CDN caching",
+      "CloudFront-style delivery",
+      "Cypress",
+      "Jest"
+    ],
+    "realtimeAndCollaboration": [
+      "WebRTC",
+      "Yjs",
+      "WebSocket signalling",
+      "Collaborative code editing",
+      "Shared cursors and selections",
+      "Conflict-aware synchronization"
+    ],
+    "gameDevelopment": [
+      "Hytale modding",
+      "Java server plugins",
+      "Godot",
+      "GDScript",
+      "C++ game engines",
+      "Computer graphics",
+      "OpenGL",
+      "Ray tracing",
+      "Game balancing",
+      "Multiplayer systems",
+      "Game jam development"
+    ],
+    "geospatial": [
+      "WFS",
+      "WMS",
+      "Geospatial APIs",
+      "Risk map visualization",
+      "Map layer control",
+      "Scenario simulation interfaces"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Linux",
+      "SAS Enterprise Guide",
+      "Power BI",
+      "CRM tools",
+      "Azure ML",
+      "Prisma",
+      "PostgreSQL",
+      "Swagger/OpenAPI"
+    ],
+    "topSkills": [
+      "Team Management",
+      "Godot",
+      "Java"
+    ]
+  },
+  "languages": [
+    {
+      "language": "French",
+      "level": "Native or bilingual",
+      "cefr": "Native"
+    },
+    {
+      "language": "English",
+      "level": "Professional working proficiency",
+      "cefr": "C1"
+    },
+    {
+      "language": "Japanese",
+      "level": "Limited working / conversational",
+      "cefr": "A2"
+    },
+    {
+      "language": "Chinese",
+      "level": "Beginner",
+      "cefr": "A1"
+    },
+    {
+      "language": "Spanish",
+      "level": "Elementary",
+      "cefr": "A1"
+    }
+  ],
+  "awardsAndHighlights": [
+    {
+      "id": "award-unstable-rifts-hytale-new-worlds",
+      "title": "Hytale New Worlds Modding Contest - Experiences category",
+      "result": "5th place",
+      "prize": "$1,000",
+      "date": "2026-05",
+      "projectId": "project-unstable-rifts",
+      "organizers": [
+        "Hytale",
+        "CurseForge"
+      ]
+    },
+    {
+      "id": "highlight-bettermap-downloads",
+      "title": "BetterMap reached 824K+ downloads on CurseForge",
+      "date": "2026-06",
+      "projectId": "project-bettermap"
+    },
+    {
+      "id": "highlight-epiwise-esa",
+      "title": "EpiWise project context: ESA Phi-Lab Grand Marathon / ESA-backed epidemic-risk platform",
+      "date": "2025-2026",
+      "projectId": "project-epiwise-chatbot"
+    }
+  ],
+  "volunteeringAndInterests": {
+    "volunteering": [
+      {
+        "title": "Viva Technology 2024 volunteer"
+      }
+    ],
+    "interests": [
+      {
+        "name": "Competitive swimming",
+        "details": "10 years of competitive swimming"
+      },
+      {
+        "name": "Travel and international cultures",
+        "details": "Lived in South Africa, Mauritius, and China"
+      }
+    ]
+  },
+  "seo": {
+    "siteTitle": "Louis Rollet — AI, Software Engineering & Game Development Portfolio",
+    "siteDescription": "Portfolio of Louis Rollet, EPITECH computer science student and Tsinghua exchange student working on AI agents, machine learning, full-stack platforms, real-time collaboration, and Hytale modding.",
+    "keywords": [
+      "Louis Rollet",
+      "AI engineer",
+      "Machine learning",
+      "Data science",
+      "EPITECH",
+      "Tsinghua University",
+      "Hytale modding",
+      "BetterMap",
+      "Unstable Rifts",
+      "Naucto",
+      "LangGraph",
+      "WebRTC",
+      "Yjs",
+      "React",
+      "NestJS"
+    ]
+  },
+  "masterTimeline": {
+    "timepoints": [
+      {
+        "id": "education-baccalaureate::bac-start",
+        "parentId": "education-baccalaureate",
+        "parentTitle": "Lycée Jean-Henri Fabre",
+        "collection": "education",
+        "date": "2020-09",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "Baccalaureate started",
+        "lane": "start",
+        "status": null
+      },
+      {
+        "id": "education-baccalaureate::bac-specialization",
+        "parentId": "education-baccalaureate",
+        "parentTitle": "Lycée Jean-Henri Fabre",
+        "collection": "education",
+        "date": "2021",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "coursework",
+        "title": "Mathematics and computer science focus",
+        "lane": "coursework",
+        "status": null
+      },
+      {
+        "id": "education-baccalaureate::bac-graduation",
+        "parentId": "education-baccalaureate",
+        "parentTitle": "Lycée Jean-Henri Fabre",
+        "collection": "education",
+        "date": "2022-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "milestone",
+        "title": "Baccalaureate completed",
+        "lane": "milestone",
+        "status": null
+      },
+      {
+        "id": "education-epitech::epitech-start",
+        "parentId": "education-epitech",
+        "parentTitle": "EPITECH - European Institute of Technology",
+        "collection": "education",
+        "date": "2022-09",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "EPITECH program started",
+        "lane": "start",
+        "status": null
+      },
+      {
+        "id": "education-epitech::epitech-c-foundations",
+        "parentId": "education-epitech",
+        "parentTitle": "EPITECH - European Institute of Technology",
+        "collection": "education",
+        "date": "2023",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "coursework",
+        "title": "C and systems foundations",
+        "lane": "coursework",
+        "status": null
+      },
+      {
+        "id": "education-epitech::epitech-corewar",
+        "parentId": "education-epitech",
+        "parentTitle": "EPITECH - European Institute of Technology",
+        "collection": "education",
+        "date": "2023",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "projects",
+        "title": "Corewar project",
+        "lane": "projects",
+        "status": null
+      },
+      {
+        "id": "project-corewar::corewar-vm-spec",
+        "parentId": "project-corewar",
+        "parentTitle": "Corewar",
+        "collection": "projects",
+        "date": "2023",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "planning",
+        "title": "VM behavior and instruction model",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-corewar::corewar-battle-simulation",
+        "parentId": "project-corewar",
+        "parentTitle": "Corewar",
+        "collection": "projects",
+        "date": "2023",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "Memory battle simulation",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-corewar::corewar-final",
+        "parentId": "project-corewar",
+        "parentTitle": "Corewar",
+        "collection": "projects",
+        "date": "2023",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Final VM delivery",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "exp-klesia::exp-klesia-start",
+        "parentId": "exp-klesia",
+        "parentTitle": "Klesia",
+        "collection": "experience",
+        "date": "2023-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "Data Scientist internship started",
+        "lane": "onboarding",
+        "status": null
+      },
+      {
+        "id": "exp-klesia::exp-klesia-sas",
+        "parentId": "exp-klesia",
+        "parentTitle": "Klesia",
+        "collection": "experience",
+        "date": "2023-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "research",
+        "title": "SAS and DSN data access",
+        "lane": "research",
+        "status": null
+      },
+      {
+        "id": "project-klesia-dsn-anomaly-detection::klesia-project-start",
+        "parentId": "project-klesia-dsn-anomaly-detection",
+        "parentTitle": "Insurance Payment Anomaly Detection",
+        "collection": "projects",
+        "date": "2023-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "Research internship started",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-klesia-dsn-anomaly-detection::klesia-sas-data-access",
+        "parentId": "project-klesia-dsn-anomaly-detection",
+        "parentTitle": "Insurance Payment Anomaly Detection",
+        "collection": "projects",
+        "date": "2023-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "research",
+        "title": "SAS and database discovery",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "exp-klesia::exp-klesia-dataset",
+        "parentId": "exp-klesia",
+        "parentTitle": "Klesia",
+        "collection": "experience",
+        "date": "2023-08",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "implementation",
+        "title": "Dataset built from scratch",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "project-klesia-dsn-anomaly-detection::klesia-dataset-creation",
+        "parentId": "project-klesia-dsn-anomaly-detection",
+        "parentTitle": "Insurance Payment Anomaly Detection",
+        "collection": "projects",
+        "date": "2023-08",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "development",
+        "title": "Dataset created from raw data",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-klesia-dsn-anomaly-detection::klesia-embedding-experiments",
+        "parentId": "project-klesia-dsn-anomaly-detection",
+        "parentTitle": "Insurance Payment Anomaly Detection",
+        "collection": "projects",
+        "date": "2023-09",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "research",
+        "title": "Embedding and feature experiments",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "exp-klesia::exp-klesia-model",
+        "parentId": "exp-klesia",
+        "parentTitle": "Klesia",
+        "collection": "experience",
+        "date": "2023-10",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "implementation",
+        "title": "PyTorch model on Azure ML",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "project-klesia-dsn-anomaly-detection::klesia-pytorch-azureml",
+        "parentId": "project-klesia-dsn-anomaly-detection",
+        "parentTitle": "Insurance Payment Anomaly Detection",
+        "collection": "projects",
+        "date": "2023-10",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "development",
+        "title": "PyTorch model on Azure ML",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "exp-klesia::exp-klesia-end",
+        "parentId": "exp-klesia",
+        "parentTitle": "Klesia",
+        "collection": "experience",
+        "date": "2023-12",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "end",
+        "title": "Internship completed",
+        "lane": "delivery",
+        "status": null
+      },
+      {
+        "id": "project-klesia-dsn-anomaly-detection::klesia-final-results",
+        "parentId": "project-klesia-dsn-anomaly-detection",
+        "parentTitle": "Insurance Payment Anomaly Detection",
+        "collection": "projects",
+        "date": "2023-12",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "delivery",
+        "title": "Final internship results",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "education-epitech::epitech-advanced-cpp-projects",
+        "parentId": "education-epitech",
+        "parentTitle": "EPITECH - European Institute of Technology",
+        "collection": "education",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "projects",
+        "title": "Advanced C++ projects",
+        "lane": "projects",
+        "status": null
+      },
+      {
+        "id": "project-r-type::rtype-architecture",
+        "parentId": "project-r-type",
+        "parentTitle": "R-Type",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "planning",
+        "title": "Engine architecture and protocol design",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-r-type::rtype-engine-development",
+        "parentId": "project-r-type",
+        "parentTitle": "R-Type",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "Multiplayer engine implementation",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-r-type::rtype-cross-platform-delivery",
+        "parentId": "project-r-type",
+        "parentTitle": "R-Type",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Windows/Linux delivery",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-raytracer::raytracer-core-renderer",
+        "parentId": "project-raytracer",
+        "parentTitle": "Raytracer",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "Core renderer implemented",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-raytracer::raytracer-plugin-architecture",
+        "parentId": "project-raytracer",
+        "parentTitle": "Raytracer",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "feature",
+        "title": "Plugin architecture added",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-zappy::zappy-server-design",
+        "parentId": "project-zappy",
+        "parentTitle": "Zappy",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "planning",
+        "title": "Concurrent server design",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-zappy::zappy-protocol-simulation",
+        "parentId": "project-zappy",
+        "parentTitle": "Zappy",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "Protocol and simulation implementation",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-zappy::zappy-minecraft-visualization",
+        "parentId": "project-zappy",
+        "parentTitle": "Zappy",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "feature",
+        "title": "Minecraft visualization",
+        "lane": "impact",
+        "status": null
+      },
+      {
+        "id": "project-arcade::arcade-interface-design",
+        "parentId": "project-arcade",
+        "parentTitle": "Arcade",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "planning",
+        "title": "Shared interface designed",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-arcade::arcade-runtime-loading",
+        "parentId": "project-arcade",
+        "parentTitle": "Arcade",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "Runtime library loading",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-raytracer::raytracer-final",
+        "parentId": "project-raytracer",
+        "parentTitle": "Raytracer",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Final renderer delivery",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-zappy::zappy-final",
+        "parentId": "project-zappy",
+        "parentTitle": "Zappy",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Final project delivery",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-arcade::arcade-final",
+        "parentId": "project-arcade",
+        "parentTitle": "Arcade",
+        "collection": "projects",
+        "date": "2024",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Final retro-gaming platform",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "exp-coxidev::coxidev-start",
+        "parentId": "exp-coxidev",
+        "parentTitle": "CoxiDev",
+        "collection": "experience",
+        "date": "2024-09",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "Full-stack internship started",
+        "lane": "onboarding",
+        "status": null
+      },
+      {
+        "id": "exp-coxidev::coxidev-custom-apps",
+        "parentId": "exp-coxidev",
+        "parentTitle": "CoxiDev",
+        "collection": "experience",
+        "date": "2024-10",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "implementation",
+        "title": "Custom client applications",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "education-epitech::epitech-naucto-start",
+        "parentId": "education-epitech",
+        "parentTitle": "EPITECH - European Institute of Technology",
+        "collection": "education",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "projects",
+        "title": "Naucto end-of-studies project started",
+        "lane": "projects",
+        "status": null
+      },
+      {
+        "id": "project-naucto::naucto-ideation",
+        "parentId": "project-naucto",
+        "parentTitle": "Naucto",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "idea",
+        "title": "Initial ideation",
+        "lane": "idea",
+        "status": null
+      },
+      {
+        "id": "project-job-finder::job-finder-naf-research",
+        "parentId": "project-job-finder",
+        "parentTitle": "Job Finder",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "research",
+        "title": "NAF-code and registry research",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-job-finder::job-finder-ai-agent-pipeline",
+        "parentId": "project-job-finder",
+        "parentTitle": "Job Finder",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "AI-agent search pipeline",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-job-finder::job-finder-problem",
+        "parentId": "project-job-finder",
+        "parentTitle": "Job Finder",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "idea",
+        "title": "Problem and motivation",
+        "lane": "idea",
+        "status": null
+      },
+      {
+        "id": "project-movie-recommendation-system::movie-rec-mf-baseline",
+        "parentId": "project-movie-recommendation-system",
+        "parentTitle": "Movie Recommendation System",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "Matrix factorization baseline",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-movie-recommendation-system::movie-rec-neural-cf",
+        "parentId": "project-movie-recommendation-system",
+        "parentTitle": "Movie Recommendation System",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "Hybrid Neural CF model",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-movie-recommendation-system::movie-rec-llm-benchmark",
+        "parentId": "project-movie-recommendation-system",
+        "parentTitle": "Movie Recommendation System",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "evaluation",
+        "title": "Zero-shot LLM benchmark",
+        "lane": "impact",
+        "status": null
+      },
+      {
+        "id": "project-electrain::electrain-core-loop",
+        "parentId": "project-electrain",
+        "parentTitle": "Electrain",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "Core train-defense loop implemented",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-job-finder::job-finder-final-delivery",
+        "parentId": "project-job-finder",
+        "parentTitle": "Job Finder",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Course delivery",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-movie-recommendation-system::movie-rec-problem",
+        "parentId": "project-movie-recommendation-system",
+        "parentTitle": "Movie Recommendation System",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "idea",
+        "title": "Recommendation problem defined",
+        "lane": "idea",
+        "status": null
+      },
+      {
+        "id": "project-movie-recommendation-system::movie-rec-final",
+        "parentId": "project-movie-recommendation-system",
+        "parentTitle": "Movie Recommendation System",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Final course project",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-electrain::electrain-jam-start",
+        "parentId": "project-electrain",
+        "parentTitle": "Electrain",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "start",
+        "title": "Game jam started",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-electrain::electrain-final-submission",
+        "parentId": "project-electrain",
+        "parentTitle": "Electrain",
+        "collection": "projects",
+        "date": "2025",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "release",
+        "title": "Final jam submission",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "exp-coxidev::coxidev-extensions-optimization",
+        "parentId": "exp-coxidev",
+        "parentTitle": "CoxiDev",
+        "collection": "experience",
+        "date": "2025-01",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "implementation",
+        "title": "Extensions and performance optimization",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "exp-geomatys-epiwise::geomatys-start",
+        "parentId": "exp-geomatys-epiwise",
+        "parentTitle": "Geomatys",
+        "collection": "experience",
+        "date": "2025-03",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "AI internship started",
+        "lane": "onboarding",
+        "status": null
+      },
+      {
+        "id": "exp-coxidev::coxidev-end",
+        "parentId": "exp-coxidev",
+        "parentTitle": "CoxiDev",
+        "collection": "experience",
+        "date": "2025-03",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "end",
+        "title": "Internship completed",
+        "lane": "delivery",
+        "status": null
+      },
+      {
+        "id": "project-epiwise-chatbot::epiwise-start",
+        "parentId": "project-epiwise-chatbot",
+        "parentTitle": "EpiWise Geospatial LLM Chatbot",
+        "collection": "projects",
+        "date": "2025-03",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "Internship and chatbot project started",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "exp-geomatys-epiwise::geomatys-agent",
+        "parentId": "exp-geomatys-epiwise",
+        "parentTitle": "Geomatys",
+        "collection": "experience",
+        "date": "2025-04",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "implementation",
+        "title": "LangGraph/LangChain ReAct agent",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "project-epiwise-chatbot::epiwise-react-agent",
+        "parentId": "project-epiwise-chatbot",
+        "parentTitle": "EpiWise Geospatial LLM Chatbot",
+        "collection": "projects",
+        "date": "2025-04",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "development",
+        "title": "ReAct agent implemented",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "exp-geomatys-epiwise::geomatys-tools",
+        "parentId": "exp-geomatys-epiwise",
+        "parentTitle": "Geomatys",
+        "collection": "experience",
+        "date": "2025-05",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "implementation",
+        "title": "Geospatial tool integration",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "project-epiwise-chatbot::epiwise-geospatial-tools",
+        "parentId": "project-epiwise-chatbot",
+        "parentTitle": "EpiWise Geospatial LLM Chatbot",
+        "collection": "projects",
+        "date": "2025-05",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "development",
+        "title": "WFS/WMS tool integration",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "exp-geomatys-epiwise::geomatys-reporting",
+        "parentId": "exp-geomatys-epiwise",
+        "parentTitle": "Geomatys",
+        "collection": "experience",
+        "date": "2025-06",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Map screenshot and report workflow",
+        "lane": "delivery",
+        "status": null
+      },
+      {
+        "id": "project-epiwise-chatbot::epiwise-map-reporting",
+        "parentId": "project-epiwise-chatbot",
+        "parentTitle": "EpiWise Geospatial LLM Chatbot",
+        "collection": "projects",
+        "date": "2025-06",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "feature",
+        "title": "Map actions and reporting workflow",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-naucto::naucto-end-third-year-development",
+        "parentId": "project-naucto",
+        "parentTitle": "Naucto",
+        "collection": "projects",
+        "date": "2025-06",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "development",
+        "title": "End-of-3rd-year development phase",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-epiwise-chatbot::epiwise-protocols",
+        "parentId": "project-epiwise-chatbot",
+        "parentTitle": "EpiWise Geospatial LLM Chatbot",
+        "collection": "projects",
+        "date": "2025-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "research",
+        "title": "LLM protocol exploration",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "exp-geomatys-epiwise::geomatys-finish",
+        "parentId": "exp-geomatys-epiwise",
+        "parentTitle": "Geomatys",
+        "collection": "experience",
+        "date": "2025-08",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "end",
+        "title": "Internship completed",
+        "lane": "delivery",
+        "status": null
+      },
+      {
+        "id": "project-epiwise-chatbot::epiwise-handoff",
+        "parentId": "project-epiwise-chatbot",
+        "parentTitle": "EpiWise Geospatial LLM Chatbot",
+        "collection": "projects",
+        "date": "2025-08",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "delivery",
+        "title": "Internship delivery and handoff",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "education-tsinghua-exchange::tsinghua-exchange-start",
+        "parentId": "education-tsinghua-exchange",
+        "parentTitle": "Tsinghua University",
+        "collection": "education",
+        "date": "2025-09",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "Exchange year started",
+        "lane": "start",
+        "status": null
+      },
+      {
+        "id": "education-tsinghua-exchange::tsinghua-core-courses",
+        "parentId": "education-tsinghua-exchange",
+        "parentTitle": "Tsinghua University",
+        "collection": "education",
+        "date": "2025-09",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "coursework",
+        "title": "Advanced CS coursework",
+        "lane": "coursework",
+        "status": null
+      },
+      {
+        "id": "education-epitech::epitech-tsinghua-exchange",
+        "parentId": "education-epitech",
+        "parentTitle": "EPITECH - European Institute of Technology",
+        "collection": "education",
+        "date": "2025-09",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "milestone",
+        "title": "Tsinghua exchange year",
+        "lane": "milestone",
+        "status": null
+      },
+      {
+        "id": "project-naucto::naucto-collaborative-editor-architecture",
+        "parentId": "project-naucto",
+        "parentTitle": "Naucto",
+        "collection": "projects",
+        "date": "2025-09",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "development",
+        "title": "Collaborative editor architecture",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "education-tsinghua-exchange::tsinghua-projects",
+        "parentId": "education-tsinghua-exchange",
+        "parentTitle": "Tsinghua University",
+        "collection": "education",
+        "date": "2025-12",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "projects",
+        "title": "Course projects and research work",
+        "lane": "projects",
+        "status": null
+      },
+      {
+        "id": "education-tsinghua-exchange::tsinghua-activities",
+        "parentId": "education-tsinghua-exchange",
+        "parentTitle": "Tsinghua University",
+        "collection": "education",
+        "date": "2026",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "activity",
+        "title": "Game development and swimming clubs",
+        "lane": "activities",
+        "status": null
+      },
+      {
+        "id": "project-bettermap::bettermap-most-downloaded-mod",
+        "parentId": "project-bettermap",
+        "parentTitle": "BetterMap",
+        "collection": "projects",
+        "date": "2026",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "impact",
+        "title": "Most downloaded Hytale mod",
+        "lane": "impact",
+        "status": null
+      },
+      {
+        "id": "project-naucto::naucto-tsinghua-development-year",
+        "parentId": "project-naucto",
+        "parentTitle": "Naucto",
+        "collection": "projects",
+        "date": "2026",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "development",
+        "title": "4th-year development during Tsinghua exchange",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-naucto::naucto-beta-access",
+        "parentId": "project-naucto",
+        "parentTitle": "Naucto",
+        "collection": "projects",
+        "date": "2026",
+        "endDate": null,
+        "precision": "year",
+        "approximate": true,
+        "type": "release",
+        "title": "Beta platform accessible",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "exp-ninesliced::ninesliced-bettermap",
+        "parentId": "exp-ninesliced",
+        "parentTitle": "Ninesliced",
+        "collection": "experience",
+        "date": "2026-01",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "implementation",
+        "title": "BetterMap development and maintenance",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "exp-ninesliced::ninesliced-start",
+        "parentId": "exp-ninesliced",
+        "parentTitle": "Ninesliced",
+        "collection": "experience",
+        "date": "2026-01",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "Game Programmer role started",
+        "lane": "onboarding",
+        "status": null
+      },
+      {
+        "id": "project-bettermap::bettermap-original-idea",
+        "parentId": "project-bettermap",
+        "parentTitle": "BetterMap",
+        "collection": "projects",
+        "date": "2026-01",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "idea",
+        "title": "Original persistent-map idea",
+        "lane": "idea",
+        "status": null
+      },
+      {
+        "id": "project-bettermap::bettermap-base-system",
+        "parentId": "project-bettermap",
+        "parentTitle": "BetterMap",
+        "collection": "projects",
+        "date": "2026-01",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "development",
+        "title": "Base persistent map system implemented",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-bettermap::bettermap-release-1-2-0",
+        "parentId": "project-bettermap",
+        "parentTitle": "BetterMap",
+        "collection": "projects",
+        "date": "2026-01-18",
+        "endDate": null,
+        "precision": "day",
+        "approximate": false,
+        "type": "release",
+        "title": "Version 1.2.0 released",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-bettermap::bettermap-cave-waypoint-system",
+        "parentId": "project-bettermap",
+        "parentTitle": "BetterMap",
+        "collection": "projects",
+        "date": "2026-02",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "feature",
+        "title": "Cave mode and better waypoints",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-bettermap::bettermap-community-support-peak",
+        "parentId": "project-bettermap",
+        "parentTitle": "BetterMap",
+        "collection": "projects",
+        "date": "2026-02",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "impact",
+        "title": "Large user-support workflow",
+        "lane": "impact",
+        "status": null
+      },
+      {
+        "id": "project-bettermap::bettermap-release-1-3-0",
+        "parentId": "project-bettermap",
+        "parentTitle": "BetterMap",
+        "collection": "projects",
+        "date": "2026-02-17",
+        "endDate": null,
+        "precision": "day",
+        "approximate": false,
+        "type": "release",
+        "title": "Version 1.3.0 released",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "exp-ninesliced::ninesliced-unstable-rifts",
+        "parentId": "exp-ninesliced",
+        "parentTitle": "Ninesliced",
+        "collection": "experience",
+        "date": "2026-03",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "implementation",
+        "title": "Unstable Rifts contest production",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "project-biotemporal-har::biotemporal-har-hypothesis",
+        "parentId": "project-biotemporal-har",
+        "parentTitle": "BioTemporal-HAR",
+        "collection": "projects",
+        "date": "2026-03",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "idea",
+        "title": "Research hypothesis defined",
+        "lane": "idea",
+        "status": null
+      },
+      {
+        "id": "project-unstable-rifts::unstable-rifts-contest-start",
+        "parentId": "project-unstable-rifts",
+        "parentTitle": "Unstable Rifts",
+        "collection": "projects",
+        "date": "2026-03-05",
+        "endDate": null,
+        "precision": "day",
+        "approximate": false,
+        "type": "start",
+        "title": "Mod jam started",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-unstable-rifts::unstable-rifts-ideation-recruitment",
+        "parentId": "project-unstable-rifts",
+        "parentTitle": "Unstable Rifts",
+        "collection": "projects",
+        "date": "2026-03-05",
+        "endDate": "2026-03-12",
+        "precision": "day",
+        "approximate": false,
+        "type": "planning",
+        "title": "Ideation and recruitment week",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-unstable-rifts::unstable-rifts-core-development",
+        "parentId": "project-unstable-rifts",
+        "parentTitle": "Unstable Rifts",
+        "collection": "projects",
+        "date": "2026-03-12",
+        "endDate": null,
+        "precision": "day",
+        "approximate": false,
+        "type": "development",
+        "title": "Core systems development",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-unstable-rifts::unstable-rifts-balancing-polish",
+        "parentId": "project-unstable-rifts",
+        "parentTitle": "Unstable Rifts",
+        "collection": "projects",
+        "date": "2026-04",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "polish",
+        "title": "Balancing and polish",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-biotemporal-har::biotemporal-har-experiments",
+        "parentId": "project-biotemporal-har",
+        "parentTitle": "BioTemporal-HAR",
+        "collection": "projects",
+        "date": "2026-04",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "research",
+        "title": "Modeling and experiments",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-unstable-rifts::unstable-rifts-first-release",
+        "parentId": "project-unstable-rifts",
+        "parentTitle": "Unstable Rifts",
+        "collection": "projects",
+        "date": "2026-04-05",
+        "endDate": null,
+        "precision": "day",
+        "approximate": true,
+        "type": "release",
+        "title": "First version released",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-unstable-rifts::unstable-rifts-level-2-update",
+        "parentId": "project-unstable-rifts",
+        "parentTitle": "Unstable Rifts",
+        "collection": "projects",
+        "date": "2026-04-12",
+        "endDate": null,
+        "precision": "day",
+        "approximate": true,
+        "type": "update",
+        "title": "Weekly update: second level",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-unstable-rifts::unstable-rifts-level-3-update",
+        "parentId": "project-unstable-rifts",
+        "parentTitle": "Unstable Rifts",
+        "collection": "projects",
+        "date": "2026-04-19",
+        "endDate": null,
+        "precision": "day",
+        "approximate": true,
+        "type": "update",
+        "title": "Weekly update: third level",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "exp-ninesliced::ninesliced-hylamity",
+        "parentId": "exp-ninesliced",
+        "parentTitle": "Ninesliced",
+        "collection": "experience",
+        "date": "2026-05",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "implementation",
+        "title": "Hylamity volunteer contribution",
+        "lane": "implementation",
+        "status": null
+      },
+      {
+        "id": "project-biotemporal-har::biotemporal-har-paper",
+        "parentId": "project-biotemporal-har",
+        "parentTitle": "BioTemporal-HAR",
+        "collection": "projects",
+        "date": "2026-05",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "delivery",
+        "title": "Paper submission / publication draft",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-hylamity::hylamity-systems-weapons",
+        "parentId": "project-hylamity",
+        "parentTitle": "Hylamity",
+        "collection": "projects",
+        "date": "2026-05",
+        "endDate": null,
+        "precision": "month",
+        "approximate": true,
+        "type": "development",
+        "title": "Custom systems and weapons implementation",
+        "lane": "development",
+        "status": null
+      },
+      {
+        "id": "project-hylamity::hylamity-start",
+        "parentId": "project-hylamity",
+        "parentTitle": "Hylamity",
+        "collection": "projects",
+        "date": "2026-05",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "start",
+        "title": "Volunteer contribution started",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "exp-ninesliced::ninesliced-contest-result",
+        "parentId": "exp-ninesliced",
+        "parentTitle": "Ninesliced",
+        "collection": "experience",
+        "date": "2026-05-11",
+        "endDate": null,
+        "precision": "day",
+        "approximate": false,
+        "type": "impact",
+        "title": "Top-5 contest result",
+        "lane": "impact",
+        "status": null
+      },
+      {
+        "id": "project-unstable-rifts::unstable-rifts-contest-result",
+        "parentId": "project-unstable-rifts",
+        "parentTitle": "Unstable Rifts",
+        "collection": "projects",
+        "date": "2026-05-11",
+        "endDate": null,
+        "precision": "day",
+        "approximate": false,
+        "type": "award",
+        "title": "Top-5 contest placement",
+        "lane": "impact",
+        "status": null
+      },
+      {
+        "id": "education-tsinghua-exchange::tsinghua-exchange-end",
+        "parentId": "education-tsinghua-exchange",
+        "parentTitle": "Tsinghua University",
+        "collection": "education",
+        "date": "2026-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "milestone",
+        "title": "Exchange year completion",
+        "lane": "milestone",
+        "status": "planned"
+      },
+      {
+        "id": "education-epitech::epitech-naucto-greenlight",
+        "parentId": "education-epitech",
+        "parentTitle": "EPITECH - European Institute of Technology",
+        "collection": "education",
+        "date": "2026-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "milestone",
+        "title": "Naucto greenlight jury",
+        "lane": "milestone",
+        "status": "planned"
+      },
+      {
+        "id": "project-naucto::naucto-greenlight-jury",
+        "parentId": "project-naucto",
+        "parentTitle": "Naucto",
+        "collection": "projects",
+        "date": "2026-07",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "milestone",
+        "title": "Greenlight jury",
+        "lane": "impact",
+        "status": "planned"
+      },
+      {
+        "id": "education-epitech::epitech-graduation",
+        "parentId": "education-epitech",
+        "parentTitle": "EPITECH - European Institute of Technology",
+        "collection": "education",
+        "date": "2027-08",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "milestone",
+        "title": "Expected graduation",
+        "lane": "milestone",
+        "status": "planned"
+      },
+      {
+        "id": "project-naucto::naucto-expected-final-delivery",
+        "parentId": "project-naucto",
+        "parentTitle": "Naucto",
+        "collection": "projects",
+        "date": "2027-08",
+        "endDate": null,
+        "precision": "month",
+        "approximate": false,
+        "type": "delivery",
+        "title": "Expected end-of-studies delivery",
+        "lane": "release",
+        "status": "planned"
+      }
+    ]
+  }
+}

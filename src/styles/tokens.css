@@ -1,0 +1,57 @@
+/*
+ * Design-token contract. :root carries the default "louis" theme
+ * (ink-navy night + teal/amber — the journey's base world).
+ *
+ * Every theme file under themes/ redefines the SAME custom properties,
+ * scoped to [data-theme="<id>"]. Because the scope is an attribute selector
+ * (not :root), a theme applies identically to a whole page (<html data-theme>)
+ * or to a single homepage teaser card (<article data-theme>).
+ */
+:root,
+[data-theme='louis'] {
+  /* palette */
+  --bg: #0e1420;
+  --bg-raised: #16202f;
+  --bg-overlay: #16202fdd;
+  --text: #e8eaf0;
+  --text-muted: #9aa5b5;
+  --accent: #5eead4;
+  --accent-2: #f0b429;
+  --on-accent: #07211c;
+  --border: #2b3a4f;
+  --shadow-color: rgb(0 0 0 / 0.45);
+
+  /* typography */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+
+  /* shape & depth */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --shadow: 0 2px 8px var(--shadow-color), 0 12px 32px -12px var(--shadow-color);
+  --motif-bg: none;
+
+  /* fluid scale — 375px phone → 2560px ultrawide */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.94rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.19rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.5rem);
+  --step-2: clamp(1.44rem, 1.3rem + 0.7vw, 1.95rem);
+  --step-3: clamp(1.73rem, 1.5rem + 1.15vw, 2.58rem);
+  --step-4: clamp(2.07rem, 1.7rem + 1.85vw, 3.43rem);
+  --step-5: clamp(2.49rem, 1.93rem + 2.8vw, 4.58rem);
+
+  --space-2xs: clamp(0.25rem, 0.23rem + 0.1vw, 0.31rem);
+  --space-xs: clamp(0.5rem, 0.46rem + 0.2vw, 0.63rem);
+  --space-s: clamp(0.75rem, 0.69rem + 0.3vw, 0.94rem);
+  --space-m: clamp(1rem, 0.92rem + 0.4vw, 1.25rem);
+  --space-l: clamp(1.5rem, 1.38rem + 0.6vw, 1.88rem);
+  --space-xl: clamp(2.25rem, 2.07rem + 0.9vw, 2.81rem);
+  --space-2xl: clamp(3.38rem, 3.11rem + 1.35vw, 4.22rem);
+  --space-3xl: clamp(5.06rem, 4.66rem + 2vw, 6.33rem);
+
+  --content-width: 72rem;
+  --content-narrow: 48rem;
+
+  color-scheme: dark;
+}

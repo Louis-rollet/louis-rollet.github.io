@@ -1,0 +1,87 @@
+---
+/**
+ * One segment of the dotted treasure route. Two stacked copies of the same
+ * path: a faint "ghost" route that is ALWAYS fully visible (so the route
+ * never looks broken mid-scroll), and a bright copy revealed through a mask
+ * whose dash offset is scrubbed on scroll (scripts/journey.ts).
+ *
+ * Default CSS state of the bright copy is fully revealed — no-JS and
+ * reduced-motion users see the finished route.
+ *
+ * The 100×100 viewBox stretches (preserveAspectRatio="none") to the spine
+ * column: wide on desktop (sweeping S-curves), narrow on mobile
+ * (near-straight) — same markup everywhere.
+ */
+interface Props {
+  index: number;
+  side: 'left' | 'right';
+}
+
+const { index, side } = Astro.props;
+const maskId = `journey-mask-${index}`;
+
+// S-curve swinging toward the content side; pin sits on the mid-bulge.
+const d =
+  side === 'left'
+    ? 'M50 0 C50 30 12 38 12 50 C12 62 50 70 50 100'
+    : 'M50 0 C50 30 88 38 88 50 C88 62 50 70 50 100';
+---
+
+<svg class="connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <path
+        class="reveal"
+        data-journey-reveal
+        d={d}
+        pathLength="1"
+        fill="none"
+        stroke="#fff"
+        stroke-width="16"
+        vector-effect="non-scaling-stroke"></path>
+    </mask>
+  </defs>
+  <path class="route route-ghost" d={d} pathLength="1" fill="none" vector-effect="non-scaling-stroke"
+  ></path>
+  <path
+    class="route route-bright"
+    d={d}
+    pathLength="1"
+    fill="none"
+    mask={`url(#${maskId})`}
+    vector-effect="non-scaling-stroke"></path>
+</svg>
+
+<style>
+  .connector {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  .route {
+    stroke-width: 4;
+    stroke-linecap: round;
+    /* dotted treasure-route texture (units are fractions of pathLength=1) */
+    stroke-dasharray: 0.0012 0.04;
+  }
+
+  /* the full route is always hinted… */
+  .route-ghost {
+    stroke: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  }
+
+  /* …and the bright copy draws over it as you travel */
+  .route-bright {
+    stroke: var(--accent);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 60%, transparent));
+  }
+
+  .reveal {
+    /* fully drawn by default; journey.ts animates 1 → 0 when allowed */
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    stroke-linecap: round;
+  }
+</style>

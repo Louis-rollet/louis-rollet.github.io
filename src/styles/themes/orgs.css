@@ -1,0 +1,50 @@
+/* Company / school accents for experience & education milestones.
+   [data-org] only tweaks accents — it layers on top of whatever theme the
+   surrounding page uses. */
+[data-org='epitech'] {
+  --org-accent: #0f243e;
+  --org-accent-soft: #3f5b68;
+  --org-on-accent: #ffffff;
+}
+
+[data-org='tsinghua'] {
+  --org-accent: #82318e;
+  --org-accent-soft: #b07cb9;
+  --org-on-accent: #ffffff;
+}
+
+[data-org='ninesliced'] {
+  --org-accent: #f08048;
+  --org-accent-soft: #f8e7be;
+  --org-on-accent: #1e2235;
+}
+
+[data-org='geomatys'] {
+  --org-accent: #0e7490;
+  --org-accent-soft: #67b6c7;
+  --org-on-accent: #ffffff;
+}
+
+[data-org='coxidev'] {
+  --org-accent: #0078d4;
+  --org-accent-soft: #69b1e8;
+  --org-on-accent: #ffffff;
+}
+
+[data-org='klesia'] {
+  --org-accent: #1d3461;
+  --org-accent-soft: #e11d48;
+  --org-on-accent: #ffffff;
+}
+
+[data-org='lycee'] {
+  --org-accent: #5b7c99;
+  --org-accent-soft: #9db4c7;
+  --org-on-accent: #ffffff;
+}
+
+[data-org='curseforge'] {
+  --org-accent: #f16436;
+  --org-accent-soft: #f8a583;
+  --org-on-accent: #ffffff;
+}

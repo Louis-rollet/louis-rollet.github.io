@@ -1,0 +1,317 @@
+---
+/**
+ * Shared frame for the 7 bespoke featured-project pages. Provides the themed
+ * hero, the standard story sections (problem/solution, features, role,
+ * timeline, tech, links) and prev/next world navigation.
+ * Bespoke motifs/sections are injected through the default slot.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import MetricsRow from '@components/projects/shared/MetricsRow.astro';
+import FeatureList from '@components/projects/shared/FeatureList.astro';
+import TechStack from '@components/projects/shared/TechStack.astro';
+import LinksRow from '@components/projects/shared/LinksRow.astro';
+import AwardBanner from '@components/projects/shared/AwardBanner.astro';
+import TimelinePath from '@components/timeline/TimelinePath.astro';
+import { getProject, formatRange } from '@lib/portfolio';
+import { FEATURED_SLUGS } from '@lib/curation';
+import { getProjectTheme, PROJECT_THEME } from '@lib/themes';
+import { getImage } from '@lib/assets';
+
+interface Props {
+  slug: (typeof FEATURED_SLUGS)[number];
+  /** Hide the default features block (page renders its own showcase). */
+  hideFeatures?: boolean;
+}
+
+const { slug, hideFeatures = false } = Astro.props;
+const project = getProject(slug);
+const theme = getProjectTheme(slug);
+const logo = theme.logoKey ? getImage(theme.logoKey) : undefined;
+
+const index = FEATURED_SLUGS.indexOf(slug);
+const prevSlug = FEATURED_SLUGS[(index + FEATURED_SLUGS.length - 1) % FEATURED_SLUGS.length];
+const nextSlug = FEATURED_SLUGS[(index + 1) % FEATURED_SLUGS.length];
+const prev = getProject(prevSlug);
+const next = getProject(nextSlug);
+---
+
+<BaseLayout
+  title={`${project.title} — Louis Rollet`}
+  description={project.shortDescription}
+  theme={PROJECT_THEME[slug]}
+  ogImage={`/og/og-${theme.id}.png`}
+  ogType="article"
+>
+  <article>
+    <header class="hero container" transition:name={`proj-${slug}`}>
+      <div class="hero-head">
+        {
+          logo && (
+            <img
+              src={logo.src}
+              alt=""
+              width={logo.width ?? 96}
+              height={logo.height ?? 96}
+              class:list={['logo', { pixelated: logo.pixelArt }]}
+              loading="eager"
+            />
+          )
+        }
+        <div>
+          <p class="category">{project.category}</p>
+          <h1>{project.title}</h1>
+          {project.subtitle && <p class="subtitle">{project.subtitle}</p>}
+        </div>
+      </div>
+
+      <dl class="facts">
+        {
+          project.role && (
+            <div>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
+            </div>
+          )
+        }
+        {
+          project.teamSize && (
+            <div>
+              <dt>Team</dt>
+              <dd>{project.teamSize}</dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>When</dt>
+          <dd>{formatRange(project.timeline.startDate, project.timeline.endDate)}</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>{project.status.replaceAll('_', ' ')}</dd>
+        </div>
+      </dl>
+
+      {project.awards?.map((award) => <AwardBanner {award} />)}
+
+      {project.metrics && <MetricsRow metrics={project.metrics} />}
+
+      {project.links && <LinksRow links={project.links} />}
+    </header>
+
+    <div class="container body">
+      <section class="story">
+        <p class="lead">{project.longDescription ?? project.shortDescription}</p>
+        {
+          (project.problem || project.solution) && (
+            <div class="problem-solution">
+              {project.problem && (
+                <div class="ps-card">
+                  <h2>The problem</h2>
+                  <p>{project.problem}</p>
+                </div>
+              )}
+              {project.solution && (
+                <div class="ps-card ps-solution">
+                  <h2>The solution</h2>
+                  <p>{project.solution}</p>
+                </div>
+              )}
+            </div>
+          )
+        }
+      </section>
+
+      <slot />
+
+      {!hideFeatures && project.features && <FeatureList features={project.features} />}
+
+      {
+        project.responsibilities && project.responsibilities.length > 0 && (
+          <section aria-label="My role">
+            <h2>What I did</h2>
+            <ul class="resp">
+              {project.responsibilities.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <TimelinePath timeline={project.timeline} title="Project timeline" />
+
+      <TechStack technologies={project.technologies} />
+
+      <nav class="world-nav" aria-label="More projects">
+        <a href={`/projects/${prevSlug}/`} class="world-link" data-theme={getProjectTheme(prevSlug).id}>
+          <span class="dir">← Previous world</span>
+          <span class="name">{prev.title}</span>
+        </a>
+        <a href={`/projects/${nextSlug}/`} class="world-link world-next" data-theme={getProjectTheme(nextSlug).id}>
+          <span class="dir">Next world →</span>
+          <span class="name">{next.title}</span>
+        </a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-2xl) var(--space-xl);
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .hero-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    width: clamp(72px, 10vw, 128px);
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .category {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    margin-block: var(--space-2xs);
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: var(--step-1);
+    max-width: 46rem;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-xl);
+    margin: 0;
+    border-block: 1px solid var(--border);
+    padding-block: var(--space-s);
+  }
+
+  .facts dt {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  .lead {
+    font-size: var(--step-1);
+    max-width: 50rem;
+  }
+
+  .problem-solution {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  .ps-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-l);
+  }
+
+  .ps-solution {
+    border-left-color: var(--accent);
+  }
+
+  .ps-card h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-xs);
+  }
+
+  .ps-card p {
+    color: var(--text-muted);
+  }
+
+  section h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+
+  .resp {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: 1.2em;
+    margin: 0;
+    max-width: 50rem;
+  }
+
+  .resp li::marker {
+    color: var(--accent);
+  }
+
+  .world-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-m);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-xl);
+  }
+
+  /* each link previews the destination world's palette */
+  .world-link {
+    display: grid;
+    gap: var(--space-2xs);
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-l);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+
+  .world-link:hover {
+    transform: translateY(-3px);
+  }
+
+  .world-next {
+    text-align: right;
+  }
+
+  .dir {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--accent);
+  }
+</style>

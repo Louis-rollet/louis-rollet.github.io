@@ -1,0 +1,54 @@
+---
+import type { ProjectMetric } from '@lib/types';
+
+interface Props {
+  metrics: ProjectMetric[];
+}
+
+const { metrics } = Astro.props;
+---
+
+{
+  metrics.length > 0 && (
+    <dl class="metrics">
+      {metrics.map((metric) => (
+        <div class="metric">
+          <dd>{metric.displayValue ?? metric.value}</dd>
+          <dt>{metric.label}</dt>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+<style>
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin: 0;
+  }
+
+  .metric {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-s) var(--space-m);
+    min-width: 8rem;
+    box-shadow: var(--shadow);
+  }
+
+  .metric dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .metric dt {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+</style>

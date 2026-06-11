@@ -1,0 +1,61 @@
+---
+/**
+ * Screenshot figure resolved from the asset manifest by key; renders a
+ * themed placeholder when the asset is missing. Optional scroll effect via
+ * `scrub` (see scripts/scroll-effects.ts).
+ */
+import { getImage } from '@lib/assets';
+import Placeholder from '@components/Placeholder.astro';
+
+interface Props {
+  imageKey: string;
+  alt: string;
+  caption?: string;
+  scrub?: 'fog' | 'rise';
+  eager?: boolean;
+}
+
+const { imageKey, alt, caption, scrub, eager = false } = Astro.props;
+const image = getImage(imageKey);
+---
+
+<figure class="shot">
+  {
+    image ? (
+      <img
+        src={image.src}
+        alt={alt}
+        width={image.width}
+        height={image.height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        data-scrub={scrub}
+        class:list={{ pixelated: image.pixelArt }}
+      />
+    ) : (
+      <Placeholder label={alt} />
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .shot {
+    margin: 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  figcaption {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    padding-top: var(--space-xs);
+    text-align: center;
+  }
+</style>

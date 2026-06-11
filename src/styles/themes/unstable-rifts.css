@@ -1,0 +1,30 @@
+/* Unstable Rifts — voxel dungeon crawl.
+   Grounded in the logo: swirling void-purple rift, gas-mask gold,
+   toxic green lens glow. */
+[data-theme='unstable-rifts'] {
+  --bg: #16101e;
+  --bg-raised: #221831;
+  --bg-overlay: #221831ee;
+  --text: #ece4f4;
+  --text-muted: #a797bd;
+  --accent: #e8c547;
+  --accent-2: #b06ba4;
+  --on-accent: #241a10;
+  --border: #3d2c54;
+  --shadow-color: rgb(0 0 0 / 0.6);
+
+  --rift-purple: #9c5d8f;
+  --toxic-green: #8ec653;
+  --void-deep: #0c0813;
+
+  --font-display: 'Unbounded', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --radius: 4px;
+  --radius-sm: 2px;
+  --shadow: 0 0 0 1px rgb(156 93 143 / 0.25), 0 14px 36px -14px var(--shadow-color);
+  --motif-bg: radial-gradient(ellipse at 50% -10%, rgb(156 93 143 / 0.18), transparent 55%),
+    radial-gradient(ellipse at 90% 110%, rgb(142 198 83 / 0.07), transparent 50%);
+
+  color-scheme: dark;
+}
