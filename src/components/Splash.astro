@@ -1,0 +1,45 @@
+---
+/**
+ * Organic paint-splash blob (ninesliced style): sits behind a card or logo
+ * and bleeds past its box so themed color "overflows" between sections
+ * instead of stopping at a rectangle. Three hand-tuned shapes; rotate and
+ * scale per instance for variety.
+ */
+interface Props {
+  /** CSS color; defaults to the surrounding theme accent. */
+  color?: string;
+  variant?: 1 | 2 | 3;
+  opacity?: number;
+  rotate?: number;
+  class?: string;
+}
+
+const { color = 'var(--accent)', variant = 1, opacity = 0.16, rotate = 0, class: className } = Astro.props;
+
+const BLOBS = {
+  1: 'M104 8c44-4 82 22 88 64 6 44-14 86-56 108-40 20-92 12-116-28C-2 114 6 60 40 30 62 11 80 10 104 8Z',
+  2: 'M88 6c34-8 74 6 96 36 20 28 22 68 4 100-20 36-62 56-104 50C42 186 8 154 4 110 0 68 22 38 52 20 64 13 76 9 88 6Z',
+  3: 'M110 4c38 2 72 26 82 62 10 38-6 76-34 102-30 28-76 36-112 16C10 164-4 120 8 78 20 38 52 12 92 5c6-1 12-1 18-1Z',
+} as const;
+---
+
+<svg
+  class:list={['splash', className]}
+  viewBox="0 0 200 200"
+  aria-hidden="true"
+  style={`--splash-rotate: ${rotate}deg; opacity: ${opacity};`}
+>
+  <path d={BLOBS[variant]} fill={color}></path>
+</svg>
+
+<style>
+  .splash {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    z-index: -1;
+    transform: rotate(var(--splash-rotate, 0deg));
+    pointer-events: none;
+  }
+</style>

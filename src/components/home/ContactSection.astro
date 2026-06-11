@@ -1,5 +1,6 @@
 ---
 import { getOwner, getLanguages } from '@lib/portfolio';
+import Splash from '@components/Splash.astro';
 
 const owner = getOwner();
 const languages = getLanguages();
@@ -14,23 +15,10 @@ const links = [
 ---
 
 <section class="contact container--narrow" id="contact" aria-labelledby="contact-title">
-  <div class="cartouche">
-    <span class="corner tl" aria-hidden="true"></span>
-    <span class="corner tr" aria-hidden="true"></span>
-    <span class="corner bl" aria-hidden="true"></span>
-    <span class="corner br" aria-hidden="true"></span>
-
-    <div class="x-mark" aria-hidden="true" data-pulse>
-      <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="var(--accent-2)" stroke-width="7" stroke-linecap="round">
-        <path d="M10 10 38 38M38 10 10 38"></path>
-      </svg>
-    </div>
-
-    <h2 id="contact-title">X marks the spot</h2>
-    <p class="pitch">
-      The route ends here — the treasure is a conversation.
-      {owner.availability?.summary ?? ''}
-    </p>
+  <div class="panel">
+    <Splash color="var(--accent-2)" variant={3} opacity={0.14} rotate={-18} />
+    <h2 id="contact-title">Get in touch</h2>
+    <p class="pitch">{owner.availability?.summary ?? 'Open to new opportunities.'}</p>
 
     {
       contacts.email && (
@@ -49,35 +37,32 @@ const links = [
         links.map((link) => (
           <li>
             <a href={link.url} rel="noopener noreferrer" target="_blank">
-              {link.label} ↗
+              {link.label}
             </a>
           </li>
         ))
       }
     </ul>
 
-    <div class="phrasebook" aria-label="Spoken languages">
-      <p class="phrase-label">We can talk in</p>
-      <ul>
-        {
-          languages.map((lang) => (
-            <li>
-              <strong>{lang.language}</strong>
-              {lang.cefr && <span class="cefr">{lang.cefr}</span>}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <p class="location">
-      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-        <circle cx="12" cy="10" r="3"></circle>
-      </svg>
-      {owner.location.base}
-      {owner.location.currentContext && ` · currently ${owner.location.currentContext}`}
-    </p>
+    <dl class="facts">
+      <div>
+        <dt>Languages</dt>
+        <dd>
+          {
+            languages
+              .map((lang) => `${lang.language}${lang.cefr ? ` (${lang.cefr})` : ''}`)
+              .join(' · ')
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Based in</dt>
+        <dd>
+          {owner.location.base}
+          {owner.location.currentContext && ` - ${owner.location.currentContext}`}
+        </dd>
+      </div>
+    </dl>
   </div>
 </section>
 
@@ -86,56 +71,14 @@ const links = [
     padding-block: var(--space-2xl) var(--space-xl);
   }
 
-  /* a map cartouche: dashed route border + inked corners */
-  .cartouche {
+  .panel {
     position: relative;
     text-align: center;
-    border: 2px dashed color-mix(in srgb, var(--accent) 55%, var(--border));
-    border-radius: var(--radius);
-    background:
-      radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent-2) 7%, transparent), transparent 60%),
-      var(--bg-raised);
+    border: 2.5px solid var(--ink);
+    border-radius: 26px 18px 28px 16px / 18px 26px 16px 24px;
+    background: var(--bg-raised);
     padding: var(--space-2xl) var(--space-l) var(--space-xl);
-    box-shadow: var(--shadow);
-  }
-
-  .corner {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border: 3px solid var(--accent-2);
-  }
-
-  .tl { top: -3px; left: -3px; border-right: 0; border-bottom: 0; }
-  .tr { top: -3px; right: -3px; border-left: 0; border-bottom: 0; }
-  .bl { bottom: -3px; left: -3px; border-right: 0; border-top: 0; }
-  .br { bottom: -3px; right: -3px; border-left: 0; border-top: 0; }
-
-  .x-mark {
-    display: flex;
-    justify-content: center;
-    margin-bottom: var(--space-m);
-    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent-2) 55%, transparent));
-  }
-
-  .x-mark.is-pulsing svg {
-    animation: x-found 2.8s ease-in-out infinite;
-  }
-
-  @keyframes x-found {
-    0%,
-    100% {
-      transform: scale(1) rotate(0deg);
-    }
-    50% {
-      transform: scale(1.12) rotate(-4deg);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .x-mark.is-pulsing svg {
-      animation: none;
-    }
+    box-shadow: 6px 6px 0 rgb(32 36 58 / 0.14);
   }
 
   h2 {
@@ -159,73 +102,66 @@ const links = [
     font-weight: 700;
     background: var(--accent);
     color: var(--on-accent);
+    border: 2px solid var(--ink);
     padding: var(--space-s) var(--space-xl);
     border-radius: var(--radius);
     text-decoration: none;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-sticker);
     margin-bottom: var(--space-l);
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
   .email-cta:hover {
-    transform: translateY(-2px) scale(1.02);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgb(32 36 58 / 0.14);
   }
 
   .links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-m);
+    gap: var(--space-s);
     list-style: none;
     padding: 0;
     margin: 0 0 var(--space-l);
   }
 
-  .phrasebook {
-    border-top: 1px dashed var(--border);
-    padding-top: var(--space-m);
-    margin-bottom: var(--space-m);
+  .links a {
+    display: inline-block;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: var(--space-2xs) var(--space-m);
+    color: var(--text);
+    font-weight: 600;
+    font-size: var(--step--1);
+    text-decoration: none;
+    background: var(--bg);
+    transition: border-color 0.15s ease, transform 0.15s ease;
   }
 
-  .phrase-label {
+  .links a:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-s);
+    margin: 0;
+    border-top: 1.5px dashed var(--border);
+    padding-top: var(--space-m);
+  }
+
+  .facts dt {
     font-size: var(--step--1);
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: var(--text-muted);
-    margin-bottom: var(--space-xs);
-  }
-
-  .phrasebook ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-xs);
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .phrasebook li {
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: var(--space-2xs) var(--space-s);
-    font-size: var(--step--1);
-    background: var(--bg);
-  }
-
-  .cefr {
-    color: var(--accent);
-    margin-left: 0.4em;
     font-weight: 600;
   }
 
-  .location {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2xs);
+  .facts dd {
+    margin: 0;
     font-size: var(--step--1);
-    color: var(--text-muted);
-    margin-bottom: 0;
   }
 </style>

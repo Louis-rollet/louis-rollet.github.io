@@ -28,12 +28,23 @@ export interface ThemeMeta {
   vibe: string;
 }
 
+/** Per-project logos (only a project's OWN logo — never the theme's). */
+export const PROJECT_LOGO: Record<string, string> = {
+  bettermap: 'icons/bettermap/bettermap/bettermap-logo-vec-orange-nostar',
+  'unstable-rifts': 'icons/unstablerifts/unstablerifts/unstablerifts-logo-256x256',
+  naucto: 'icons/naucto/logo',
+  'epiwise-geospatial-llm-chatbot': 'icons/epiwise/logo',
+  hylamity: 'icons/hylamity/hylamity-icon-no-background',
+  electrain: 'icons/electrain/logo',
+  'r-type': 'icons/r-type/logo',
+};
+
 export const THEMES: Record<ThemeId, ThemeMeta> = {
   louis: {
     id: 'louis',
-    themeColor: '#0e1420',
-    accent: '#5eead4',
-    vibe: 'The journey',
+    themeColor: '#f7efdd',
+    accent: '#e8702a',
+    vibe: 'Game & AI engineering',
   },
   bettermap: {
     id: 'bettermap',
@@ -112,6 +123,11 @@ export function getProjectTheme(slug: string): ThemeMeta {
   const id = (PROJECT_THEME as Record<string, ThemeId>)[slug] ?? ARCHIVE_PROJECT_THEME[slug] ?? 'louis';
   return THEMES[id];
 }
+
+/** Org logos available in assets (others render a monogram). */
+export const ORG_LOGO: Record<string, string> = {
+  ninesliced: 'icons/modding/modding/ninesliced-modding-mascot',
+};
 
 /** Experience / education id → org accent handled via [data-org] in orgs.css. */
 export const ORG_OF: Record<string, string> = {

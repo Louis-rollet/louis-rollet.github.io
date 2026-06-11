@@ -1,11 +1,11 @@
 ---
 /**
- * Themed card for the /projects archive. Featured projects link to their
- * bespoke world; archive projects expand in place (native <details>).
+ * Themed card for the /projects archive. Projects with a bespoke page link
+ * to it; the rest expand in place (native <details>).
  */
 import type { Project } from '@lib/types';
-import { FEATURED_SLUGS } from '@lib/curation';
-import { getProjectTheme } from '@lib/themes';
+import { BESPOKE_SLUGS, projectHref } from '@lib/curation';
+import { getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { getImage, getImagesByPrefix } from '@lib/assets';
 import { formatRange } from '@lib/portfolio';
 import LinksRow from '@components/projects/shared/LinksRow.astro';
@@ -15,20 +15,26 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const featured = (FEATURED_SLUGS as readonly string[]).includes(project.slug);
+const hasPage = BESPOKE_SLUGS.includes(project.slug);
 const theme = getProjectTheme(project.slug);
-const logo = theme.logoKey ? getImage(theme.logoKey) : undefined;
+const logoKey = PROJECT_LOGO[project.slug];
+const logo = logoKey ? getImage(logoKey) : undefined;
 
-// Electrain ships 6 jam screenshots — show a small strip.
-const gallery =
-  project.slug === 'electrain' ? getImagesByPrefix('images/electrain/').slice(0, 3) : [];
+// small screenshot strips for archive games that have visuals
+const GALLERY_PREFIX: Record<string, string> = {
+  electrain: 'images/electrain/',
+  'r-type': 'images/r-type/',
+};
+const gallery = GALLERY_PREFIX[project.slug]
+  ? getImagesByPrefix(GALLERY_PREFIX[project.slug]!).slice(0, 3)
+  : [];
 ---
 
 <article
   class="archive-card"
   data-theme={theme.id}
   data-project={project.slug}
-  transition:name={featured ? `proj-${project.slug}` : undefined}
+  transition:name={hasPage ? `proj-${project.slug}` : undefined}
 >
   <div class="card-head">
     {
@@ -47,8 +53,8 @@ const gallery =
       <p class="category">{project.category}</p>
       <h3>
         {
-          featured ? (
-            <a href={`/projects/${project.slug}/`}>{project.title}</a>
+          hasPage ? (
+            <a href={projectHref(project.slug)}>{project.title}</a>
           ) : (
             project.title
           )
@@ -62,8 +68,8 @@ const gallery =
 
   {
     gallery.length > 0 && (
-      <div class="gallery">
-        {gallery.map(({ key, image }) => (
+      <div class="gallery" data-count={gallery.length}>
+        {gallery.map(({ image }) => (
           <img
             src={image.src}
             alt={`${project.title} screenshot`}
@@ -88,9 +94,9 @@ const gallery =
   }
 
   {
-    featured ? (
-      <a class="enter" href={`/projects/${project.slug}/`}>
-        Enter this world
+    hasPage ? (
+      <a class="enter" href={projectHref(project.slug)}>
+        View project
         <span aria-hidden="true"> →</span>
       </a>
     ) : (
@@ -118,18 +124,21 @@ const gallery =
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
+    /* self-start keeps an expanded card from stretching its grid row */
+    align-self: start;
     background: var(--bg);
     background-image: var(--motif-bg);
     color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 2px solid var(--ink, var(--border));
+    border-radius: 22px 15px 24px 13px / 15px 22px 13px 20px;
     padding: var(--space-l);
-    box-shadow: var(--shadow);
-    transition: transform 0.15s ease;
+    box-shadow: 4px 4px 0 rgb(32 36 58 / 0.13);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
   .archive-card:hover {
-    transform: translateY(-3px);
+    transform: translate(-1px, -3px);
+    box-shadow: 6px 7px 0 rgb(32 36 58 / 0.13);
   }
 
   .card-head {
@@ -183,6 +192,14 @@ const gallery =
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-2xs);
+  }
+
+  .gallery[data-count='1'] {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery[data-count='2'] {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .gallery img {

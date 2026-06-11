@@ -9,7 +9,7 @@ const conversation = [
   },
   {
     from: 'agent',
-    text: 'Switching the map to the dengue risk layer and setting the date to August. The southern coastal departments show elevated risk — here is the current projection.',
+    text: 'Switching the map to the dengue risk layer and setting the date to August. The southern coastal departments show elevated risk - here is the current projection.',
     action: 'changed layer → dengue-risk · set date → 2025-08',
   },
   {
@@ -23,7 +23,7 @@ const conversation = [
   },
   {
     from: 'user',
-    text: 'Great — send me a report of what we just looked at.',
+    text: 'Great - send me a report of what we just looked at.',
   },
   {
     from: 'agent',
@@ -38,12 +38,12 @@ const conversation = [
     <h2>The platform</h2>
     <p class="hint">
       EpiWise turns satellite and epidemiological data into risk projections on
-      an interactive map — this is the application the agent operates.
+      an interactive map - this is the application the agent operates.
     </p>
     <Shot
       imageKey="images/epiwise/app"
       alt="The EpiWise geospatial platform showing an epidemic risk map"
-      caption="The EpiWise platform — map layers, dates and model parameters, all drivable by the agent"
+      caption="The EpiWise platform - map layers, dates and model parameters, all drivable by the agent"
       scrub="rise"
       eager
     />
@@ -52,7 +52,7 @@ const conversation = [
   <section aria-label="How the agent works">
     <h2>Talk to the map</h2>
     <p class="hint">
-      EpiWise's models are powerful but dense — the agent I built at Geomatys
+      EpiWise's models are powerful but dense - the agent I built at Geomatys
       lets non-scientists drive them in plain language. A typical session:
     </p>
 
@@ -77,14 +77,33 @@ const conversation = [
     </div>
   </section>
 
+  <section aria-label="Company article">
+    <h2>In Geomatys' words</h2>
+    <p class="hint">
+      Geomatys published an article (with a demo video) about this chatbot work
+      and AI-driven geospatial asset transformation.
+    </p>
+    <a
+      class="article-link"
+      href="https://www.linkedin.com/pulse/leveraging-artificial-intelligence-geospatial-asset-transformation-nfxde/"
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+      </svg>
+      Read "Leveraging Artificial Intelligence for Geospatial Asset Transformation"
+    </a>
+  </section>
+
   <section aria-label="Architecture">
     <h2>Under the hood</h2>
     <ol class="pipeline">
-      <li data-scrub="rise"><strong>ReAct agent</strong> — LangChain/LangGraph loop reasons about each request before acting.</li>
-      <li data-scrub="rise"><strong>Tool calling</strong> — map layers, dates and model parameters are real application controls the agent operates.</li>
-      <li data-scrub="rise"><strong>WFS / WMS</strong> — geospatial standards give the agent ground-truth context for its answers.</li>
-      <li data-scrub="rise"><strong>Reporting</strong> — screenshots + discussion history compiled into a final document.</li>
-      <li data-scrub="rise"><strong>MCP / A2A</strong> — explored as the long-term protocol layer for maintainability.</li>
+      <li data-scrub="rise"><strong>ReAct agent</strong> - LangChain/LangGraph loop reasons about each request before acting.</li>
+      <li data-scrub="rise"><strong>Tool calling</strong> - map layers, dates and model parameters are real application controls the agent operates.</li>
+      <li data-scrub="rise"><strong>WFS / WMS</strong> - geospatial standards give the agent ground-truth context for its answers.</li>
+      <li data-scrub="rise"><strong>Reporting</strong> - screenshots + discussion history compiled into a final document.</li>
+      <li data-scrub="rise"><strong>MCP / A2A</strong> - explored as the long-term protocol layer for maintainability.</li>
     </ol>
   </section>
 </ProjectLayout>
@@ -144,6 +163,27 @@ const conversation = [
     color: var(--accent);
     border-top: 1px dashed var(--border);
     padding-top: var(--space-xs);
+  }
+
+  .article-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-s);
+    border: 2px solid #0a66c2;
+    border-radius: var(--radius);
+    color: #0a66c2;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step--1);
+    padding: var(--space-s) var(--space-l);
+    text-decoration: none;
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+
+  .article-link:hover {
+    transform: translateY(-2px);
   }
 
   .pipeline {

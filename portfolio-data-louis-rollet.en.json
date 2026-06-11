@@ -753,7 +753,7 @@
         "Started implementation work around LLM protocols such as MCP and A2A for future interoperability."
       ],
       "achievements": [
-        "Contributed to the EpiWise project context during the period in which the project won the ESA Phi-Lab Grand Marathon first prize according to the CV."
+        "Contributed to the EpiWise project context during the period in which the project won the ESA Phi-Lab Grand Marathon first prize."
       ],
       "technologies": [
         "Python",
@@ -2797,6 +2797,13 @@
         "Hybrid Neural Collaborative Filtering model",
         "Zero-shot LLM benchmark",
         "Movie preference modeling from user interaction history"
+      ],
+      "links": [
+        {
+          "type": "openreview",
+          "label": "OpenReview submission",
+          "url": "https://openreview.net/forum?id=EeZpRGIb6w"
+        }
       ],
       "timeline": {
         "startDate": "2025",

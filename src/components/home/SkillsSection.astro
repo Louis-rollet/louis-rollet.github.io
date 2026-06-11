@@ -1,6 +1,16 @@
 ---
-import { getSkills, getProject } from '@lib/portfolio';
-import { SKILL_DOMAINS, FEATURED_SLUGS } from '@lib/curation';
+/**
+ * Interactive skills: every language tile and domain skill is a button.
+ * Clicking one reveals the projects it shipped in (computed at build time
+ * from each project's technology list).
+ */
+import { getSkills } from '@lib/portfolio';
+import {
+  SKILL_DOMAINS,
+  LANGUAGE_MATCH,
+  projectsMatching,
+  projectHref,
+} from '@lib/curation';
 
 const skills = getSkills();
 
@@ -10,47 +20,73 @@ const LEVEL_PIPS: Record<string, number> = {
   basic_or_project: 1,
 };
 
+interface SkillEntry {
+  id: string;
+  projects: { title: string; href: string }[];
+}
+
+const entries: SkillEntry[] = [];
+let nextId = 0;
+
+function register(tokens: string[]): string {
+  const id = `skill-${nextId++}`;
+  entries.push({
+    id,
+    projects: projectsMatching(tokens).map((project) => ({
+      title: project.title,
+      href: projectHref(project.slug),
+    })),
+  });
+  return id;
+}
+
+const languages = skills.programmingLanguages.map((lang) => ({
+  ...lang,
+  pips: LEVEL_PIPS[lang.level] ?? 1,
+  skillId: register(LANGUAGE_MATCH[lang.name] ?? [lang.name.toLowerCase()]),
+}));
+
 const domains = SKILL_DOMAINS.map((domain) => ({
   ...domain,
-  projects: domain.projectSlugs.map((slug) => {
-    const project = getProject(slug);
-    return {
-      title: project.title,
-      href: (FEATURED_SLUGS as readonly string[]).includes(slug)
-        ? `/projects/${slug}/`
-        : '/projects/',
-    };
-  }),
+  skills: domain.skills.map((skill) => ({
+    ...skill,
+    skillId: register(skill.match),
+  })),
 }));
+
+const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.projects]));
 ---
 
 <section class="skills container" id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title">Skills, with receipts</h2>
-  <p class="intro">
-    No endless keyword wall — each domain links straight to the shipped work
-    that proves it.
-  </p>
+  <h2 id="skills-title">Skills</h2>
+  <p class="intro">Select any skill to see the projects where I used it.</p>
 
   <div class="lang-grid" role="list" aria-label="Programming languages">
     {
-      skills.programmingLanguages.map((lang) => {
-        const pips = LEVEL_PIPS[lang.level] ?? 1;
-        return (
-          <div class="lang" role="listitem">
-            <span class="lang-name">{lang.name}</span>
-            <span
-              class="pips"
-              role="img"
-              aria-label={`${lang.name}: ${lang.level.replaceAll('_', ' ')}`}
-            >
-              {[1, 2, 3].map((n) => (
-                <span class:list={['pip', { filled: n <= pips }]} />
-              ))}
-            </span>
-          </div>
-        );
-      })
+      languages.map((lang) => (
+        <button
+          type="button"
+          class="lang skill-btn"
+          role="listitem"
+          data-skill={lang.skillId}
+          aria-expanded="false"
+        >
+          <span class="lang-name">{lang.name}</span>
+          <span class="pips" aria-label={lang.level.replaceAll('_', ' ')}>
+            {[1, 2, 3].map((n) => (
+              <span class:list={['pip', { filled: n <= lang.pips }]} />
+            ))}
+          </span>
+        </button>
+      ))
     }
+  </div>
+
+  <div class="reveal" id="skill-reveal" hidden>
+    <p class="reveal-head">
+      <span id="skill-reveal-name"></span> appears in
+    </p>
+    <ul id="skill-reveal-list"></ul>
   </div>
 
   <div class="domains">
@@ -60,14 +96,15 @@ const domains = SKILL_DOMAINS.map((domain) => ({
           <h3>{domain.title}</h3>
           <ul class="domain-skills">
             {domain.skills.map((skill) => (
-              <li>{skill}</li>
-            ))}
-          </ul>
-          <p class="proof-label">Proven in</p>
-          <ul class="proof">
-            {domain.projects.map((project) => (
               <li>
-                <a href={project.href}>{project.title}</a>
+                <button
+                  type="button"
+                  class="skill-btn domain-skill"
+                  data-skill={skill.skillId}
+                  aria-expanded="false"
+                >
+                  {skill.label}
+                </button>
               </li>
             ))}
           </ul>
@@ -76,6 +113,75 @@ const domains = SKILL_DOMAINS.map((domain) => ({
     }
   </div>
 </section>
+
+<script is:inline type="application/json" id="skill-data" set:html={JSON.stringify(skillData)} />
+
+<script>
+  function setup() {
+    const dataEl = document.getElementById('skill-data');
+    const reveal = document.getElementById('skill-reveal');
+    const revealName = document.getElementById('skill-reveal-name');
+    const revealList = document.getElementById('skill-reveal-list');
+    if (!dataEl || !reveal || !revealName || !revealList) return;
+
+    const data = JSON.parse(dataEl.textContent ?? '{}') as Record<
+      string,
+      { title: string; href: string }[]
+    >;
+
+    let active: HTMLElement | null = null;
+
+    document.querySelectorAll<HTMLElement>('.skill-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.skill;
+        if (!id) return;
+
+        if (active === button) {
+          // toggle off
+          button.setAttribute('aria-expanded', 'false');
+          button.classList.remove('is-active');
+          reveal.hidden = true;
+          active = null;
+          return;
+        }
+
+        active?.setAttribute('aria-expanded', 'false');
+        active?.classList.remove('is-active');
+        active = button;
+        button.setAttribute('aria-expanded', 'true');
+        button.classList.add('is-active');
+
+        const projects = data[id] ?? [];
+        revealName.textContent =
+          button.querySelector('.lang-name')?.textContent ?? button.textContent?.trim() ?? '';
+        revealList.replaceChildren(
+          ...(projects.length
+            ? projects.map((project) => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = project.href;
+                a.textContent = project.title;
+                li.appendChild(a);
+                return li;
+              })
+            : [
+                Object.assign(document.createElement('li'), {
+                  textContent: 'Used in coursework and internal projects.',
+                  className: 'none',
+                }),
+              ])
+        );
+        reveal.hidden = false;
+
+        // move the reveal panel right after the clicked group
+        const host = button.closest('.domain') ?? button.closest('.lang-grid');
+        host?.insertAdjacentElement('afterend', reveal);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setup);
+</script>
 
 <style>
   .skills {
@@ -98,23 +204,33 @@ const domains = SKILL_DOMAINS.map((domain) => ({
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
     gap: var(--space-xs);
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-m);
+  }
+
+  .skill-btn {
+    border: 2px solid var(--border);
+    background: var(--bg-raised);
+    color: var(--text);
+    text-align: left;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .skill-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .skill-btn.is-active {
+    border-color: var(--accent);
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 35%, transparent);
   }
 
   .lang {
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
-    border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    background: var(--bg-raised);
     padding: var(--space-s);
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-
-  .lang:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
   }
 
   .lang-name {
@@ -131,13 +247,62 @@ const domains = SKILL_DOMAINS.map((domain) => ({
   .pip {
     width: 14px;
     height: 7px;
-    background: color-mix(in srgb, var(--border) 60%, transparent);
+    background: color-mix(in srgb, var(--border) 70%, transparent);
     clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
   }
 
   .pip.filled {
     background: var(--accent);
-    box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  /* ---- reveal panel ---- */
+  .reveal {
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-m) var(--space-l);
+    margin-block: var(--space-m);
+  }
+
+  .reveal-head {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-bottom: var(--space-xs);
+  }
+
+  .reveal-head span {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .reveal ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .reveal :global(a) {
+    display: inline-block;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: var(--step--1);
+    font-weight: 600;
+    padding: var(--space-2xs) var(--space-s);
+    text-decoration: none;
+  }
+
+  .reveal :global(a:hover) {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .reveal :global(.none) {
+    color: var(--text-muted);
+    font-size: var(--step--1);
   }
 
   /* ---- themed domains ---- */
@@ -145,16 +310,17 @@ const domains = SKILL_DOMAINS.map((domain) => ({
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
     gap: var(--space-m);
+    margin-top: var(--space-m);
   }
 
   .domain {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 2.5px solid var(--ink, var(--border));
+    border-radius: 22px 16px 24px 14px / 16px 22px 14px 20px;
     background: var(--bg);
     background-image: var(--motif-bg);
     color: var(--text);
     padding: var(--space-l);
-    box-shadow: var(--shadow);
+    box-shadow: 5px 5px 0 rgb(32 36 58 / 0.14);
   }
 
   .domain h3 {
@@ -166,59 +332,17 @@ const domains = SKILL_DOMAINS.map((domain) => ({
   .domain-skills {
     list-style: none;
     padding: 0;
-    margin: 0 0 var(--space-m);
-    display: grid;
-    gap: var(--space-2xs);
-  }
-
-  .domain-skills li {
-    position: relative;
-    padding-left: var(--space-m);
-    font-size: var(--step--1);
-  }
-
-  .domain-skills li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 7px;
-    height: 7px;
-    background: var(--accent-2);
-    border-radius: 2px;
-  }
-
-  .proof-label {
-    font-size: var(--step--1);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    margin-bottom: var(--space-2xs);
-  }
-
-  .proof {
+    margin: 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2xs);
-    list-style: none;
-    padding: 0;
-    margin: 0;
   }
 
-  .proof a {
-    display: inline-block;
-    border: 1px solid var(--accent);
+  .domain-skill {
     border-radius: 999px;
-    color: var(--accent);
+    padding: var(--space-2xs) var(--space-s);
     font-size: var(--step--1);
     font-weight: 600;
-    padding: 0 var(--space-s);
-    text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-
-  .proof a:hover {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--bg-raised);
   }
 </style>

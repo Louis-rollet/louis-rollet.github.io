@@ -76,7 +76,14 @@ export default function MapViewer({ src, width, height, alt }: MapViewerProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [width, height, loaded]);
 
+  // a cached image can be complete before onLoad ever attaches (e.g. coming
+  // back through a view transition) — without this the loading label sticks
+  useEffect(() => {
+    if (imgRef.current?.complete) setLoaded(true);
+  }, []);
+
   const onPointerDown = (e: React.PointerEvent) => {
+    e.preventDefault(); // dragging must pan the map, never select text
     containerRef.current?.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.current.size === 2) {
@@ -126,6 +133,8 @@ export default function MapViewer({ src, width, height, alt }: MapViewerProps) {
         height: '100%',
         touchAction: 'none',
         cursor: 'grab',
+        userSelect: 'none',
+        WebkitUserSelect: 'none',
       }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -163,9 +172,10 @@ export default function MapViewer({ src, width, height, alt }: MapViewerProps) {
             display: 'grid',
             placeItems: 'center',
             color: 'var(--text-muted)',
+            pointerEvents: 'none',
           }}
         >
-          Charting the world…
+          Loading map…
         </span>
       )}
     </div>

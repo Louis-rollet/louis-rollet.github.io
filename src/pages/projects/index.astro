@@ -17,20 +17,20 @@ const archive = getArchiveProjects();
 ---
 
 <BaseLayout
-  title="Projects — Louis Rollet"
+  title="Projects - Louis Rollet"
   description="All projects: Hytale mods, AI agents, machine learning research, web platforms, game jams and systems programming."
 >
   <div class="container">
     <header class="page-head">
       <h1>Projects</h1>
       <p>
-        Each featured project is a world of its own — click through to explore it.
+        Featured projects have full pages with their own visual identity.
         The rest of the archive expands in place.
       </p>
     </header>
 
     <section aria-label="Featured projects">
-      <h2>Featured worlds</h2>
+      <h2>Featured projects</h2>
       <div class="grid">
         {featured.map((project) => <ArchiveCard {project} />)}
       </div>
@@ -73,5 +73,7 @@ const archive = getArchiveProjects();
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
     gap: var(--space-l);
+    /* expanding one card's <details> must not stretch its row neighbors */
+    align-items: start;
   }
 </style>

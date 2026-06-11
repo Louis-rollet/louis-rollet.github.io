@@ -1,0 +1,194 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TimelinePath from '@components/timeline/TimelinePath.astro';
+import { getEducation, formatRange } from '@lib/portfolio';
+import { ORG_OF } from '@lib/themes';
+
+export function getStaticPaths() {
+  return getEducation().map((education) => ({
+    params: { id: education.id },
+    props: { education },
+  }));
+}
+
+const { education } = Astro.props;
+const org = ORG_OF[education.id];
+---
+
+<BaseLayout
+  title={`${education.institution} | Louis Rollet`}
+  description={education.description ?? education.degreeOrProgram}
+  ogType="article"
+>
+  <article class="container org-page" data-org={org}>
+    <header class="edu-hero">
+      <span class="org-monogram" aria-hidden="true">{education.institution[0]}</span>
+      <div>
+        <p class="kind">{education.type}</p>
+        <h1>{education.institution}</h1>
+        <p class="program">{education.degreeOrProgram}</p>
+        <p class="meta">
+          {formatRange(education.startDate, education.endDate)}
+          {education.location && ` · ${education.location}`}
+          {education.gpa && ` · GPA ${education.gpa}`}
+        </p>
+        {education.description && <p class="summary">{education.description}</p>}
+      </div>
+    </header>
+
+    <div class="body">
+      {
+        education.courses && education.courses.length > 0 && (
+          <section aria-label="Coursework">
+            <h2>Coursework</h2>
+            <ul class="chips">
+              {education.courses.map((course) => (
+                <li>{course}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        education.highlights && education.highlights.length > 0 && (
+          <section aria-label="Highlights">
+            <h2>Highlights</h2>
+            <ul class="list">
+              {education.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        education.activities && education.activities.length > 0 && (
+          <section aria-label="Activities">
+            <h2>Campus life</h2>
+            <ul class="chips">
+              {education.activities.map((activity) => (
+                <li>{activity}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <TimelinePath timeline={education.timeline} title="How it unfolded" />
+
+      <a class="back" href="/education/">← All education</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .edu-hero {
+    display: flex;
+    gap: var(--space-l);
+    align-items: flex-start;
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-bottom: 4px solid var(--accent);
+    margin-bottom: var(--space-xl);
+  }
+
+  .org-monogram {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    box-shadow: var(--shadow-sticker);
+  }
+
+  .kind {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-xs);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .program {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: var(--space-xs);
+  }
+
+  .meta {
+    color: var(--text-muted);
+    margin-bottom: var(--space-m);
+  }
+
+  .summary {
+    font-size: var(--step-1);
+    max-width: 48rem;
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .chips li {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2xs) var(--space-s);
+    font-size: var(--step--1);
+    background: var(--bg-raised);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: 1.2em;
+    margin: 0;
+    max-width: 50rem;
+  }
+
+  .list li::marker {
+    color: var(--accent);
+  }
+
+  .back {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent);
+  }
+
+  @media (max-width: 560px) {
+    .edu-hero {
+      flex-direction: column;
+    }
+  }
+</style>

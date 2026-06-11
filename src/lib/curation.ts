@@ -35,6 +35,17 @@ export const getFeaturedProjects = (): Project[] =>
 export const getArchiveProjects = (): Project[] =>
   getProjects().filter((p) => !(FEATURED_SLUGS as readonly string[]).includes(p.slug));
 
+/** Every slug with its own page (featured + extra bespoke pages). */
+export const BESPOKE_SLUGS: readonly string[] = [
+  ...FEATURED_SLUGS,
+  'electrain',
+  'movie-recommendation-system',
+];
+
+/** Link target for a project: its own page when one exists, else the archive. */
+export const projectHref = (slug: string): string =>
+  BESPOKE_SLUGS.includes(slug) ? `/projects/${slug}/` : '/projects/';
+
 /** Build-time guard: every featured slug must have a bespoke page file. */
 export function assertFeaturedPagesExist(pageGlobs: Record<string, unknown>): void {
   const pages = Object.keys(pageGlobs).map((p) => p.split('/').pop()!.replace('.astro', ''));
@@ -52,7 +63,8 @@ export function assertFeaturedPagesExist(pageGlobs: Record<string, unknown>): vo
 export const NAV_ITEMS = [
   { label: 'Journey', href: '/#journey' },
   { label: 'Projects', href: '/projects/' },
-  { label: 'Skills', href: '/#skills' },
+  { label: 'Experience', href: '/experience/' },
+  { label: 'Education', href: '/education/' },
   { label: 'Contact', href: '/#contact' },
 ] as const;
 
@@ -96,42 +108,86 @@ const TEASER_ANCHOR_OVERRIDES: Partial<Record<FeaturedSlug, string>> = {
 /* Skills, tied to the work that proves them                           */
 /* ------------------------------------------------------------------ */
 
+export interface DomainSkill {
+  label: string;
+  /** Lowercased tokens matched against project.technologies. */
+  match: string[];
+}
+
 export interface SkillDomain {
-  /** Theme of the world this domain belongs to (drives the card palette). */
+  /** Theme of the project family this domain belongs to (drives the card palette). */
   theme: 'klesia' | 'unstable-rifts' | 'job-finder' | 'epiwise' | 'naucto' | 'bettermap';
   title: string;
-  /** Curated headline skills — the proof lives in the linked projects. */
-  skills: string[];
-  /** Slugs of projects where these skills shipped. */
-  projectSlugs: string[];
+  skills: DomainSkill[];
 }
 
 export const SKILL_DOMAINS: SkillDomain[] = [
   {
     theme: 'klesia',
     title: 'AI & Machine Learning',
-    skills: ['PyTorch', 'Azure ML', 'LangChain / LangGraph', 'LLM agents & tool calling', 'Time-series ML', 'Neural networks from scratch'],
-    projectSlugs: [
-      'klesia-dsn-anomaly-detection',
-      'epiwise-geospatial-llm-chatbot',
-      'biotemporal-har',
-      'neural-network-scratch',
-      'movie-recommendation-system',
+    skills: [
+      { label: 'PyTorch', match: ['pytorch'] },
+      { label: 'Azure ML', match: ['azure ml'] },
+      { label: 'LangChain / LangGraph', match: ['langchain', 'langgraph'] },
+      { label: 'LLM agents & tool calling', match: ['llm', 'react', 'agents', 'mistral', 'rag'] },
+      { label: 'Time-series ML', match: ['time-series', 'cnn-lstm', 'signal detection'] },
+      { label: 'Recommender systems', match: ['recommendation', 'collaborative filtering'] },
+      { label: 'Neural networks from scratch', match: ['neural network', 'relu', 'softmax'] },
     ],
   },
   {
     theme: 'job-finder',
     title: 'Web, Backend & Real-time',
-    skills: ['React + TypeScript', 'NestJS · Prisma · PostgreSQL', 'WebRTC + Yjs collaboration', 'Docker & CI/CD', 'AWS S3 / CDN', 'OpenAPI & generated clients'],
-    projectSlugs: ['naucto', 'job-finder-ai-company-search', 'area'],
+    skills: [
+      { label: 'React + TypeScript', match: ['react', 'typescript'] },
+      { label: 'NestJS · Prisma · PostgreSQL', match: ['nestjs', 'prisma', 'postgresql'] },
+      { label: 'WebRTC + Yjs collaboration', match: ['webrtc', 'yjs'] },
+      { label: 'Docker & CI/CD', match: ['docker'] },
+      { label: 'AWS S3 / CDN', match: ['aws s3', 'cdn'] },
+      { label: 'OpenAPI & generated clients', match: ['openapi'] },
+    ],
   },
   {
     theme: 'unstable-rifts',
     title: 'Game Development',
-    skills: ['Hytale modding (Java)', 'Gameplay & combat systems', 'Godot / GDScript', 'C++ engines & networking', 'Ray tracing & graphics', 'Release & community management'],
-    projectSlugs: ['bettermap', 'unstable-rifts', 'hylamity', 'electrain', 'r-type', 'raytracer'],
+    skills: [
+      { label: 'Hytale modding (Java)', match: ['hytale', 'java'] },
+      { label: 'Gameplay & combat systems', match: ['game systems', 'gameplay', 'game design', 'game balancing'] },
+      { label: 'Godot / GDScript', match: ['godot', 'gdscript'] },
+      { label: 'C++ engines & networking', match: ['c++', 'networking', 'game engine'] },
+      { label: 'Ray tracing & graphics', match: ['ray tracing', 'computer graphics'] },
+      { label: 'Release & community management', match: ['release management', 'community support'] },
+    ],
   },
 ];
+
+/** Programming-language → matching token in project.technologies. */
+export const LANGUAGE_MATCH: Record<string, string[]> = {
+  C: ['c'],
+  'C++': ['c++'],
+  Python: ['python'],
+  Java: ['java', 'hytale'],
+  TypeScript: ['typescript'],
+  JavaScript: ['javascript', 'react'],
+  SQL: ['postgresql', 'sql'],
+  Shell: ['shell', 'linux'],
+  Haskell: ['haskell'],
+  GDScript: ['gdscript', 'godot'],
+  GLSL: ['glsl', 'computer graphics'],
+};
+
+/** Projects whose technologies contain any of the given tokens. */
+export function projectsMatching(tokens: string[]): Project[] {
+  const lowered = tokens.map((t) => t.toLowerCase().replaceAll('"', ''));
+  return getProjects().filter((project) =>
+    project.technologies.some((tech) => {
+      const lowTech = tech.toLowerCase();
+      return lowered.some((token) =>
+        token === 'c' ? lowTech === 'c' : lowTech.includes(token)
+      );
+    })
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /* Hero "worlds & places" strip                                        */

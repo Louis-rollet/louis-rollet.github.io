@@ -1,8 +1,8 @@
 ---
 /**
- * Shared frame for the 7 bespoke featured-project pages. Provides the themed
- * hero, the standard story sections (problem/solution, features, role,
- * timeline, tech, links) and prev/next world navigation.
+ * Shared frame for every bespoke project page. Provides the themed hero,
+ * the standard story sections (problem/solution, features, role, timeline,
+ * tech, links) and prev/next project navigation.
  * Bespoke motifs/sections are injected through the default slot.
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
@@ -13,12 +13,12 @@ import LinksRow from '@components/projects/shared/LinksRow.astro';
 import AwardBanner from '@components/projects/shared/AwardBanner.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
 import { getProject, formatRange } from '@lib/portfolio';
-import { FEATURED_SLUGS } from '@lib/curation';
-import { getProjectTheme, PROJECT_THEME } from '@lib/themes';
+import { BESPOKE_SLUGS } from '@lib/curation';
+import { getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { getImage } from '@lib/assets';
 
 interface Props {
-  slug: (typeof FEATURED_SLUGS)[number];
+  slug: string;
   /** Hide the default features block (page renders its own showcase). */
   hideFeatures?: boolean;
 }
@@ -26,19 +26,20 @@ interface Props {
 const { slug, hideFeatures = false } = Astro.props;
 const project = getProject(slug);
 const theme = getProjectTheme(slug);
-const logo = theme.logoKey ? getImage(theme.logoKey) : undefined;
+const logoKey = PROJECT_LOGO[slug];
+const logo = logoKey ? getImage(logoKey) : undefined;
 
-const index = FEATURED_SLUGS.indexOf(slug);
-const prevSlug = FEATURED_SLUGS[(index + FEATURED_SLUGS.length - 1) % FEATURED_SLUGS.length];
-const nextSlug = FEATURED_SLUGS[(index + 1) % FEATURED_SLUGS.length];
+const index = BESPOKE_SLUGS.indexOf(slug);
+const prevSlug = BESPOKE_SLUGS[(index + BESPOKE_SLUGS.length - 1) % BESPOKE_SLUGS.length]!;
+const nextSlug = BESPOKE_SLUGS[(index + 1) % BESPOKE_SLUGS.length]!;
 const prev = getProject(prevSlug);
 const next = getProject(nextSlug);
 ---
 
 <BaseLayout
-  title={`${project.title} — Louis Rollet`}
+  title={`${project.title} | Louis Rollet`}
   description={project.shortDescription}
-  theme={PROJECT_THEME[slug]}
+  theme={theme.id}
   ogImage={`/og/og-${theme.id}.png`}
   ogType="article"
 >
@@ -144,11 +145,11 @@ const next = getProject(nextSlug);
 
       <nav class="world-nav" aria-label="More projects">
         <a href={`/projects/${prevSlug}/`} class="world-link" data-theme={getProjectTheme(prevSlug).id}>
-          <span class="dir">← Previous world</span>
+          <span class="dir">← Previous project</span>
           <span class="name">{prev.title}</span>
         </a>
         <a href={`/projects/${nextSlug}/`} class="world-link world-next" data-theme={getProjectTheme(nextSlug).id}>
-          <span class="dir">Next world →</span>
+          <span class="dir">Next project →</span>
           <span class="name">{next.title}</span>
         </a>
       </nav>

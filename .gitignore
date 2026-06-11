@@ -17,6 +17,7 @@ npm-debug.log*
 public/assets/
 public/og/
 public/apple-touch-icon.png
+public/favicon.png
 src/lib/assets-manifest.json
 
 # OS

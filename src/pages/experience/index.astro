@@ -1,0 +1,146 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getExperience, formatRange } from '@lib/portfolio';
+import { ORG_OF, ORG_LOGO } from '@lib/themes';
+import { getImage } from '@lib/assets';
+
+const experience = getExperience();
+---
+
+<BaseLayout
+  title="Experience | Louis Rollet"
+  description="Game development at Ninesliced, AI engineering at Geomatys, full-stack work at Coxidev and data science at Klesia."
+>
+  <div class="container">
+    <header class="page-head">
+      <h1>Experience</h1>
+      <p>Internships and roles across data science, full-stack development, AI agents and game development.</p>
+    </header>
+
+    <div class="grid">
+      {
+        experience.map((entry) => {
+          const org = ORG_OF[entry.id];
+          const logo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
+          return (
+            <a class="card org-page" data-org={org} href={`/experience/${entry.id}/`}>
+              <span class="org-mark" aria-hidden="true">
+                {logo ? (
+                  <img src={logo.src} alt="" width="52" height="52" />
+                ) : (
+                  <span class="org-monogram">{entry.organization[0]}</span>
+                )}
+              </span>
+              <span class="card-body">
+                <span class="when">
+                  {formatRange(entry.startDate, entry.endDate)}
+                  {entry.current && <span class="current">current</span>}
+                </span>
+                <span class="name">{entry.organization}</span>
+                <span class="role">{entry.role}</span>
+                <span class="desc">{entry.summary}</span>
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--space-2xl) var(--space-xl);
+    max-width: 46rem;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    margin-bottom: var(--space-s);
+  }
+
+  .page-head p {
+    color: var(--text-muted);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-l);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .card {
+    display: flex;
+    gap: var(--space-l);
+    align-items: flex-start;
+    border: 2.5px solid var(--ink);
+    border-left: 8px solid var(--accent);
+    border-radius: 20px 14px 22px 12px / 14px 20px 12px 18px;
+    background: var(--bg-raised);
+    padding: var(--space-l);
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 5px 5px 0 rgb(32 36 58 / 0.14);
+    transition: transform 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translate(-2px, -3px);
+  }
+
+  .org-mark img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+  }
+
+  .org-monogram {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+
+  .card-body {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .when {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .current {
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0 var(--space-xs);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .role {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .desc {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

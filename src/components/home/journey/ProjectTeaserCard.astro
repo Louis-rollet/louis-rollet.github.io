@@ -1,65 +1,101 @@
 ---
 /**
- * Homepage teaser for a featured project. Carries the destination page's
- * data-theme so the card IS a preview of that world — palette, fonts, motif —
- * and morphs into the page hero via the shared transition name.
+ * Journey preview card for a featured project. Carries the destination
+ * page's data-theme so the card is a true preview of that project's look,
+ * and morphs into the page hero via the shared transition name. A themed
+ * splash blob bleeds past the card so color flows between stops instead of
+ * stopping at a rectangle.
  */
 import type { Project } from '@lib/types';
-import { getProjectTheme } from '@lib/themes';
+import { getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { getImage } from '@lib/assets';
+import Splash from '@components/Splash.astro';
 
 interface Props {
   project: Project;
 }
 
+const TEASER_IMAGE: Record<string, string> = {
+  bettermap: 'images/bettermap/example-map-quality-medium',
+  'unstable-rifts': 'images/unstable-rifts/wiki/gameplay-overview',
+  naucto: 'images/naucto/hub',
+  'epiwise-geospatial-llm-chatbot': 'images/epiwise/app',
+};
+
 const { project } = Astro.props;
 const theme = getProjectTheme(project.slug);
-const logo = theme.logoKey ? getImage(theme.logoKey) : undefined;
+const logoKey = PROJECT_LOGO[project.slug];
+const logo = logoKey ? getImage(logoKey) : undefined;
+const thumb = TEASER_IMAGE[project.slug] ? getImage(TEASER_IMAGE[project.slug]!) : undefined;
 const headlineMetric = project.metrics?.[0];
 const award = project.awards?.[0];
+const splashVariant = ((project.slug.length % 3) + 1) as 1 | 2 | 3;
 ---
 
-<a
-  class="teaser"
-  data-theme={theme.id}
-  href={`/projects/${project.slug}/`}
-  transition:name={`proj-${project.slug}`}
->
-  <span class="vibe">{theme.vibe}</span>
-  <span class="teaser-head">
+<div class="teaser-wrap">
+  <Splash color={theme.accent} variant={splashVariant} opacity={0.3} rotate={project.slug.length * 17} />
+  <a
+    class="teaser"
+    data-theme={theme.id}
+    href={`/projects/${project.slug}/`}
+    transition:name={`proj-${project.slug}`}
+  >
+    <span class="teaser-head">
+      {
+        logo && (
+          <img
+            src={logo.src}
+            alt=""
+            width="52"
+            height="52"
+            class:list={['teaser-logo', { pixelated: logo.pixelArt }]}
+            loading="lazy"
+          />
+        )
+      }
+      <span>
+        <span class="title">{project.title}</span>
+        <span class="category">{project.category}</span>
+      </span>
+    </span>
+
     {
-      logo && (
+      thumb && (
         <img
-          src={logo.src}
-          alt=""
-          width="56"
-          height="56"
-          class:list={['teaser-logo', { pixelated: logo.pixelArt }]}
+          class="thumb"
+          src={thumb.src}
+          alt={`${project.title} screenshot`}
+          width={thumb.width}
+          height={thumb.height}
           loading="lazy"
         />
       )
     }
-    <span>
-      <span class="title">{project.title}</span>
-      <span class="category">{project.category}</span>
+
+    <span class="desc">{project.shortDescription}</span>
+
+    <span class="badges">
+      {
+        headlineMetric && (
+          <span class="badge badge-metric">
+            {headlineMetric.displayValue ?? headlineMetric.value} {headlineMetric.label}
+          </span>
+        )
+      }
+      {award && <span class="badge badge-award">🏆 {award.placement ?? award.title}</span>}
     </span>
-  </span>
-  <span class="desc">{project.shortDescription}</span>
-  <span class="badges">
-    {
-      headlineMetric && (
-        <span class="badge badge-metric">
-          {headlineMetric.displayValue ?? headlineMetric.value} {headlineMetric.label}
-        </span>
-      )
-    }
-    {award && <span class="badge badge-award">🏆 {award.placement ?? award.title}</span>}
-  </span>
-  <span class="enter">Enter this world →</span>
-</a>
+
+    <span class="enter">View project →</span>
+  </a>
+</div>
 
 <style>
-  /* The card lives inside the journey but renders entirely in its own theme. */
+  .teaser-wrap {
+    position: relative;
+  }
+
+  /* The card renders entirely in its destination theme, with hand-cut
+     sticker corners instead of a fixed rectangle. */
   .teaser {
     display: flex;
     flex-direction: column;
@@ -67,24 +103,17 @@ const award = project.awards?.[0];
     background: var(--bg);
     background-image: var(--motif-bg);
     color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 2.5px solid var(--ink, var(--border));
+    border-radius: 26px 18px 30px 16px / 18px 28px 16px 26px;
     padding: var(--space-l);
     text-decoration: none;
-    box-shadow: var(--shadow);
+    box-shadow: 5px 5px 0 rgb(32 36 58 / 0.16);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .teaser:hover {
-    transform: translateY(-4px) scale(1.01);
-  }
-
-  .vibe {
-    font-size: var(--step--1);
-    color: var(--accent);
-    font-family: var(--font-display);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    transform: translate(-2px, -4px) rotate(-0.5deg);
+    box-shadow: 8px 9px 0 rgb(32 36 58 / 0.16);
   }
 
   .teaser-head {
@@ -94,10 +123,9 @@ const award = project.awards?.[0];
   }
 
   .teaser-logo {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
     object-fit: contain;
-    border-radius: var(--radius-sm);
     flex-shrink: 0;
     animation: logo-bob 4.5s ease-in-out infinite;
   }
@@ -132,6 +160,16 @@ const award = project.awards?.[0];
     color: var(--text-muted);
   }
 
+  .thumb {
+    width: 100%;
+    height: auto;
+    max-height: 11rem;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+  }
+
   .desc {
     color: var(--text-muted);
     font-size: var(--step--1);
@@ -156,7 +194,7 @@ const award = project.awards?.[0];
   }
 
   .badge-award {
-    border: 1px solid var(--accent-2);
+    border: 1.5px solid var(--accent-2);
     color: var(--accent-2);
   }
 

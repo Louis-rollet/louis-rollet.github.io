@@ -1,8 +1,11 @@
-/* Company / school accents for experience & education milestones.
-   [data-org] only tweaks accents — it layers on top of whatever theme the
-   surrounding page uses. */
+/* Company / school accents.
+   [data-org]            — accent variables for badges and milestone cards
+   .org-page[data-org]   — full-page palette for experience/education pages:
+                           the org color takes over --accent so timelines,
+                           chips and headings inherit the company identity. */
+
 [data-org='epitech'] {
-  --org-accent: #0f243e;
+  --org-accent: #1378be;
   --org-accent-soft: #3f5b68;
   --org-on-accent: #ffffff;
 }
@@ -15,7 +18,7 @@
 
 [data-org='ninesliced'] {
   --org-accent: #f08048;
-  --org-accent-soft: #f8e7be;
+  --org-accent-soft: #e8b13f;
   --org-on-accent: #1e2235;
 }
 
@@ -47,4 +50,11 @@
   --org-accent: #f16436;
   --org-accent-soft: #f8a583;
   --org-on-accent: #ffffff;
+}
+
+/* full-page takeover for detail pages */
+.org-page[data-org] {
+  --accent: var(--org-accent);
+  --accent-2: var(--org-accent-soft);
+  --on-accent: var(--org-on-accent);
 }

@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
-import LinksRow from '@components/projects/shared/LinksRow.astro';
 import { getExperience, getProjectById, formatRange } from '@lib/portfolio';
-import { ORG_OF, getProjectTheme } from '@lib/themes';
-import { FEATURED_SLUGS } from '@lib/curation';
+import { ORG_OF, ORG_LOGO, getProjectTheme, PROJECT_LOGO } from '@lib/themes';
+import { projectHref } from '@lib/curation';
+import { getImage } from '@lib/assets';
 
 export function getStaticPaths() {
   return getExperience().map((experience) => ({
@@ -15,6 +15,7 @@ export function getStaticPaths() {
 
 const { experience } = Astro.props;
 const org = ORG_OF[experience.id];
+const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
 
 const related = (experience.relatedProjectIds ?? [])
   .map((id) => getProjectById(id))
@@ -22,23 +23,34 @@ const related = (experience.relatedProjectIds ?? [])
 ---
 
 <BaseLayout
-  title={`${experience.role} @ ${experience.organization} — Louis Rollet`}
+  title={`${experience.organization} | Louis Rollet`}
   description={experience.summary}
   ogType="article"
 >
-  <article class="container" data-org={org}>
+  <article class="container org-page" data-org={org}>
     <header class="exp-hero">
-      <p class="kind">{experience.type}</p>
-      <h1>
-        {experience.role}
-        <span class="org">@ {experience.organization}</span>
-      </h1>
-      <p class="meta">
-        {formatRange(experience.startDate, experience.endDate)}
-        {experience.location && ` · ${experience.location}`}
-        {experience.current && <span class="current">current</span>}
-      </p>
-      <p class="summary">{experience.summary}</p>
+      <div class="org-mark" aria-hidden="true">
+        {
+          orgLogo ? (
+            <img src={orgLogo.src} alt="" width="64" height="64" />
+          ) : (
+            <span class="org-monogram">{experience.organization[0]}</span>
+          )
+        }
+      </div>
+      <div>
+        <p class="kind">{experience.type}</p>
+        <h1>
+          {experience.role}
+          <span class="org">@ {experience.organization}</span>
+        </h1>
+        <p class="meta">
+          {formatRange(experience.startDate, experience.endDate)}
+          {experience.location && ` · ${experience.location}`}
+          {experience.current && <span class="current">current</span>}
+        </p>
+        <p class="summary">{experience.summary}</p>
+      </div>
     </header>
 
     <div class="body">
@@ -89,16 +101,16 @@ const related = (experience.relatedProjectIds ?? [])
             <h2>Projects from this period</h2>
             <div class="related">
               {related.map((project) => {
-                const featured = (FEATURED_SLUGS as readonly string[]).includes(project.slug);
                 const theme = getProjectTheme(project.slug);
+                const logoKey = PROJECT_LOGO[project.slug];
+                const logo = logoKey ? getImage(logoKey) : undefined;
                 return (
-                  <a
-                    class="related-card"
-                    data-theme={theme.id}
-                    href={featured ? `/projects/${project.slug}/` : '/projects/'}
-                  >
-                    <span class="related-title">{project.title}</span>
-                    <span class="related-desc">{project.subtitle ?? project.category}</span>
+                  <a class="related-card" data-theme={theme.id} href={projectHref(project.slug)}>
+                    {logo && <img src={logo.src} alt="" width="36" height="36" loading="lazy" />}
+                    <span>
+                      <span class="related-title">{project.title}</span>
+                      <span class="related-desc">{project.subtitle ?? project.category}</span>
+                    </span>
                   </a>
                 );
               })}
@@ -107,18 +119,43 @@ const related = (experience.relatedProjectIds ?? [])
         )
       }
 
-      <LinksRow
-        links={[{ label: 'Back to the journey', url: '/#journey' }]}
-      />
+      <a class="back" href="/experience/">← All experience</a>
     </div>
   </article>
 </BaseLayout>
 
 <style>
   .exp-hero {
+    display: flex;
+    gap: var(--space-l);
+    align-items: flex-start;
     padding-block: var(--space-2xl) var(--space-xl);
-    border-bottom: 4px solid var(--org-accent, var(--accent));
+    border-bottom: 4px solid var(--accent);
     margin-bottom: var(--space-xl);
+  }
+
+  .org-mark {
+    flex-shrink: 0;
+  }
+
+  .org-mark img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  .org-monogram {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    box-shadow: var(--shadow-sticker);
   }
 
   .kind {
@@ -135,7 +172,7 @@ const related = (experience.relatedProjectIds ?? [])
   }
 
   .org {
-    color: var(--org-accent-soft, var(--accent));
+    color: var(--accent);
     display: inline-block;
   }
 
@@ -146,7 +183,7 @@ const related = (experience.relatedProjectIds ?? [])
 
   .current {
     margin-left: var(--space-xs);
-    border: 1px solid var(--accent);
+    border: 1.5px solid var(--accent);
     color: var(--accent);
     border-radius: 999px;
     padding: 0 var(--space-xs);
@@ -180,11 +217,11 @@ const related = (experience.relatedProjectIds ?? [])
 
   .achievements li::marker {
     content: '★ ';
-    color: var(--org-accent-soft, var(--accent-2));
+    color: var(--accent-2);
   }
 
   .resp li::marker {
-    color: var(--org-accent, var(--accent));
+    color: var(--accent);
   }
 
   .tech {
@@ -197,7 +234,7 @@ const related = (experience.relatedProjectIds ?? [])
   }
 
   .tech li {
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     border-radius: 999px;
     padding: var(--space-2xs) var(--space-s);
     font-size: var(--step--1);
@@ -210,33 +247,56 @@ const related = (experience.relatedProjectIds ?? [])
     gap: var(--space-m);
   }
 
-  /* each related card previews its project's world */
+  /* each related card previews its project's theme */
   .related-card {
-    display: grid;
-    gap: var(--space-2xs);
+    display: flex;
+    gap: var(--space-s);
+    align-items: center;
     background: var(--bg);
     background-image: var(--motif-bg);
     color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-l);
+    border: 2px solid var(--ink, var(--border));
+    border-radius: 18px 14px 20px 12px / 14px 18px 12px 16px;
+    padding: var(--space-m);
     text-decoration: none;
-    box-shadow: var(--shadow);
+    box-shadow: 4px 4px 0 rgb(32 36 58 / 0.12);
     transition: transform 0.15s ease;
   }
 
   .related-card:hover {
-    transform: translateY(-3px);
+    transform: translate(-1px, -3px);
+  }
+
+  .related-card img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   .related-title {
+    display: block;
     font-family: var(--font-display);
     font-weight: 700;
     color: var(--accent);
   }
 
   .related-desc {
+    display: block;
     font-size: var(--step--1);
     color: var(--text-muted);
+  }
+
+  .back {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent);
+  }
+
+  @media (max-width: 560px) {
+    .exp-hero {
+      flex-direction: column;
+    }
   }
 </style>

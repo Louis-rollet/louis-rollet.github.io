@@ -113,7 +113,7 @@ export function formatDate(date: string | null | undefined, fallback = 'Present'
 }
 
 export function formatRange(start?: string, end?: string | null): string {
-  return `${formatDate(start, '')} — ${formatDate(end)}`.trim();
+  return `${formatDate(start, '')} - ${formatDate(end)}`.trim();
 }
 
 /** Sortable numeric value for a partial date ("2026" < "2026-05" < "2026-05-12"). */

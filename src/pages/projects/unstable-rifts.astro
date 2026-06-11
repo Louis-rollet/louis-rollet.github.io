@@ -7,8 +7,10 @@ import Placeholder from '@components/Placeholder.astro';
 import { getImage, getModel } from '@lib/assets';
 import '@fontsource/unbounded/index.css';
 
-// Set the YouTube trailer id here when it's online.
-const TRAILER_ID: string | undefined = undefined;
+const TRAILERS = [
+  { id: 'IgGZ_UWvgrk', title: 'Unstable Rifts - final trailer', label: 'Final trailer' },
+  { id: 'nLEJbjbvrg4', title: 'Unstable Rifts - first trailer', label: 'First trailer' },
+];
 
 const poster = getImage('images/unstable-rifts/modding-contest-page-image');
 
@@ -55,19 +57,28 @@ const armorSets = [
 ---
 
 <ProjectLayout slug="unstable-rifts">
-  {/* ---- trailer ---- */}
-  <section aria-label="Trailer">
+  {/* ---- trailers ---- */}
+  <section aria-label="Trailers">
     <h2>See it in motion</h2>
-    <LiteYouTube
-      videoId={TRAILER_ID}
-      title="Unstable Rifts trailer"
-      posterSrc={poster?.src}
-    />
+    <div class="trailers">
+      {
+        TRAILERS.map((trailer, index) => (
+          <figure class="trailer" data-scrub="rise">
+            <LiteYouTube
+              videoId={trailer.id}
+              title={trailer.title}
+              posterSrc={index === 0 ? poster?.src : undefined}
+            />
+            <figcaption>{trailer.label}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
   </section>
 
   {/* ---- bosses, in actual 3D ---- */}
   <section aria-label="Bosses">
-    <h2>The bosses — actual in-game models</h2>
+    <h2>The bosses - actual in-game models</h2>
     <p class="hint">
       These are the real Blockbench models that ship with the mod, loaded
       straight from Hytale's format and animated in your browser. Drag to
@@ -101,7 +112,7 @@ const armorSets = [
   {/* ---- enemies ---- */}
   <section aria-label="Enemies">
     <h2>The bestiary</h2>
-    <p class="hint">I implemented every enemy in the mod — meet a few of them.</p>
+    <p class="hint">I implemented every enemy in the mod - meet a few of them.</p>
     <div class="enemy-grid">
       {
         enemies.map((enemy) =>
@@ -129,7 +140,7 @@ const armorSets = [
   <section aria-label="Weapons">
     <h2>The armory</h2>
     <p class="hint">
-      Custom guns and melee weapons with elemental variants — switch the
+      Custom guns and melee weapons with elemental variants - switch the
       blunderbuss skins below, then browse the full arsenal.
     </p>
     {
@@ -227,7 +238,7 @@ const armorSets = [
       <Shot
         imageKey="images/unstable-rifts/wiki/party-ui"
         alt="Party UI"
-        caption="Party system — my code"
+        caption="Party system - my code"
         scrub="fog"
       />
       <Shot
@@ -250,6 +261,23 @@ const armorSets = [
     color: var(--text-muted);
     max-width: 46rem;
     margin-bottom: var(--space-l);
+  }
+
+  .trailers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+
+  .trailer {
+    margin: 0;
+  }
+
+  .trailer figcaption {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: var(--space-xs);
   }
 
   .boss-grid {

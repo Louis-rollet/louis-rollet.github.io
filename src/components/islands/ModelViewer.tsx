@@ -97,7 +97,7 @@ export default function ModelViewer({
               fontSize: '0.9rem',
             }}
           >
-            Summoning {label}…
+            Loading {label}…
           </span>
         )}
       </div>

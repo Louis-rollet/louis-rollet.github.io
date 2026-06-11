@@ -1,20 +1,41 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
 import MapViewer from '@components/islands/MapViewer.tsx';
+import LiteYouTube from '@components/LiteYouTube.astro';
 import Shot from '@components/projects/shared/Shot.astro';
 import Placeholder from '@components/Placeholder.astro';
 import { getImage } from '@lib/assets';
 import '@fontsource-variable/alegreya/index.css';
 
 const bigmap = getImage('images/bettermap/bigmap');
+
+const TRAILERS = [
+  { id: 'mdUiaKpZ6JI', title: 'BetterMap 1.3.0 trailer', label: 'Version 1.3.0 trailer' },
+  { id: 'FHfsJJ_DvOU', title: 'BetterMap first release trailer', label: 'First release trailer' },
+];
 ---
 
 <ProjectLayout slug="bettermap">
+  {/* ---- trailers ---- */}
+  <section aria-label="Trailers">
+    <h2>Release trailers</h2>
+    <div class="trailers">
+      {
+        TRAILERS.map((trailer) => (
+          <figure class="trailer" data-scrub="rise">
+            <LiteYouTube videoId={trailer.id} title={trailer.title} />
+            <figcaption>{trailer.label}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
   {/* ---- the real map, pannable like in game ---- */}
   <section class="atlas" aria-label="Explore the map">
     <h2>Explore the actual map</h2>
     <p class="hint">
-      This is a real world map rendered by BetterMap — drag to pan, scroll or
+      This is a real world map rendered by BetterMap - drag to pan, scroll or
       pinch to zoom, exactly like players do in game.
     </p>
     <div class="atlas-frame">
@@ -42,7 +63,7 @@ const bigmap = getImage('images/bettermap/bigmap');
   <section class="caves" aria-label="Cave mode">
     <h2>Cave mode</h2>
     <p class="hint">
-      Underground exploration gets its own map layer — cave chunks and a
+      Underground exploration gets its own map layer - cave chunks and a
       configurable fog of war. Watch the fog lift as you scroll.
     </p>
     <div class="duo">
@@ -91,19 +112,19 @@ const bigmap = getImage('images/bettermap/bigmap');
     <h2>Built to perform at scale</h2>
     <p class="hint">
       Dynamic chunk loading plus LOW / MEDIUM / HIGH map quality keep the map
-      smooth on every machine — essential at 20,000+ users.
+      smooth on every machine - essential at 20,000+ users.
     </p>
     <div class="duo">
       <Shot
         imageKey="images/bettermap/example-map-quality-low"
         alt="Map at LOW quality"
-        caption="LOW — fastest"
+        caption="LOW - fastest"
         scrub="rise"
       />
       <Shot
         imageKey="images/bettermap/example-map-quality-medium"
         alt="Map at MEDIUM quality"
-        caption="MEDIUM — balanced"
+        caption="MEDIUM - balanced"
         scrub="rise"
       />
     </div>
@@ -139,6 +160,23 @@ const bigmap = getImage('images/bettermap/bigmap');
     color: var(--text-muted);
     max-width: 44rem;
     margin-bottom: var(--space-l);
+  }
+
+  .trailers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+
+  .trailer {
+    margin: 0;
+  }
+
+  .trailer figcaption {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: var(--space-xs);
   }
 
   /* treasure-map frame with inked corners */

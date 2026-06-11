@@ -16,12 +16,13 @@ const OUT = path.join(ROOT, 'public', 'og');
 const THEMES = [
   {
     id: 'default',
-    bg: '#0e1420',
-    accent: '#5eead4',
-    accent2: '#f0b429',
-    text: '#e8eaf0',
+    bg: '#f7efdd',
+    accent: '#e8702a',
+    accent2: '#7c4dbe',
+    text: '#20243a',
     title: 'Louis Rollet',
-    subtitle: 'AI · Software Engineering · Game Development',
+    subtitle: 'aka Paralaxe - AI, software and game development',
+    logo: 'public/assets/icons/louis-rollet/picture.png',
   },
   {
     id: 'bettermap',
@@ -133,12 +134,26 @@ for (const theme of THEMES) {
   await image.png().toFile(path.join(OUT, `og-${theme.id}.png`));
 }
 
-// favicon-derived touch icon
-const pin = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#0e1420"/>
-  <path d="M16 5a8.5 8.5 0 0 1 8.5 8.5C24.5 20 16 27 16 27S7.5 20 7.5 13.5A8.5 8.5 0 0 1 16 5Z" fill="#5eead4"/>
-  <circle cx="16" cy="13.5" r="3.6" fill="#0e1420"/>
-</svg>`;
-await sharp(Buffer.from(pin)).resize(180, 180).png().toFile(path.join(ROOT, 'public', 'apple-touch-icon.png'));
+// favicon + touch icon from the profile picture (rounded crop)
+const portrait = path.join(ROOT, 'public', 'assets', 'icons', 'louis-rollet', 'picture.png');
+const roundedMask = (size) =>
+  Buffer.from(
+    `<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.22}"/></svg>`
+  );
 
-console.log(`[generate-og] ${THEMES.length} share images + touch icon`);
+try {
+  for (const [file, size] of [
+    ['favicon.png', 64],
+    ['apple-touch-icon.png', 180],
+  ]) {
+    const square = await sharp(portrait).resize(size, size, { fit: 'cover' }).png().toBuffer();
+    await sharp(square)
+      .composite([{ input: roundedMask(size), blend: 'dest-in' }])
+      .png()
+      .toFile(path.join(ROOT, 'public', file));
+  }
+} catch {
+  console.warn('[generate-og] profile picture missing, keeping existing icons');
+}
+
+console.log(`[generate-og] ${THEMES.length} share images + icons`);

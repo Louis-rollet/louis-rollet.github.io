@@ -1,0 +1,135 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { getProject } from '@lib/portfolio';
+
+const project = getProject('movie-recommendation-system');
+
+const approaches = [
+  {
+    name: 'Matrix Factorization',
+    kind: 'Classical baseline',
+    detail:
+      'Decomposes the sparse user-movie rating matrix into latent factors, the standard collaborative-filtering reference point.',
+  },
+  {
+    name: 'Hybrid Neural CF',
+    kind: 'Main model',
+    detail:
+      'Neural collaborative filtering combining learned user/item embeddings with interaction history for personalized ranking.',
+  },
+  {
+    name: 'Zero-shot LLM',
+    kind: 'Benchmark',
+    detail:
+      'A general-purpose LLM prompted with a user\'s history and asked to recommend, with no task-specific training, to test how far prompting alone gets.',
+  },
+];
+---
+
+<ProjectLayout slug="movie-recommendation-system">
+  <section aria-label="Approach comparison">
+    <h2>Three recommenders, one question</h2>
+    <p class="hint">
+      Does a specialized recommender still beat a general-purpose LLM that has
+      never been trained on the task? The project puts both extremes and a
+      hybrid in the same ring.
+    </p>
+    <div class="vs">
+      {
+        approaches.map((approach) => (
+          <article class="approach" data-scrub="rise">
+            <p class="kind">{approach.kind}</p>
+            <h3>{approach.name}</h3>
+            <p class="detail">{approach.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-label="Publication">
+    <h2>The write-up</h2>
+    <blockquote class="citation" data-scrub="rise">
+      <p>
+        Louis Rollet et al.
+        <cite> "{project.subtitle}"</cite>
+        Tsinghua University, Machine Learning course, 2025.
+      </p>
+      {
+        project.links?.[0] && (
+          <a href={project.links[0].url} rel="noopener noreferrer" target="_blank">
+            {project.links[0].label} ↗
+          </a>
+        )
+      }
+    </blockquote>
+  </section>
+</ProjectLayout>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-s);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    max-width: 46rem;
+    margin-bottom: var(--space-l);
+  }
+
+  .vs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-m);
+  }
+
+  .approach {
+    border: 1.5px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-l);
+    box-shadow: var(--shadow);
+  }
+
+  .approach:nth-child(2) {
+    border-top-color: var(--accent-2);
+  }
+
+  .kind {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    color: var(--accent);
+    margin-block: var(--space-2xs) var(--space-xs);
+  }
+
+  .approach:nth-child(2) h3 {
+    color: var(--accent-2);
+  }
+
+  .detail {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .citation {
+    margin: 0;
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+    padding: var(--space-l);
+    max-width: 46rem;
+  }
+
+  .citation a {
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getEducation, formatRange } from '@lib/portfolio';
+import { ORG_OF } from '@lib/themes';
+
+const education = getEducation();
+---
+
+<BaseLayout
+  title="Education | Louis Rollet"
+  description="EPITECH engineering curriculum, Tsinghua University exchange year, and earlier studies."
+>
+  <div class="container">
+    <header class="page-head">
+      <h1>Education</h1>
+      <p>From a math-focused baccalaureate to EPITECH's project-based curriculum and a computer science exchange year at Tsinghua University.</p>
+    </header>
+
+    <div class="grid">
+      {
+        education.map((entry) => (
+          <a class="card org-page" data-org={ORG_OF[entry.id]} href={`/education/${entry.id}/`}>
+            <span class="org-monogram" aria-hidden="true">{entry.institution[0]}</span>
+            <span class="card-body">
+              <span class="when">{formatRange(entry.startDate, entry.endDate)}</span>
+              <span class="name">{entry.institution}</span>
+              <span class="program">{entry.degreeOrProgram}</span>
+              {entry.description && <span class="desc">{entry.description}</span>}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--space-2xl) var(--space-xl);
+    max-width: 46rem;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    margin-bottom: var(--space-s);
+  }
+
+  .page-head p {
+    color: var(--text-muted);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-l);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .card {
+    display: flex;
+    gap: var(--space-l);
+    align-items: flex-start;
+    border: 2.5px solid var(--ink);
+    border-left: 8px solid var(--accent);
+    border-radius: 20px 14px 22px 12px / 14px 20px 12px 18px;
+    background: var(--bg-raised);
+    padding: var(--space-l);
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 5px 5px 0 rgb(32 36 58 / 0.14);
+    transition: transform 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translate(-2px, -3px);
+  }
+
+  .org-monogram {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+
+  .card-body {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .when {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .program {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .desc {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

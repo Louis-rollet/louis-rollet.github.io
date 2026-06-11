@@ -1,30 +1,26 @@
 ---
 /**
- * One segment of the dotted treasure route. Two stacked copies of the same
- * path: a faint "ghost" route that is ALWAYS fully visible (so the route
- * never looks broken mid-scroll), and a bright copy revealed through a mask
- * whose dash offset is scrubbed on scroll (scripts/journey.ts).
+ * One sweep of the journey route: a full-width bezier from the previous
+ * milestone's horizontal anchor to the current one. Two stacked copies of
+ * the same path: a faint ghost (always fully visible, so the route never
+ * looks broken) and a bright copy revealed through a mask whose dash
+ * offset is scrubbed on scroll (scripts/journey.ts).
  *
- * Default CSS state of the bright copy is fully revealed — no-JS and
+ * Default CSS state of the bright copy is fully revealed: no-JS and
  * reduced-motion users see the finished route.
- *
- * The 100×100 viewBox stretches (preserveAspectRatio="none") to the spine
- * column: wide on desktop (sweeping S-curves), narrow on mobile
- * (near-straight) — same markup everywhere.
  */
 interface Props {
   index: number;
-  side: 'left' | 'right';
+  /** Horizontal anchors in viewBox percent (0-100). */
+  from: number;
+  to: number;
 }
 
-const { index, side } = Astro.props;
+const { index, from, to } = Astro.props;
 const maskId = `journey-mask-${index}`;
 
-// S-curve swinging toward the content side; pin sits on the mid-bulge.
-const d =
-  side === 'left'
-    ? 'M50 0 C50 30 12 38 12 50 C12 62 50 70 50 100'
-    : 'M50 0 C50 30 88 38 88 50 C88 62 50 70 50 100';
+// vertical S-sweep across the page width
+const d = `M ${from} 0 C ${from} 42, ${to} 52, ${to} 100`;
 ---
 
 <svg class="connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -32,12 +28,12 @@ const d =
     <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
       <path
         class="reveal"
-        data-journey-reveal
+        data-route-reveal
         d={d}
         pathLength="1"
         fill="none"
         stroke="#fff"
-        stroke-width="16"
+        stroke-width="18"
         vector-effect="non-scaling-stroke"></path>
     </mask>
   </defs>
@@ -63,19 +59,19 @@ const d =
   .route {
     stroke-width: 4;
     stroke-linecap: round;
-    /* dotted treasure-route texture (units are fractions of pathLength=1) */
-    stroke-dasharray: 0.0012 0.04;
+    /* dotted route texture (fractions of pathLength=1) */
+    stroke-dasharray: 0.0014 0.036;
   }
 
   /* the full route is always hinted… */
   .route-ghost {
-    stroke: color-mix(in srgb, var(--text-muted) 30%, transparent);
+    stroke: color-mix(in srgb, var(--ink) 22%, transparent);
   }
 
-  /* …and the bright copy draws over it as you travel */
+  /* …and the bright trail draws over it as you scroll */
   .route-bright {
     stroke: var(--accent);
-    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 60%, transparent));
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 45%, transparent));
   }
 
   .reveal {

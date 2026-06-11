@@ -1,8 +1,10 @@
 ---
 /**
- * Per-entity timeline (projects, experience, education): a vertical dashed
- * route with waypoint nodes — the same visual grammar as the homepage
- * journey, themed by whatever world the page lives in.
+ * Per-entity timeline (projects, experience, education): the same dotted
+ * route language as the homepage journey, scaled down - the path sweeps
+ * across the content width between stops and draws itself on scroll
+ * (handled generically by scripts/scroll-effects.ts via data-route).
+ * No-JS / reduced-motion users see the route fully drawn.
  */
 import type { Timeline } from '@lib/types';
 import { dateValue, formatDate } from '@lib/portfolio';
@@ -17,60 +19,97 @@ const { timeline, title = 'Timeline' } = Astro.props;
 const laneLabel = new Map(timeline.lanes.map((lane) => [lane.id, lane.label]));
 const points = [...timeline.timepoints].sort((a, b) => dateValue(a.date) - dateValue(b.date));
 const recurring = timeline.recurringTimepoints ?? [];
+
+// horizontal anchors the route wanders through (viewBox %)
+const ANCHORS = [14, 72, 30, 84, 20, 64];
+const uid = `tl-${Math.random().toString(36).slice(2, 8)}`;
+
+const stops = points.map((point, index) => ({
+  point,
+  x: ANCHORS[index % ANCHORS.length]!,
+  prevX: index === 0 ? 8 : ANCHORS[(index - 1) % ANCHORS.length]!,
+  isLast: index === points.length - 1,
+  index,
+}));
 ---
 
-<section class="timeline" aria-label={title}>
-  <h2>{title}</h2>
-  {timeline.summary && <p class="summary">{timeline.summary}</p>}
+{
+  points.length > 0 && (
+    <section class="timeline" aria-label={title} data-route>
+      <h2>{title}</h2>
+      {timeline.summary && <p class="summary">{timeline.summary}</p>}
 
-  <ol class="route">
-    {
-      points.map((point, index) => (
-        <li class="stop" data-type={point.type}>
-          <span class="marker" aria-hidden="true">
-            {index === points.length - 1 ? (
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--accent-2)" stroke-width="3.5" stroke-linecap="round">
-                <path d="M5 5l14 14M19 5 5 19" />
+      <ol class="tl-route">
+        {stops.map(({ point, x, prevX, isLast, index }) => (
+          <li class="tl-row" data-route-row style={`--x: ${x}`}>
+            <div class="tl-zone">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <mask id={`${uid}-${index}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+                    <path
+                      data-route-reveal
+                      d={`M ${prevX} 0 C ${prevX} 45, ${x} 52, ${x} 100`}
+                      pathLength="1"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="16"
+                      vector-effect="non-scaling-stroke"
+                      class="reveal"
+                    />
+                  </mask>
+                </defs>
+                <path
+                  class="trace trace-ghost"
+                  d={`M ${prevX} 0 C ${prevX} 45, ${x} 52, ${x} 100`}
+                  pathLength="1"
+                  fill="none"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  class="trace trace-bright"
+                  d={`M ${prevX} 0 C ${prevX} 45, ${x} 52, ${x} 100`}
+                  pathLength="1"
+                  fill="none"
+                  mask={`url(#${uid}-${index})`}
+                  vector-effect="non-scaling-stroke"
+                />
               </svg>
-            ) : (
-              <span class="dot" />
-            )}
-          </span>
-          <div class="stop-body">
-            <p class="when">
-              {formatDate(point.date, point.date)}
-              {point.endDate && ` → ${formatDate(point.endDate)}`}
-              {point.approximate && <span class="approx" title="approximate"> ~</span>}
-              {laneLabel.get(point.lane) && <span class="lane">{laneLabel.get(point.lane)}</span>}
-            </p>
-            <h3>{point.title}</h3>
-            {point.description && <p class="what">{point.description}</p>}
-          </div>
-        </li>
-      ))
-    }
-  </ol>
+              <span class:list={['tl-pin', { 'tl-pin-last': isLast }]} style={`left: ${x}%`} aria-hidden="true" />
+            </div>
 
-  {
-    recurring.length > 0 && (
-      <ul class="recurring" aria-label="Recurring work">
-        {recurring.map((item) => (
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-            <div>
-              <strong>{item.title}</strong>
-              <span class="freq"> · {item.frequency}, since {formatDate(item.startDate)}</span>
-              {item.description && <p>{item.description}</p>}
+            <div class="tl-card" data-route-node data-type={point.type}>
+              <p class="when">
+                {formatDate(point.date, point.date)}
+                {point.endDate && ` → ${formatDate(point.endDate)}`}
+                {laneLabel.get(point.lane) && <span class="lane">{laneLabel.get(point.lane)}</span>}
+              </p>
+              <h3>{point.title}</h3>
+              {point.description && <p class="what">{point.description}</p>}
             </div>
           </li>
         ))}
-      </ul>
-    )
-  }
-</section>
+      </ol>
+
+      {recurring.length > 0 && (
+        <ul class="recurring" aria-label="Recurring work">
+          {recurring.map((item) => (
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <div>
+                <strong>{item.title}</strong>
+                <span class="freq"> · {item.frequency}, since {formatDate(item.startDate)}</span>
+                {item.description && <p>{item.description}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
 
 <style>
   h2 {
@@ -81,117 +120,128 @@ const recurring = timeline.recurringTimepoints ?? [];
   .summary {
     color: var(--text-muted);
     max-width: 44rem;
-    margin-bottom: var(--space-l);
+    margin-bottom: var(--space-s);
   }
 
-  .route {
+  .tl-route {
     list-style: none;
     padding: 0;
     margin: 0;
+  }
+
+  .tl-row {
     position: relative;
   }
 
-  /* the dashed route running through all stops */
-  .route::before {
-    content: '';
+  .tl-zone {
+    position: relative;
+    height: clamp(3.2rem, 7vh, 5rem);
+  }
+
+  .tl-zone svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  .trace {
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.002 0.045;
+  }
+
+  .trace-ghost {
+    stroke: color-mix(in srgb, var(--text-muted) 32%, transparent);
+  }
+
+  .trace-bright {
+    stroke: var(--accent);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 40%, transparent));
+  }
+
+  .reveal {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .tl-pin {
     position: absolute;
-    top: 0.6rem;
-    bottom: 0.8rem;
-    left: calc(0.625rem - 1px);
-    border-left: 2px dashed color-mix(in srgb, var(--accent) 55%, var(--border));
-  }
-
-  .stop {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1.25rem 1fr;
-    gap: var(--space-m);
-    padding-bottom: var(--space-l);
-  }
-
-  .marker {
-    display: flex;
-    justify-content: center;
-    padding-top: 0.35rem;
-    background: var(--bg);
-    z-index: 1;
-    height: fit-content;
-  }
-
-  .dot {
-    width: 0.75rem;
-    height: 0.75rem;
+    bottom: -0.35rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-left: -0.4rem;
     border-radius: 50%;
     background: var(--accent);
-    border: 2px solid color-mix(in srgb, var(--accent) 35%, var(--bg));
-    box-shadow: 0 0 0 2px var(--bg);
+    border: 2.5px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+    z-index: 1;
   }
 
-  .stop[data-type='award'] .dot,
-  .stop[data-type='milestone'] .dot {
+  .tl-pin-last {
     background: var(--accent-2);
+    box-shadow: 0 0 0 2px var(--accent-2);
   }
 
-  /* ---- per-world timeline flavors ---- */
-
-  /* Job Finder: numbered result markers, solid guide line */
-  :global([data-theme='job-finder']) .route {
-    counter-reset: stop;
-  }
-
-  :global([data-theme='job-finder']) .route::before {
-    border-left-style: solid;
-    border-left-color: var(--border);
-  }
-
-  :global([data-theme='job-finder']) .stop {
-    counter-increment: stop;
-  }
-
-  :global([data-theme='job-finder']) .dot {
-    width: 1.15rem;
-    height: 1.15rem;
-    border-radius: 4px;
-    display: grid;
-    place-items: center;
-  }
-
-  :global([data-theme='job-finder']) .dot::after {
-    content: counter(stop);
-    color: var(--on-accent);
-    font-size: 0.62rem;
-    font-weight: 700;
-    font-family: var(--font-mono);
-  }
-
-  /* BioTemporal: hollow data-point rings on a thin plot axis */
-  :global([data-theme='biotemporal']) .route::before {
-    border-left: 1.5px solid var(--border);
-  }
-
-  :global([data-theme='biotemporal']) .dot {
-    background: var(--bg);
-    border: 2.5px solid var(--accent);
-  }
-
-  /* Naucto: square pixel markers */
-  :global([data-theme='naucto']) .dot {
+  /* per-world marker shapes */
+  :global([data-theme='naucto']) .tl-pin {
     border-radius: 0;
   }
 
-  /* Unstable Rifts: rift-shard diamonds */
-  :global([data-theme='unstable-rifts']) .dot {
+  :global([data-theme='unstable-rifts']) .tl-pin {
     border-radius: 2px;
     transform: rotate(45deg);
   }
 
+  :global([data-theme='biotemporal']) .tl-pin {
+    background: var(--bg);
+  }
+
+  :global([data-theme='job-finder']) .tl-pin {
+    border-radius: 4px;
+  }
+
+  .tl-card {
+    position: relative;
+    width: min(28rem, 100%);
+    left: clamp(0%, calc(var(--x) * 1% - 14rem), calc(100% - min(28rem, 100%)));
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+    padding: var(--space-s) var(--space-m);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .tl-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .tl-card[data-type='award'],
+  .tl-card[data-type='milestone'] {
+    border-left-color: var(--accent-2);
+  }
+
+  /* arrival pop (only when JS armed the route) */
+  :global([data-route].js-anim) .tl-card {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+
+  :global([data-route].js-anim) .tl-card.is-arrived {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .when {
-    font-size: var(--step--1);
-    color: var(--text-muted);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--text-muted);
   }
 
   .lane {
@@ -209,14 +259,13 @@ const recurring = timeline.recurringTimepoints ?? [];
   .what {
     color: var(--text-muted);
     font-size: var(--step--1);
-    max-width: 44rem;
   }
 
   .recurring {
     list-style: none;
     padding: var(--space-m);
-    margin: var(--space-s) 0 0;
-    border: 1px dashed var(--border);
+    margin: var(--space-l) 0 0;
+    border: 1.5px dashed var(--border);
     border-radius: var(--radius);
     display: grid;
     gap: var(--space-s);

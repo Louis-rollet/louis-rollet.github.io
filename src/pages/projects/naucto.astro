@@ -6,7 +6,7 @@ import '@fontsource/press-start-2p/index.css';
 
 const screens = [
   { key: 'images/naucto/hub', label: 'COMMUNITY HUB', desc: 'Publish, play, comment and like games made by others.' },
-  { key: 'images/naucto/code', label: 'CODE EDITOR', desc: 'The collaborative code editor — my WebRTC/Yjs sync underneath.' },
+  { key: 'images/naucto/code', label: 'CODE EDITOR', desc: 'The collaborative code editor - my WebRTC/Yjs sync underneath.' },
   { key: 'images/naucto/popular-category', label: 'DISCOVER', desc: 'Browse popular creations.' },
   { key: 'images/naucto/profile', label: 'PROFILE', desc: 'Creator profiles with published cartridges.' },
 ].map((screen) => ({ ...screen, image: getImage(screen.key) }));
@@ -16,7 +16,7 @@ const screens = [
   <section aria-label="Platform tour">
     <h2>Insert cartridge</h2>
     <p class="hint">
-      Naucto is a fantasy console living in the browser — here are real screens
+      Naucto is a fantasy console living in the browser - here are real screens
       from the beta, framed the way they deserve.
     </p>
 
@@ -29,7 +29,7 @@ const screens = [
               {screen.image ? (
                 <img
                   src={screen.image.src}
-                  alt={`Naucto — ${screen.label.toLowerCase()}`}
+                  alt={`Naucto - ${screen.label.toLowerCase()}`}
                   width={screen.image.width}
                   height={screen.image.height}
                   loading="lazy"
@@ -49,7 +49,7 @@ const screens = [
     <h2>Multiplayer, even in the editor</h2>
     <p class="hint">
       I built the real-time collaboration core: WebRTC mesh + Yjs CRDTs so
-      friends edit the same game at once — shared cursors, conflict-free,
+      friends edit the same game at once - shared cursors, conflict-free,
       peer-to-peer.
     </p>
     <div class="collab-stats">
