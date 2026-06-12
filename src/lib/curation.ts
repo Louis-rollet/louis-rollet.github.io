@@ -20,8 +20,10 @@ import type { MasterTimepoint, Project } from './types';
 export const FEATURED_SLUGS = [
   'bettermap',
   'unstable-rifts',
+  'electrain',
   'naucto',
   'epiwise-geospatial-llm-chatbot',
+  'movie-recommendation-system',
   'klesia-dsn-anomaly-detection',
   'biotemporal-har',
   'job-finder-ai-company-search',
@@ -35,11 +37,19 @@ export const getFeaturedProjects = (): Project[] =>
 export const getArchiveProjects = (): Project[] =>
   getProjects().filter((p) => !(FEATURED_SLUGS as readonly string[]).includes(p.slug));
 
+export const HOMEPAGE_FEATURED_SLUGS = [
+  'bettermap',
+  'unstable-rifts',
+  'naucto',
+  'epiwise-geospatial-llm-chatbot',
+] as const;
+
+export const getHomepageFeaturedProjects = (): Project[] =>
+  HOMEPAGE_FEATURED_SLUGS.map((slug) => getProject(slug));
+
 /** Every slug with its own page (featured + extra bespoke pages). */
 export const BESPOKE_SLUGS: readonly string[] = [
   ...FEATURED_SLUGS,
-  'electrain',
-  'movie-recommendation-system',
 ];
 
 /**
@@ -210,9 +220,6 @@ export const HERO_WORLDS: HeroBadge[] = [
   { label: 'Unstable Rifts', theme: 'unstable-rifts', href: '/projects/unstable-rifts/', logoKey: 'icons/unstablerifts/unstablerifts/unstablerifts-logo-256x256' },
   { label: 'Naucto', theme: 'naucto', href: '/projects/naucto/', logoKey: 'icons/naucto/logo' },
   { label: 'EpiWise', theme: 'epiwise', href: '/projects/epiwise-geospatial-llm-chatbot/', logoKey: 'icons/epiwise/logo' },
-  { label: 'Anomaly ML', theme: 'klesia', href: '/projects/klesia-dsn-anomaly-detection/' },
-  { label: 'BioTemporal', theme: 'biotemporal', href: '/projects/biotemporal-har/' },
-  { label: 'Job Finder', theme: 'job-finder', href: '/projects/job-finder-ai-company-search/' },
 ];
 
 export const HERO_PLACES: HeroBadge[] = [

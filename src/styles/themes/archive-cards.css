@@ -15,22 +15,8 @@
   image-rendering: pixelated;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .archive-card[data-project='electrain']:hover {
-    animation: electric-jitter 0.3s steps(2) infinite;
-  }
-}
-
-@keyframes electric-jitter {
-  0% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(1px, -1px);
-  }
-  100% {
-    transform: translate(-1px, 1px);
-  }
+.archive-card[data-project='electrain']:hover {
+  filter: saturate(1.08);
 }
 
 /* R-Type / Arcade — CRT-cabinet flavor on the naucto base */

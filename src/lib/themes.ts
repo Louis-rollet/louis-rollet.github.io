@@ -98,8 +98,10 @@ export const THEMES: Record<ThemeId, ThemeMeta> = {
 export const PROJECT_THEME: Record<FeaturedSlug, ThemeId> = {
   bettermap: 'bettermap',
   'unstable-rifts': 'unstable-rifts',
+  electrain: 'naucto',
   naucto: 'naucto',
   'epiwise-geospatial-llm-chatbot': 'epiwise',
+  'movie-recommendation-system': 'epiwise',
   'klesia-dsn-anomaly-detection': 'klesia',
   'biotemporal-har': 'biotemporal',
   'job-finder-ai-company-search': 'job-finder',
@@ -107,9 +109,7 @@ export const PROJECT_THEME: Record<FeaturedSlug, ThemeId> = {
 
 /** Archive (non-featured) projects reuse the closest world as a mini-theme. */
 export const ARCHIVE_PROJECT_THEME: Record<string, ThemeId> = {
-  'movie-recommendation-system': 'epiwise',
   hylamity: 'unstable-rifts',
-  electrain: 'naucto', // pixel-art mini theme refined in archive-cards.css
   'r-type': 'naucto',
   raytracer: 'biotemporal',
   zappy: 'naucto',

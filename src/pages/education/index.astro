@@ -43,6 +43,7 @@ const education = getEducation();
                 <span class="program">{entry.degreeOrProgram}</span>
                 {entry.description && <span class="desc">{entry.description}</span>}
               </span>
+              <span class="go" aria-hidden="true">&rarr;</span>
             </a>
           );
         })
@@ -93,6 +94,12 @@ const education = getEducation();
     transform: translate(-2px, -3px);
   }
 
+  .card:hover .go,
+  .card:focus-visible .go {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
   .org-mark {
     display: grid;
     place-items: center;
@@ -124,6 +131,8 @@ const education = getEducation();
   .card-body {
     display: grid;
     gap: var(--space-2xs);
+    flex: 1;
+    min-width: 0;
   }
 
   .when {
@@ -146,5 +155,35 @@ const education = getEducation();
   .desc {
     color: var(--text-muted);
     font-size: var(--step--1);
+  }
+
+  .go {
+    margin-left: auto;
+    align-self: center;
+    flex-shrink: 0;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  @media (hover: none) {
+    .go {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .card {
+      gap: var(--space-m);
+    }
+
+    .go {
+      font-size: var(--step-1);
+    }
   }
 </style>

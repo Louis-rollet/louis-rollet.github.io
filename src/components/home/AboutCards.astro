@@ -35,11 +35,18 @@ const cardLinks = [
   <div class="cards">
     {
       aboutCards.map((card, index) => (
-        <a class="card" data-theme={cardThemes[index % cardThemes.length]} href={cardLinks[index % cardLinks.length]} data-scrub="rise">
-          <h3>{card.title}</h3>
-          <p>{card.description}</p>
-          <span class="peek">See it in action →</span>
-        </a>
+        <div class="card-shell" data-scrub="rise">
+          <a
+            class="card"
+            data-theme={cardThemes[index % cardThemes.length]}
+            href={cardLinks[index % cardLinks.length]}
+            style={`--tilt: ${index % 2 === 0 ? -0.9 : 0.9}deg; --drift: ${index % 2 === 0 ? -6 : 6}px;`}
+          >
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+            <span class="peek">See it in action →</span>
+          </a>
+        </div>
       ))
     }
   </div>
@@ -67,8 +74,14 @@ const cardLinks = [
     gap: var(--space-m);
   }
 
+  .card-shell {
+    display: flex;
+  }
+
   /* every card lives fully inside its own project's theme tokens */
   .card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
@@ -78,31 +91,71 @@ const cardLinks = [
     background-image: var(--motif-bg);
     color: var(--text);
     padding: var(--space-l);
+    flex: 1;
     box-shadow: 5px 5px 0 rgb(32 36 58 / 0.14);
     text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
   }
 
   .card:hover {
-    transform: translate(-2px, -4px) rotate(-0.4deg);
-    box-shadow: 8px 9px 0 rgb(32 36 58 / 0.14);
+    transform: translate(var(--drift), -8px) rotate(var(--tilt));
+    box-shadow: 10px 12px 0 rgb(32 36 58 / 0.14);
   }
 
   .card h3 {
+    position: relative;
     font-size: var(--step-1);
     color: var(--accent);
+    transition: transform 0.2s ease;
   }
 
   .card p {
+    position: relative;
     color: var(--text-muted);
     font-size: var(--step--1);
     flex-grow: 1;
+    transition: transform 0.2s ease;
+  }
+
+  .card:hover h3 {
+    transform: translateX(3px);
+  }
+
+  .card:hover p {
+    transform: translateY(-2px);
   }
 
   .peek {
+    position: relative;
+    align-self: flex-start;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: var(--step--1);
     color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    transition: transform 0.2s ease;
+  }
+
+  .card:hover .peek,
+  .card:focus-visible .peek {
+    text-decoration: underline;
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card h3,
+    .card p,
+    .peek {
+      transition: none;
+    }
+
+    .card:hover,
+    .card:hover h3,
+    .card:hover p,
+    .card:hover .peek {
+      transform: none;
+    }
   }
 </style>
