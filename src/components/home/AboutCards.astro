@@ -1,8 +1,22 @@
 ---
 import { getHomepage, getOwner } from '@lib/portfolio';
+import HighlightedText from '@components/HighlightedText.astro';
 
 const { aboutCards } = getHomepage();
 const owner = getOwner();
+
+const BIO_KEYWORDS = [
+  'AI',
+  'machine learning',
+  'data science',
+  'game development',
+  'real-time collaboration',
+  'Hytale mods',
+  'Hytale',
+  'EPITECH',
+  'Tsinghua University',
+  'geospatial LLM agents',
+];
 
 // each pillar of work is shown in the palette of the world that proves it
 const cardThemes = ['klesia', 'naucto', 'bettermap'];
@@ -15,7 +29,9 @@ const cardLinks = [
 
 <section class="about container" id="about" aria-labelledby="about-title">
   <h2 id="about-title">What I do</h2>
-  <p class="bio">{owner.shortBio}</p>
+  <p class="bio">
+    <HighlightedText text={owner.shortBio} keywords={BIO_KEYWORDS} />
+  </p>
   <div class="cards">
     {
       aboutCards.map((card, index) => (

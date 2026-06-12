@@ -1,14 +1,27 @@
 ---
 import { getHomepage, getOwner } from '@lib/portfolio';
-import { getImage } from '@lib/assets';
+import { getImage, getDoc } from '@lib/assets';
 import { HERO_WORLDS, HERO_PLACES } from '@lib/curation';
 import { ORG_LOGO } from '@lib/themes';
 import Splash from '@components/Splash.astro';
+import HighlightedText from '@components/HighlightedText.astro';
 
 const { hero } = getHomepage();
 const owner = getOwner();
 const portrait = getImage('icons/louis-rollet/picture');
 const bigmap = getImage('images/bettermap/bigmap');
+const cv = getDoc('cv');
+
+const HERO_KEYWORDS = [
+  'AI',
+  'machine learning',
+  'full-stack engineering',
+  'real-time collaboration systems',
+  'game development',
+  'Hytale mods',
+  'Tsinghua University',
+  'EPITECH',
+];
 
 // each metric carries the accent of the project it comes from
 const metricAccents = ['#e8702a', '#7c4dbe', '#3b5dc9', '#1f8a5f'];
@@ -22,7 +35,9 @@ const metricAccents = ['#e8702a', '#7c4dbe', '#3b5dc9', '#1f8a5f'];
         Louis Rollet
         <span class="aka">aka Paralaxe</span>
       </h1>
-      <p class="subtitle">{owner.headline}</p>
+      <p class="subtitle">
+        <HighlightedText text={owner.headline} keywords={HERO_KEYWORDS} />
+      </p>
 
       {
         owner.availability?.summary && (
@@ -36,6 +51,16 @@ const metricAccents = ['#e8702a', '#7c4dbe', '#3b5dc9', '#1f8a5f'];
       <div class="cta-row">
         <a class="cta cta-primary" href="/projects/">View projects</a>
         <a class="cta cta-secondary" href="#contact">Get in touch</a>
+        {
+          cv && (
+            <a class="cta cta-secondary cta-cv" href={cv.src} download>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" />
+              </svg>
+              My CV
+            </a>
+          )
+        }
       </div>
 
       <nav class="strip" aria-label="Featured projects">
@@ -77,7 +102,7 @@ const metricAccents = ['#e8702a', '#7c4dbe', '#3b5dc9', '#1f8a5f'];
               const logo = logoKey ? getImage(logoKey) : undefined;
               return (
                 <li>
-                  <a href={place.href} data-org={place.org} class="place-badge">
+                  <a href={place.href} data-org={place.org} class="place-badge org-card">
                     {logo ? (
                       <img
                         src={logo.src}
@@ -261,6 +286,12 @@ const metricAccents = ['#e8702a', '#7c4dbe', '#3b5dc9', '#1f8a5f'];
     color: var(--ink);
   }
 
+  .cta-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
   /* ------- strips ------- */
   .strip-label {
     font-size: var(--step--1);
@@ -332,24 +363,26 @@ const metricAccents = ['#e8702a', '#7c4dbe', '#3b5dc9', '#1f8a5f'];
     flex-shrink: 0;
   }
 
+  /* each badge previews its destination's full identity */
   .place-badge {
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
-    border: 1.5px solid var(--border);
-    border-left: 4px solid var(--org-accent, var(--accent));
+    border: 1.5px solid var(--ink, var(--border));
+    border-left: 4px solid var(--accent);
     border-radius: var(--radius-sm);
-    background: var(--bg-raised);
-    color: var(--text-muted);
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    color: var(--text);
     font-size: var(--step--1);
     font-weight: 600;
     padding: var(--space-2xs) var(--space-s);
     text-decoration: none;
-    transition: color 0.15s ease, transform 0.15s ease;
+    box-shadow: 2px 2px 0 rgb(32 36 58 / 0.1);
+    transition: transform 0.15s ease;
   }
 
   .place-badge:hover {
-    color: var(--text);
     transform: translateY(-2px);
   }
 

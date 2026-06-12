@@ -23,7 +23,7 @@ const education = getEducation();
           const org = ORG_OF[entry.id];
           const logo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
           return (
-            <a class="card org-page" data-org={org} href={`/education/${entry.id}/`}>
+            <a class="card org-card" data-org={org} href={`/education/${entry.id}/`}>
               <span class="org-mark" aria-hidden="true">
                 {logo ? (
                   <img
@@ -72,6 +72,7 @@ const education = getEducation();
     padding-bottom: var(--space-2xl);
   }
 
+  /* each card renders inside its school's full identity */
   .card {
     display: flex;
     gap: var(--space-l);
@@ -79,7 +80,8 @@ const education = getEducation();
     border: 2.5px solid var(--ink);
     border-left: 8px solid var(--accent);
     border-radius: 20px 14px 22px 12px / 14px 20px 12px 18px;
-    background: var(--bg-raised);
+    background: var(--bg);
+    background-image: var(--motif-bg);
     padding: var(--space-l);
     text-decoration: none;
     color: var(--text);

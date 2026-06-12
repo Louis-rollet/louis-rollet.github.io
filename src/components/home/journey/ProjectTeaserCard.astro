@@ -168,6 +168,12 @@ const splashVariant = ((project.slug.length % 3) + 1) as 1 | 2 | 3;
     object-position: top;
     border-radius: var(--radius-sm);
     border: 1.5px solid var(--border);
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .teaser:hover .thumb {
+    transform: scale(1.025);
+    filter: saturate(1.15);
   }
 
   .desc {

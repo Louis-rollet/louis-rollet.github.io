@@ -173,9 +173,11 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
         );
         reveal.hidden = false;
 
-        // move the reveal panel right after the clicked group
-        const host = button.closest('.domain') ?? button.closest('.lang-grid');
-        host?.insertAdjacentElement('afterend', reveal);
+        // domain skills expand INSIDE their card, below the list; language
+        // tiles reveal right under the language grid
+        const domain = button.closest('.domain');
+        if (domain) domain.appendChild(reveal);
+        else button.closest('.lang-grid')?.insertAdjacentElement('afterend', reveal);
       });
     });
   }
@@ -255,13 +257,31 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
     background: var(--accent);
   }
 
-  /* ---- reveal panel ---- */
+  /* ---- reveal panel (lives inside whichever card opened it) ---- */
   .reveal {
     border: 2px dashed var(--accent);
     border-radius: var(--radius);
     background: var(--bg-raised);
     padding: var(--space-m) var(--space-l);
-    margin-block: var(--space-m);
+    margin-block: var(--space-m) 0;
+    animation: reveal-pop 0.25s ease;
+  }
+
+  @keyframes reveal-pop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
   }
 
   .reveal-head {

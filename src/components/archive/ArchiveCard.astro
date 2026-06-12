@@ -28,10 +28,16 @@ const GALLERY_PREFIX: Record<string, string> = {
 const gallery = GALLERY_PREFIX[project.slug]
   ? getImagesByPrefix(GALLERY_PREFIX[project.slug]!).slice(0, 3)
   : [];
+
+// page projects: the whole card is the link; archive-only projects keep the
+// <article> (they expand in place and carry the anchor id)
+const Tag = hasPage ? 'a' : 'article';
 ---
 
-<article
+<Tag
   class="archive-card"
+  id={hasPage ? undefined : project.slug}
+  href={hasPage ? projectHref(project.slug) : undefined}
   data-theme={theme.id}
   data-project={project.slug}
   transition:name={hasPage ? `proj-${project.slug}` : undefined}
@@ -51,15 +57,7 @@ const gallery = GALLERY_PREFIX[project.slug]
     }
     <div>
       <p class="category">{project.category}</p>
-      <h3>
-        {
-          hasPage ? (
-            <a href={projectHref(project.slug)}>{project.title}</a>
-          ) : (
-            project.title
-          )
-        }
-      </h3>
+      <h3>{project.title}</h3>
       <p class="when">{formatRange(project.timeline.startDate || project.startDate, project.timeline.endDate ?? project.endDate)}</p>
     </div>
   </div>
@@ -95,10 +93,10 @@ const gallery = GALLERY_PREFIX[project.slug]
 
   {
     hasPage ? (
-      <a class="enter" href={projectHref(project.slug)}>
+      <span class="enter">
         View project
         <span aria-hidden="true"> →</span>
-      </a>
+      </span>
     ) : (
       <details>
         <summary>More details</summary>
@@ -117,7 +115,7 @@ const gallery = GALLERY_PREFIX[project.slug]
       </details>
     )
   }
-</article>
+</Tag>
 
 <style>
   .archive-card {
@@ -134,11 +132,41 @@ const gallery = GALLERY_PREFIX[project.slug]
     padding: var(--space-l);
     box-shadow: 4px 4px 0 rgb(32 36 58 / 0.13);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+    text-decoration: none;
+    /* anchored cards land below the sticky header */
+    scroll-margin-top: 5rem;
   }
 
   .archive-card:hover {
     transform: translate(-1px, -3px);
     box-shadow: 6px 7px 0 rgb(32 36 58 / 0.13);
+  }
+
+  /* deep-link spotlight: a few pulses of the card's own accent */
+  .archive-card.is-spotlit {
+    animation: spotlight 1s ease 3;
+  }
+
+  @keyframes spotlight {
+    0%,
+    100% {
+      box-shadow: 4px 4px 0 rgb(32 36 58 / 0.13);
+    }
+    45% {
+      box-shadow:
+        0 0 0 7px color-mix(in srgb, var(--accent) 55%, transparent),
+        0 0 28px color-mix(in srgb, var(--accent) 45%, transparent),
+        4px 4px 0 rgb(32 36 58 / 0.13);
+      transform: scale(1.015);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archive-card.is-spotlit {
+      animation: none;
+      outline: 4px solid var(--accent);
+      outline-offset: 4px;
+    }
   }
 
   .card-head {

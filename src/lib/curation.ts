@@ -42,9 +42,12 @@ export const BESPOKE_SLUGS: readonly string[] = [
   'movie-recommendation-system',
 ];
 
-/** Link target for a project: its own page when one exists, else the archive. */
+/**
+ * Link target for a project: its own page when one exists, otherwise the
+ * archive anchored on its card (the archive auto-opens the card's details).
+ */
 export const projectHref = (slug: string): string =>
-  BESPOKE_SLUGS.includes(slug) ? `/projects/${slug}/` : '/projects/';
+  BESPOKE_SLUGS.includes(slug) ? `/projects/${slug}/` : `/projects/#${slug}`;
 
 /** Build-time guard: every featured slug must have a bespoke page file. */
 export function assertFeaturedPagesExist(pageGlobs: Record<string, unknown>): void {

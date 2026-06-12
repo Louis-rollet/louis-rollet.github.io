@@ -147,6 +147,7 @@ export interface Education {
   courses?: string[];
   activities?: string[];
   highlights?: string[];
+  relatedProjectIds?: string[];
   timeline: Timeline;
 }
 

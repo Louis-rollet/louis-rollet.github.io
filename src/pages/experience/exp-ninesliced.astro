@@ -1,0 +1,440 @@
+---
+/**
+ * Bespoke Ninesliced page, styled after ninesliced.com itself: orange
+ * canvas, cream sticker cards, chunky rounded bubble type, and mod
+ * showcases pairing each trailer with its card - the way the band
+ * presents its games.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TimelinePath from '@components/timeline/TimelinePath.astro';
+import LiteYouTube from '@components/LiteYouTube.astro';
+import Splash from '@components/Splash.astro';
+import { getExperienceById, getProject, formatRange } from '@lib/portfolio';
+import { PROJECT_LOGO } from '@lib/themes';
+import { projectHref } from '@lib/curation';
+import { getImage } from '@lib/assets';
+import '@fontsource-variable/baloo-2/index.css';
+
+const experience = getExperienceById('exp-ninesliced');
+const mascot = getImage('icons/modding/modding/ninesliced-modding-mascot');
+
+const showcases = [
+  {
+    project: getProject('unstable-rifts'),
+    videoId: 'IgGZ_UWvgrk',
+    blurb:
+      'A top-down roguelike shooter game mode with custom guns, armors and enemies. 5th place at the Hytale x CurseForge New Worlds contest.',
+  },
+  {
+    project: getProject('bettermap'),
+    videoId: 'mdUiaKpZ6JI',
+    blurb:
+      "Hytale's most downloaded map mod: saved exploration, cave rendering, waypoints and shared maps. 824K+ downloads on CurseForge.",
+  },
+];
+
+const minis = [
+  {
+    project: getProject('hylamity'),
+    blurb: 'Terraria/Calamity-inspired community mod - volunteer systems & weapons developer.',
+  },
+  {
+    project: getProject('electrain'),
+    blurb: '48-hour game jam: an electric robot defending a train, made with Godot.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${experience.organization} | Louis Rollet`}
+  description={experience.summary}
+  ogType="article"
+  org="ninesliced"
+>
+  <article class="ns">
+    {/* the brand-orange lives in this band; the rest of the page stays calm */}
+    <header class="ns-hero">
+      <div class="container ns-hero-inner">
+        <div class="mascot-wrap">
+          <Splash color="#fbeec6" variant={2} opacity={0.5} rotate={10} />
+          {mascot && <img class="mascot" src={mascot.src} alt="" width="110" height="110" />}
+        </div>
+        <p class="kind">{experience.type} · {formatRange(experience.startDate, experience.endDate)}</p>
+        <h1 class="bubble">Game Programmer <span class="at">@ Ninesliced</span></h1>
+        <p class="summary">{experience.summary}</p>
+        <a class="ns-btn" href="https://ninesliced.com/" rel="noopener noreferrer" target="_blank">
+          ninesliced.com ↗
+        </a>
+      </div>
+    </header>
+
+    <section class="container" aria-label="Mods">
+      <h2 class="bubble">Modding</h2>
+      <div class="shows">
+        {
+          showcases.map(({ project, videoId, blurb }, index) => {
+            const logo = PROJECT_LOGO[project.slug] ? getImage(PROJECT_LOGO[project.slug]!) : undefined;
+            return (
+              <div class:list={['show', { 'show-flip': index % 2 === 1 }]} data-scrub="rise">
+                <div class="show-video">
+                  <LiteYouTube videoId={videoId} title={`${project.title} trailer`} />
+                </div>
+                <div class="show-card">
+                  {logo && <img class="show-logo" src={logo.src} alt="" width="64" height="64" />}
+                  <h3 class="bubble-sm">{project.title}</h3>
+                  <p>{blurb}</p>
+                  <div class="btn-row">
+                    {(project.links ?? [])
+                      .filter((link) => ['curseforge', 'github'].includes(link.type ?? ''))
+                      .map((link) => (
+                        <a class="ns-btn ns-btn-sm" href={link.url} rel="noopener noreferrer" target="_blank">
+                          {link.label}
+                        </a>
+                      ))}
+                    <a class="ns-btn ns-btn-sm ns-btn-dark" href={projectHref(project.slug)}>
+                      My project page →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <div class="minis">
+        {
+          minis.map(({ project, blurb }) => {
+            const logo = PROJECT_LOGO[project.slug] ? getImage(PROJECT_LOGO[project.slug]!) : undefined;
+            return (
+              <a class="mini" href={projectHref(project.slug)} data-scrub="rise">
+                {logo && (
+                  <img src={logo.src} alt="" width="44" height="44" class:list={{ pixelated: logo.pixelArt }} />
+                )}
+                <span>
+                  <span class="mini-title">{project.title}</span>
+                  <span class="mini-blurb">{blurb}</span>
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section class="container" aria-label="Highlights">
+      <h2 class="bubble">Highlights</h2>
+      <ul class="stickers">
+        {
+          (experience.achievements ?? []).map((item, index) => (
+            <li class="sticker" style={`--tilt: ${index % 2 ? 1.2 : -1.4}deg`} data-scrub="rise">
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="container" aria-label="Responsibilities">
+      <h2 class="bubble">What I do there</h2>
+      <ul class="duties">
+        {(experience.responsibilities ?? []).map((item) => <li data-scrub="rise">{item}</li>)}
+      </ul>
+    </section>
+
+    <div class="container">
+      <TimelinePath timeline={experience.timeline} title="How it unfolded" />
+      <a class="back" href="/experience/">← All experience</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .ns {
+    padding-bottom: var(--space-xl);
+  }
+
+  /* chunky white bubble type with an ink outline, ninesliced.com style */
+  .bubble,
+  .bubble-sm {
+    font-family: 'Baloo 2 Variable', 'Baloo 2', var(--font-display);
+    font-weight: 800;
+    color: #fff7e6;
+    -webkit-text-stroke: 0.13em #33303c;
+    paint-order: stroke fill;
+    text-shadow: 0.06em 0.1em 0 rgb(51 48 60 / 0.35);
+    letter-spacing: 0.01em;
+  }
+
+  .bubble {
+    font-size: var(--step-4);
+  }
+
+  .bubble-sm {
+    font-size: var(--step-2);
+  }
+
+  /* outside the orange hero band, bubbles fill with orange so they pop on cream */
+  section .bubble,
+  .bubble-sm {
+    color: #ee7c3d;
+    text-shadow: 0.06em 0.1em 0 rgb(51 48 60 / 0.22);
+  }
+
+  .ns-hero {
+    background: #ee7c3d;
+    border-radius: 0 0 42% 38% / 0 0 4.5rem 4rem;
+    margin-bottom: var(--space-xl);
+  }
+
+  .ns-hero-inner {
+    text-align: center;
+    padding-block: var(--space-2xl);
+  }
+
+  .mascot-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: var(--space-s);
+  }
+
+  .mascot {
+    width: 110px;
+    height: auto;
+    animation: mascot-bounce 3.2s ease-in-out infinite;
+  }
+
+  @keyframes mascot-bounce {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(3deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mascot {
+      animation: none;
+    }
+  }
+
+  .kind {
+    color: #ffe2c4;
+    font-weight: 700;
+    font-family: var(--font-display);
+    margin-bottom: var(--space-xs);
+  }
+
+  .at {
+    white-space: nowrap;
+  }
+
+  .summary {
+    max-width: 42rem;
+    margin-inline: auto;
+    font-size: var(--step-1);
+    color: #fff3e2;
+    margin-block: var(--space-m);
+  }
+
+  /* cream pill buttons like the site's nav chips */
+  .ns-btn {
+    display: inline-block;
+    background: #fbeec6;
+    color: #33303c;
+    font-family: 'Baloo 2 Variable', 'Baloo 2', var(--font-display);
+    font-weight: 800;
+    border: 3px solid #33303c;
+    border-radius: 999px;
+    padding: var(--space-xs) var(--space-l);
+    text-decoration: none;
+    box-shadow: 0 4px 0 #33303c;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .ns-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #33303c;
+  }
+
+  .ns-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #33303c;
+  }
+
+  .ns-btn-sm {
+    padding: var(--space-2xs) var(--space-m);
+    font-size: var(--step--1);
+  }
+
+  .ns-btn-dark {
+    background: #33303c;
+    color: #fbeec6;
+    box-shadow: 0 4px 0 #1d1b24;
+  }
+
+  section {
+    padding-block: var(--space-xl);
+  }
+
+  section h2 {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  /* video + cream card rows, alternating sides */
+  .shows {
+    display: grid;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .show {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .show-flip .show-video {
+    order: 2;
+  }
+
+  .show-video :global(.lite-yt) {
+    border: 3px solid #33303c;
+    box-shadow: 0 6px 0 rgb(51 48 60 / 0.5);
+  }
+
+  .show-card {
+    background: #fbeec6;
+    border: 2.5px solid #33303c;
+    border-radius: 26px;
+    padding: var(--space-xl);
+    text-align: center;
+    box-shadow: 0 6px 0 rgb(51 48 60 / 0.35);
+  }
+
+  .show-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    margin: 0 auto var(--space-xs);
+  }
+
+  .show-card p {
+    color: #4a4150;
+    font-family: 'Baloo 2 Variable', 'Baloo 2', var(--font-body);
+    font-weight: 600;
+    margin-block: var(--space-s) var(--space-m);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s);
+  }
+
+  .minis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+
+  .mini {
+    display: flex;
+    gap: var(--space-s);
+    align-items: center;
+    background: #fbeec6;
+    border: 2.5px solid #33303c;
+    border-radius: 20px;
+    padding: var(--space-m) var(--space-l);
+    text-decoration: none;
+    color: #33303c;
+    box-shadow: 0 5px 0 rgb(51 48 60 / 0.35);
+    transition: transform 0.15s ease;
+  }
+
+  .mini:hover {
+    transform: translateY(-3px) rotate(-0.5deg);
+  }
+
+  .mini img {
+    flex-shrink: 0;
+  }
+
+  .mini-title {
+    display: block;
+    font-family: 'Baloo 2 Variable', 'Baloo 2', var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-1);
+  }
+
+  .mini-blurb {
+    display: block;
+    font-size: var(--step--1);
+    color: #6b5d49;
+    font-weight: 600;
+  }
+
+  .stickers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+
+  .sticker {
+    background: #fbeec6;
+    border: 2.5px solid #33303c;
+    border-radius: 18px;
+    padding: var(--space-l);
+    font-weight: 700;
+    font-family: 'Baloo 2 Variable', 'Baloo 2', var(--font-body);
+    color: #3a3344;
+    box-shadow: 0 5px 0 rgb(51 48 60 / 0.35);
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .duties {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 46rem;
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .duties li {
+    background: var(--bg-raised);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 14px;
+    padding: var(--space-s) var(--space-l);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: var(--space-l);
+    font-family: 'Baloo 2 Variable', 'Baloo 2', var(--font-display);
+    font-weight: 800;
+    color: #33303c;
+    text-decoration: none;
+  }
+
+  @media (max-width: 820px) {
+    .show {
+      grid-template-columns: 1fr;
+    }
+
+    .show-flip .show-video {
+      order: 0;
+    }
+  }
+</style>

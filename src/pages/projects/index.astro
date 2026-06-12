@@ -45,6 +45,31 @@ const archive = getArchiveProjects();
   </div>
 </BaseLayout>
 
+<script>
+  // deep links like /projects/#zappy scroll to the card, open its details
+  // and spotlight it for a moment so there's no doubt which one it is
+  let spotlightTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function openHashCard() {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    if (!slug) return;
+    const card = document.getElementById(slug);
+    if (!card) return;
+    card.querySelector('details')?.setAttribute('open', '');
+    card.scrollIntoView({ block: 'start' });
+
+    document.querySelector('.is-spotlit')?.classList.remove('is-spotlit');
+    // restart the animation even when re-clicking the same link
+    void card.offsetWidth;
+    card.classList.add('is-spotlit');
+    clearTimeout(spotlightTimer);
+    spotlightTimer = setTimeout(() => card.classList.remove('is-spotlit'), 3200);
+  }
+
+  document.addEventListener('astro:page-load', openHashCard);
+  window.addEventListener('hashchange', openHashCard);
+</script>
+
 <style>
   .page-head {
     padding-block: var(--space-2xl) var(--space-xl);

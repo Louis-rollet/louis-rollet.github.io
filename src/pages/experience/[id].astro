@@ -1,16 +1,20 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
+import Splash from '@components/Splash.astro';
 import { getExperience, getProjectById, formatRange } from '@lib/portfolio';
 import { ORG_OF, ORG_LOGO, getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { projectHref } from '@lib/curation';
 import { getImage } from '@lib/assets';
 
 export function getStaticPaths() {
-  return getExperience().map((experience) => ({
-    params: { id: experience.id },
-    props: { experience },
-  }));
+  // exp-ninesliced has its own bespoke page (exp-ninesliced.astro)
+  return getExperience()
+    .filter((experience) => experience.id !== 'exp-ninesliced')
+    .map((experience) => ({
+      params: { id: experience.id },
+      props: { experience },
+    }));
 }
 
 const { experience } = Astro.props;
@@ -26,10 +30,12 @@ const related = (experience.relatedProjectIds ?? [])
   title={`${experience.organization} | Louis Rollet`}
   description={experience.summary}
   ogType="article"
+  {org}
 >
   <article class="container org-page" data-org={org}>
     <header class="exp-hero">
       <div class="org-mark" aria-hidden="true">
+        <Splash color="var(--accent)" variant={2} opacity={0.18} rotate={-12} />
         {
           orgLogo ? (
             <img
@@ -65,7 +71,7 @@ const related = (experience.relatedProjectIds ?? [])
             <h2>Highlights</h2>
             <ul class="achievements">
               {experience.achievements.map((item) => (
-                <li>{item}</li>
+                <li data-scrub="rise">{item}</li>
               ))}
             </ul>
           </section>
@@ -78,7 +84,7 @@ const related = (experience.relatedProjectIds ?? [])
             <h2>What I did</h2>
             <ul class="resp">
               {experience.responsibilities.map((item) => (
-                <li>{item}</li>
+                <li data-scrub="rise">{item}</li>
               ))}
             </ul>
           </section>
@@ -145,6 +151,7 @@ const related = (experience.relatedProjectIds ?? [])
     width: 88px;
     height: 64px;
     flex-shrink: 0;
+    position: relative;
   }
 
   .org-mark img {

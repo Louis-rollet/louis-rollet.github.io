@@ -98,6 +98,11 @@
       "location": "Beijing, China",
       "type": "Exchange year",
       "degreeOrProgram": "Visiting Student, Computer Science",
+      "relatedProjectIds": [
+        "project-biotemporal-har",
+        "project-job-finder",
+        "project-movie-recommendation-system"
+      ],
       "startDate": "2025-09",
       "endDate": "2026-07",
       "gpa": "3.0",
@@ -252,6 +257,16 @@
       "location": "Montpellier, France",
       "type": "Master-level engineering curriculum",
       "degreeOrProgram": "Expert in Information Technologies, Computer Science",
+      "relatedProjectIds": [
+        "project-naucto",
+        "project-r-type",
+        "project-zappy",
+        "project-raytracer",
+        "project-corewar",
+        "project-arcade",
+        "project-area",
+        "project-neural-network-scratch"
+      ],
       "startDate": "2022-09",
       "endDate": "2027-08",
       "gpa": "3.44",
@@ -2988,6 +3003,11 @@
           "type": "project_page",
           "label": "Hytale Modding project page",
           "url": "https://hytalemodding.dev/en/projects/hylamity"
+        },
+        {
+          "type": "website",
+          "label": "Website",
+          "url": "https://hylamity.com/"
         }
       ],
       "timeline": {

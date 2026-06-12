@@ -4,6 +4,7 @@ import SEO from '@components/SEO.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import Lightbox from '@components/Lightbox.astro';
+import ScrollExtras from '@components/ScrollExtras.astro';
 import type { ThemeId } from '@lib/themes';
 import { THEMES } from '@lib/themes';
 
@@ -29,16 +30,18 @@ interface Props {
   title?: string;
   description?: string;
   theme?: ThemeId;
+  /** Company/school identity for experience & education pages (orgs.css). */
+  org?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
 }
 
-const { title, description, theme = 'louis', ogImage, ogType } = Astro.props;
+const { title, description, theme = 'louis', org, ogImage, ogType } = Astro.props;
 const themeMeta = THEMES[theme];
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme}>
+<html lang="en" data-theme={theme} data-org={org}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -57,13 +60,16 @@ const themeMeta = THEMES[theme];
     </main>
     <Footer />
     <Lightbox />
+    <ScrollExtras />
     <script>
       // ClientRouter swaps <html> attributes from the incoming page, but make
-      // the theme explicit so the swap can never leave a stale world behind.
+      // the theme/org explicit so the swap can never leave a stale look behind.
       document.addEventListener('astro:before-swap', (event) => {
         const next = (event as any).newDocument as Document;
-        const theme = next.documentElement.dataset.theme;
+        const { theme, org } = next.documentElement.dataset;
         if (theme) document.documentElement.dataset.theme = theme;
+        if (org) document.documentElement.dataset.org = org;
+        else delete document.documentElement.dataset.org;
       });
     </script>
     <script>

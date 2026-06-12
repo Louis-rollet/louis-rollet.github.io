@@ -1,0 +1,91 @@
+---
+/**
+ * Scroll companions on every page:
+ * - a thin accent progress bar along the top (the trail you've covered)
+ * - a back-to-top waypoint pin that appears once you're deep in the page
+ */
+---
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<button type="button" class="to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5m0 0-6 6m6-6 6 6"></path>
+  </svg>
+</button>
+
+<script>
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const bar = document.querySelector<HTMLElement>('.scroll-progress');
+    const toTop = document.querySelector<HTMLElement>('.to-top');
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+    toTop?.classList.toggle('is-shown', scrollY > 700);
+  }
+
+  addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  document.addEventListener('astro:page-load', update);
+
+  document.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('.to-top')) {
+      scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+</script>
+
+<style>
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 90;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .to-top {
+    position: fixed;
+    right: var(--space-l);
+    bottom: var(--space-l);
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2.5px solid var(--ink, var(--border));
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-sticker, var(--shadow));
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .to-top.is-shown {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .to-top:hover {
+    transform: translateY(-3px);
+  }
+</style>

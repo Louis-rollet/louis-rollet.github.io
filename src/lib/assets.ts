@@ -33,6 +33,21 @@ export interface ModelAsset {
 
 const images = manifest.images as Record<string, ImageAsset>;
 const models = manifest.models as ModelAsset[];
+const docs = ((manifest as { docs?: Record<string, { src: string }> }).docs ?? {}) as Record<
+  string,
+  { src: string }
+>;
+
+/**
+ * Look up a document by key prefix, e.g. getDoc('cv') matches
+ * "cv-louis-rollet" (drop files into assets/docs/).
+ */
+export function getDoc(prefix: string): { src: string } | undefined {
+  const exact = docs[prefix];
+  if (exact) return exact;
+  const key = Object.keys(docs).find((k) => k.startsWith(prefix));
+  return key ? docs[key] : undefined;
+}
 
 /** Look up an image by manifest key, e.g. "images/bettermap/bigmap". */
 export function getImage(key: string): ImageAsset | undefined {

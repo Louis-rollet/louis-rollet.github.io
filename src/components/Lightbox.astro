@@ -71,6 +71,13 @@
     max-width: 100vw;
     max-height: 100vh;
     overflow: visible;
+    /* center in the viewport (some browsers position dialogs top-left
+       once UA defaults are overridden) */
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
   }
 
   .lightbox::backdrop {

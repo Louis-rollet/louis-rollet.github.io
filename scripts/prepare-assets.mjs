@@ -74,10 +74,27 @@ async function ensureDirFor(file) {
   await fs.mkdir(path.dirname(file), { recursive: true });
 }
 
-const manifest = { images: {}, models: [] };
+const manifest = { images: {}, models: [], docs: {} };
 let converted = 0;
 let copied = 0;
 let skipped = 0;
+
+/** Documents (CV, papers…): assets/docs/** copied verbatim to public/docs/. */
+async function processDocs() {
+  for await (const file of walk(path.join(SRC, 'docs'))) {
+    const rel = path.relative(SRC, file);
+    const normalized = normalizeRel(rel);
+    const outFile = path.join(OUT, normalized);
+    if (!(await isFresh(file, outFile))) {
+      await ensureDirFor(outFile);
+      await fs.copyFile(file, outFile);
+      copied++;
+    } else skipped++;
+    // keyed by basename without extension: "cv-louis-rollet.pdf" → "cv-louis-rollet"
+    const key = normalized.split('/').pop().replace(/\.[^.]+$/, '');
+    manifest.docs[key] = { src: `/assets/${normalized}` };
+  }
+}
 
 /** Images + icons → public/assets/<normalized>, large rasters → webp. */
 async function processImages() {
@@ -235,6 +252,7 @@ async function processModels() {
 
 await processImages();
 await processModels();
+await processDocs();
 await ensureDirFor(MANIFEST);
 await fs.writeFile(MANIFEST, JSON.stringify(manifest, null, 2));
 

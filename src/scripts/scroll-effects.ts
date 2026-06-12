@@ -92,10 +92,13 @@ function buildTravelRoute(container: HTMLElement): void {
 
   rebuild();
 
+  // identical start/end viewport lines keep the trail tip pinned at 62% of
+  // the viewport for the whole traversal - the route never runs ahead of
+  // (or behind) the reader, however tall the timeline is
   ScrollTrigger.create({
     trigger: container,
-    start: 'top 70%',
-    end: 'bottom 80%',
+    start: 'top 62%',
+    end: 'bottom 62%',
     scrub: 0.5,
     onUpdate: (self) => apply(self.progress),
   });

@@ -7,7 +7,19 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {year} {owner.fullName} · {owner.location.base}</p>
+    <p>
+      © {year} {owner.fullName} · {owner.location.base}
+      {
+        owner.contacts.email && (
+          <>
+            {' · '}
+            <a class="mail" href={`mailto:${owner.contacts.email}`}>
+              {owner.contacts.email}
+            </a>
+          </>
+        )
+      }
+    </p>
     <ul class="social">
       {
         (owner.socialLinks ?? []).map((link) => (
@@ -54,5 +66,10 @@ const year = new Date().getFullYear();
 
   .social a:hover {
     color: var(--accent);
+  }
+
+  .mail {
+    color: var(--accent);
+    font-weight: 600;
   }
 </style>

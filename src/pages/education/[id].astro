@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
-import { getEducation, formatRange } from '@lib/portfolio';
-import { ORG_OF, ORG_LOGO } from '@lib/themes';
+import Splash from '@components/Splash.astro';
+import { getEducation, getProjectById, formatRange } from '@lib/portfolio';
+import { ORG_OF, ORG_LOGO, getProjectTheme, PROJECT_LOGO } from '@lib/themes';
+import { projectHref } from '@lib/curation';
 import { getImage } from '@lib/assets';
 
 export function getStaticPaths() {
@@ -15,16 +17,22 @@ export function getStaticPaths() {
 const { education } = Astro.props;
 const org = ORG_OF[education.id];
 const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
+
+const related = (education.relatedProjectIds ?? [])
+  .map((id) => getProjectById(id))
+  .filter((p) => p !== undefined);
 ---
 
 <BaseLayout
   title={`${education.institution} | Louis Rollet`}
   description={education.description ?? education.degreeOrProgram}
   ogType="article"
+  {org}
 >
   <article class="container org-page" data-org={org}>
     <header class="edu-hero">
       <div class="org-mark" aria-hidden="true">
+        <Splash color="var(--accent)" variant={3} opacity={0.18} rotate={20} />
         {
           orgLogo ? (
             <img
@@ -58,7 +66,7 @@ const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
             <h2>Coursework</h2>
             <ul class="chips">
               {education.courses.map((course) => (
-                <li>{course}</li>
+                <li data-scrub="rise">{course}</li>
               ))}
             </ul>
           </section>
@@ -71,7 +79,7 @@ const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
             <h2>Highlights</h2>
             <ul class="list">
               {education.highlights.map((item) => (
-                <li>{item}</li>
+                <li data-scrub="rise">{item}</li>
               ))}
             </ul>
           </section>
@@ -92,6 +100,30 @@ const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
       }
 
       <TimelinePath timeline={education.timeline} title="How it unfolded" />
+
+      {
+        related.length > 0 && (
+          <section aria-label="Related projects">
+            <h2>Projects built there</h2>
+            <div class="related">
+              {related.map((project) => {
+                const theme = getProjectTheme(project.slug);
+                const logoKey = PROJECT_LOGO[project.slug];
+                const logo = logoKey ? getImage(logoKey) : undefined;
+                return (
+                  <a class="related-card" data-theme={theme.id} href={projectHref(project.slug)}>
+                    {logo && <img src={logo.src} alt="" width="36" height="36" loading="lazy" />}
+                    <span>
+                      <span class="related-title">{project.title}</span>
+                      <span class="related-desc">{project.subtitle ?? project.category}</span>
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )
+      }
 
       <a class="back" href="/education/">← All education</a>
     </div>
@@ -114,6 +146,7 @@ const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
     width: 88px;
     height: 64px;
     flex-shrink: 0;
+    position: relative;
   }
 
   .org-mark img {
@@ -206,6 +239,52 @@ const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
 
   .list li::marker {
     color: var(--accent);
+  }
+
+  .related {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-m);
+  }
+
+  /* each related card previews its project's theme */
+  .related-card {
+    display: flex;
+    gap: var(--space-s);
+    align-items: center;
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    color: var(--text);
+    border: 2px solid var(--ink, var(--border));
+    border-radius: 18px 14px 20px 12px / 14px 18px 12px 16px;
+    padding: var(--space-m);
+    text-decoration: none;
+    box-shadow: 4px 4px 0 rgb(32 36 58 / 0.12);
+    transition: transform 0.15s ease;
+  }
+
+  .related-card:hover {
+    transform: translate(-1px, -3px);
+  }
+
+  .related-card img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .related-title {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .related-desc {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--text-muted);
   }
 
   .back {

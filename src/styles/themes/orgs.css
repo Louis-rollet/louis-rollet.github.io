@@ -1,18 +1,27 @@
-/* Company / school accents.
-   [data-org]            — accent variables for badges and milestone cards
-   .org-page[data-org]   — full-page palette for experience/education pages:
-                           the org color takes over --accent so timelines,
-                           chips and headings inherit the company identity. */
+/* Company / school identities, grounded in their actual logos.
+ *
+ * Three layers:
+ *   [data-org]            accent variables for badges, chips and milestones
+ *   .org-page[data-org]   accent takeover inside a card/section
+ *   html[data-org='x']    full-page identity for experience/education pages:
+ *                         background, text, accents and motif all switch, so
+ *                         timelines, travelers and cards inherit the company
+ *                         look everywhere.
+ */
+
+/* ---------- accent variables (badges, milestone cards, index cards) ----- */
 
 [data-org='epitech'] {
-  --org-accent: #1378be;
-  --org-accent-soft: #3f5b68;
+  /* curly-brace logo blue */
+  --org-accent: #0090d4;
+  --org-accent-soft: #1378be;
   --org-on-accent: #ffffff;
 }
 
 [data-org='tsinghua'] {
-  --org-accent: #82318e;
-  --org-accent-soft: #b07cb9;
+  /* university seal purple */
+  --org-accent: #a21a8d;
+  --org-accent-soft: #6d28d9;
   --org-on-accent: #ffffff;
 }
 
@@ -23,21 +32,24 @@
 }
 
 [data-org='geomatys'] {
-  --org-accent: #0e7490;
-  --org-accent-soft: #67b6c7;
+  /* hexagon logo: teal + green (+ red corner) */
+  --org-accent: #1d8a99;
+  --org-accent-soft: #46a566;
   --org-on-accent: #ffffff;
 }
 
 [data-org='coxidev'] {
-  --org-accent: #0078d4;
-  --org-accent-soft: #69b1e8;
+  /* flame logo orange-red, Microsoft ecosystem blue */
+  --org-accent: #d83b01;
+  --org-accent-soft: #0078d4;
   --org-on-accent: #ffffff;
 }
 
 [data-org='klesia'] {
-  --org-accent: #1d3461;
-  --org-accent-soft: #e11d48;
-  --org-on-accent: #ffffff;
+  /* KLESIA taupe wordmark + orange swoosh */
+  --org-accent: #f59c00;
+  --org-accent-soft: #564b4b;
+  --org-on-accent: #2c2424;
 }
 
 [data-org='lycee'] {
@@ -52,9 +64,149 @@
   --org-on-accent: #ffffff;
 }
 
-/* full-page takeover for detail pages */
+/* accent takeover inside a card or article */
 .org-page[data-org] {
   --accent: var(--org-accent);
   --accent-2: var(--org-accent-soft);
   --on-accent: var(--org-on-accent);
+}
+
+/* ---------- full-page identities ---------------------------------------- */
+
+/* EPITECH: clean dev-school blue, code-editor freshness */
+html[data-org='epitech'],
+.org-card[data-org='epitech'] {
+  --bg: #f0f7fc;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffe6;
+  --text: #0f2a3c;
+  --text-muted: #4a6678;
+  --ink: #0f2a3c;
+  --accent: #0090d4;
+  --accent-2: #1378be;
+  --on-accent: #ffffff;
+  --border: #c3dcec;
+  --shadow-color: rgb(15 42 60 / 0.15);
+  --motif-bg: none;
+  color-scheme: light;
+}
+
+/* Tsinghua: academic purple, soft paper */
+html[data-org='tsinghua'],
+.org-card[data-org='tsinghua'] {
+  --bg: #f8f2fa;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffe6;
+  --text: #321f38;
+  --text-muted: #6e5a76;
+  --ink: #321f38;
+  --accent: #a21a8d;
+  --accent-2: #6d28d9;
+  --on-accent: #ffffff;
+  --border: #e2cde7;
+  --shadow-color: rgb(50 31 56 / 0.15);
+  --motif-bg: radial-gradient(ellipse at 85% -5%, rgb(162 26 141 / 0.08), transparent 50%);
+  color-scheme: light;
+}
+
+/* Ninesliced: ninesliced.com palette with the calm color as the canvas —
+   cream page, orange reserved for the hero band and accents, so routes,
+   pins and footer keep their contrast */
+html[data-org='ninesliced'],
+.org-card[data-org='ninesliced'] {
+  --bg: #faf0d8;
+  --bg-raised: #fffaf0;
+  --bg-overlay: #faf0d8e6;
+  --text: #33303c;
+  --text-muted: #7a6a52;
+  --ink: #33303c;
+  --accent: #ee7c3d;
+  --accent-2: #e8b13f;
+  --on-accent: #fff7e6;
+  --border: #e8d5ac;
+  --shadow-color: rgb(51 48 60 / 0.22);
+  --motif-bg: radial-gradient(ellipse at 88% -5%, rgb(238 124 61 / 0.12), transparent 45%);
+  --font-display: 'Baloo 2 Variable', 'Baloo 2', 'Space Grotesk', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* Geomatys: cartography — sea-chart teal with a coordinate grid */
+html[data-org='geomatys'],
+.org-card[data-org='geomatys'] {
+  --bg: #edf5f3;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffe6;
+  --text: #11343b;
+  --text-muted: #4a6b6a;
+  --ink: #11343b;
+  --accent: #1d8a99;
+  --accent-2: #46a566;
+  --on-accent: #ffffff;
+  --border: #c4ddd8;
+  --shadow-color: rgb(17 52 59 / 0.15);
+  --motif-bg: linear-gradient(rgb(29 138 153 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(29 138 153 / 0.06) 1px, transparent 1px);
+  color-scheme: light;
+}
+
+html[data-org='geomatys'] body {
+  background-size: 44px 44px;
+}
+
+.org-card[data-org='geomatys'] {
+  background-size: 28px 28px;
+}
+
+/* Coxidev: Microsoft-ecosystem fluent light, flame orange + MS blue */
+html[data-org='coxidev'],
+.org-card[data-org='coxidev'] {
+  --bg: #f5f6f8;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffe6;
+  --text: #201f1e;
+  --text-muted: #605e5c;
+  --ink: #201f1e;
+  --accent: #d83b01;
+  --accent-2: #0078d4;
+  --on-accent: #ffffff;
+  --border: #d2d0ce;
+  --shadow-color: rgb(32 31 30 / 0.14);
+  --motif-bg: none;
+  color-scheme: light;
+}
+
+/* Klesia: institutional insurance — warm paper, taupe ink, orange swoosh */
+html[data-org='klesia'],
+.org-card[data-org='klesia'] {
+  --bg: #f8f5f1;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffe6;
+  --text: #564b4b;
+  --text-muted: #8a7d7a;
+  --ink: #564b4b;
+  --accent: #f59c00;
+  --accent-2: #564b4b;
+  --on-accent: #2c2424;
+  --border: #e3dad1;
+  --shadow-color: rgb(86 75 75 / 0.16);
+  --motif-bg: radial-gradient(ellipse at 90% -10%, rgb(245 156 0 / 0.1), transparent 45%);
+  color-scheme: light;
+}
+
+/* Lycée: simple slate */
+html[data-org='lycee'],
+.org-card[data-org='lycee'] {
+  --bg: #f3f5f8;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffe6;
+  --text: #28343f;
+  --text-muted: #5c6b79;
+  --ink: #28343f;
+  --accent: #5b7c99;
+  --accent-2: #9db4c7;
+  --on-accent: #ffffff;
+  --border: #d4dde6;
+  --shadow-color: rgb(40 52 63 / 0.14);
+  --motif-bg: none;
+  color-scheme: light;
 }
