@@ -6,9 +6,9 @@ typography and motifs derived from its actual logo).
 
 Built with **Astro 6 + React islands**. Highlights:
 
-- **Custom Hytale model loader**: `.blockymodel` / `.blockyanim` files are
-  parsed directly into three.js geometry and animation — the Unstable Rifts
-  bosses on the site are the actual in-game models.
+- **Hytale model viewer**: `.glb` exports are preferred for geometry and
+  embedded idle animation, with `.gltf`/`.blockymodel` fallback for static
+  models.
 - **SVG treasure-route journey**: the homepage path draws itself on scroll
   (GSAP ScrollTrigger), with waypoint pins and themed teaser cards that morph
   into project pages via view transitions.

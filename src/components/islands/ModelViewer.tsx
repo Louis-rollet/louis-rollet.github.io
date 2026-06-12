@@ -1,59 +1,62 @@
 /**
- * React island around the blocky viewer. three.js is dynamically imported on
+ * React island around the three.js model viewer. three.js is dynamically imported on
  * mount, and the island itself only hydrates when scrolled near
  * (client:visible) — other pages never pay for it.
  */
 import { useEffect, useRef, useState } from 'react';
-import type { BlockyViewer } from './blocky/viewer';
+import type { ModelViewerHandle } from './blocky/viewer';
+
+const EMPTY_VARIANTS: { name: string; src: string }[] = [];
 
 export interface ModelViewerProps {
   modelSrc: string;
   textureSrc: string | null;
-  animations?: { name: string; src: string }[];
   /** Alternate texture skins, e.g. elemental weapon variants. */
   variants?: { name: string; src: string }[];
   label: string;
   height?: number;
-  /** Show animation clip picker (dev harness / showcase pages). */
+  /** Show variant skin picker. */
   showControls?: boolean;
 }
 
 export default function ModelViewer({
   modelSrc,
   textureSrc,
-  animations = [],
-  variants = [],
+  variants = EMPTY_VARIANTS,
   label,
   height = 380,
   showControls = false,
 }: ModelViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const viewerRef = useRef<BlockyViewer | null>(null);
-  const [clips, setClips] = useState<string[]>([]);
-  const [activeClip, setActiveClip] = useState<string>('');
-  const [activeVariant, setActiveVariant] = useState<string>(variants[0]?.name ?? '');
+  const viewerRef = useRef<ModelViewerHandle | null>(null);
+  const [activeVariant, setActiveVariant] = useState<string>(
+    variants.find((variant) => variant.src === textureSrc)?.name ?? ''
+  );
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
+
+  useEffect(() => {
+    setActiveVariant(variants.find((variant) => variant.src === textureSrc)?.name ?? '');
+  }, [modelSrc, textureSrc, variants]);
 
   useEffect(() => {
     let cancelled = false;
     const host = hostRef.current;
     if (!host) return;
 
+    setState('loading');
+
     (async () => {
       try {
-        const { createBlockyViewer } = await import('./blocky/viewer');
-        const viewer = await createBlockyViewer(host, {
+        const { createModelViewer } = await import('./blocky/viewer');
+        const viewer = await createModelViewer(host, {
           modelSrc,
           textureSrc,
-          animations,
         });
         if (cancelled) {
           viewer.dispose();
           return;
         }
         viewerRef.current = viewer;
-        setClips(viewer.clips);
-        setActiveClip(viewer.clips.includes('idle') ? 'idle' : (viewer.clips[0] ?? ''));
         setState('ready');
       } catch (error) {
         console.error('[ModelViewer]', label, error);
@@ -102,26 +105,11 @@ export default function ModelViewer({
         )}
       </div>
 
-      {state === 'ready' && showControls && (clips.length > 1 || variants.length > 1) && (
+      {state === 'ready' && showControls && variants.length > 1 && (
         <div
           className="mv-controls"
           style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', paddingTop: '0.6rem' }}
         >
-          {clips.map((clip) => (
-            <button
-              key={clip}
-              type="button"
-              className="mv-chip"
-              data-active={clip === activeClip}
-              onClick={() => {
-                viewerRef.current?.setClip(clip);
-                viewerRef.current?.setPlaying(true);
-                setActiveClip(clip);
-              }}
-            >
-              {clip}
-            </button>
-          ))}
           {variants.map((variant) => (
             <button
               key={variant.name}

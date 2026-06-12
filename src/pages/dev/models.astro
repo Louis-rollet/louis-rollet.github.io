@@ -1,8 +1,7 @@
 ---
 /**
- * QA harness: every blocky model from the manifest, with clip + skin
- * switchers. Not linked from anywhere and noindexed - used to verify the
- * custom Hytale loader against the whole bestiary.
+ * QA harness: every 3D model from the manifest. Not linked from anywhere and
+ * noindexed - used to verify the browser model viewer against the whole bestiary.
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ModelViewer from '@components/islands/ModelViewer.tsx';
@@ -16,8 +15,8 @@ const models = getAllModels();
     <meta name="robots" content="noindex" />
   </Fragment>
   <div class="container">
-    <h1>Blocky model harness</h1>
-    <p class="hint">{models.length} models from the manifest. Drag to rotate. Buttons switch clips/skins.</p>
+    <h1>3D model harness</h1>
+    <p class="hint">{models.length} models from the manifest. Drag to rotate. Buttons switch skins.</p>
     <div class="grid">
       {
         models.map((model) => (
@@ -29,7 +28,6 @@ const models = getAllModels();
               client:visible
               modelSrc={model.model}
               textureSrc={model.texture}
-              animations={model.animations}
               variants={
                 model.textures.length > 1
                   ? model.textures.map((src) => ({

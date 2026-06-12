@@ -16,19 +16,14 @@ export interface ImageAsset {
   pixelArt?: boolean;
 }
 
-export interface ModelAnimation {
-  name: string;
-  src: string;
-}
-
 export interface ModelAsset {
   id: string;
   name: string;
   category: string;
   model: string;
+  format?: 'gltf' | 'glb' | 'blockymodel';
   texture: string | null;
   textures: string[];
-  animations: ModelAnimation[];
 }
 
 const images = manifest.images as Record<string, ImageAsset>;

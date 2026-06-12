@@ -3,9 +3,9 @@
  *
  * - Normalizes messy names ("Unstable Rifts/wiki/Boss health.png" → "unstable-rifts/wiki/boss-health.webp")
  * - Converts large raster images to WebP via sharp (small PNGs are kept as-is: pixel art stays crisp)
- * - Copies Hytale .blockymodel/.blockyanim models + textures verbatim
+ * - Copies Hytale .glb/.gltf/.blockymodel models + textures verbatim
  * - Emits src/lib/assets-manifest.json: an index of every image (with dimensions) and every
- *   3D model entity (model + texture + animation clips) for build-time lookups.
+ *   3D model entity (model + texture) for build-time lookups.
  *
  * Incremental: outputs are skipped when newer than their source. Delete public/assets to force.
  */
@@ -172,23 +172,37 @@ async function processImages() {
 }
 
 /**
- * Models: each .blockymodel becomes a manifest entity.
+ * Models: each .blockymodel or standalone .glb/.gltf becomes a manifest entity.
+ * When a matching .glb or .gltf sibling exists for a .blockymodel, the manifest
+ * points the viewer at that instead.
  * Entity dir = the folder holding the Model/ + Animations/ pair (or the model's own folder).
  * Textures = PNGs in the model's folder and subfolders (variant skins).
  */
 async function processModels() {
   const modelsRoot = path.join(SRC, 'models');
   const blockyModels = [];
+  const exportedModels = [];
   const allFiles = [];
   for await (const file of walk(modelsRoot)) {
     allFiles.push(file);
     if (file.toLowerCase().endsWith('.blockymodel')) blockyModels.push(file);
+    if (/\.(gltf|glb)$/i.test(file)) exportedModels.push(file);
   }
 
   // Copy every model-related file verbatim under normalized names.
+  const modelFileExts = new Set([
+    '.blockymodel',
+    '.gltf',
+    '.glb',
+    '.bin',
+    '.png',
+    '.jpg',
+    '.jpeg',
+    '.webp',
+  ]);
   for (const file of allFiles) {
     const ext = path.extname(file).toLowerCase();
-    if (!['.blockymodel', '.blockyanim', '.png'].includes(ext)) continue;
+    if (!modelFileExts.has(ext)) continue;
     const rel = path.relative(SRC, file);
     const outFile = path.join(OUT, normalizeRel(rel));
     if (await isFresh(file, outFile)) {
@@ -201,6 +215,23 @@ async function processModels() {
   }
 
   const webPath = (file) => `/assets/${normalizeRel(path.relative(SRC, file))}`;
+  const indexedExports = new Set();
+  const usedModelIds = new Set();
+  const baseExportCounts = exportedModels.reduce((counts, file) => {
+    const baseId = kebab(path.basename(file, path.extname(file)));
+    counts.set(baseId, (counts.get(baseId) ?? 0) + 1);
+    return counts;
+  }, new Map());
+  const uniqueModelId = (preferred) => {
+    let id = preferred;
+    let suffix = 2;
+    while (usedModelIds.has(id)) {
+      id = `${preferred}-${suffix}`;
+      suffix++;
+    }
+    usedModelIds.add(id);
+    return id;
+  };
 
   for (const modelFile of blockyModels) {
     const modelDir = path.dirname(modelFile);
@@ -213,12 +244,19 @@ async function processModels() {
     const textures = allFiles.filter(
       (f) => f.toLowerCase().endsWith('.png') && inDir(f, modelDir)
     );
-    const animations = allFiles.filter(
-      (f) => f.toLowerCase().endsWith('.blockyanim') && inDir(f, entityDir)
-    );
-
     const base = path.basename(modelFile, path.extname(modelFile));
     const id = kebab(base);
+    const modelExport = ['.glb', '.gltf']
+      .map((ext) =>
+        exportedModels.find(
+          (candidate) =>
+            path.dirname(candidate) === modelDir &&
+            path.extname(candidate).toLowerCase() === ext &&
+            kebab(path.basename(candidate, path.extname(candidate))) === id
+        )
+      )
+      .find(Boolean);
+    if (modelExport) indexedExports.add(modelExport);
     // Prefer the texture whose name is closest to the model's name.
     const scored = textures
       .map((t) => {
@@ -231,19 +269,40 @@ async function processModels() {
       })
       .sort((a, b) => b.score - a.score);
 
+    const modelId = uniqueModelId(id);
     manifest.models.push({
-      id,
+      id: modelId,
       name: base.replace(/[_-]+/g, ' ').trim(),
       category: normalizeRel(path.relative(modelsRoot, entityDir)).split('/')[0] ?? '',
-      model: webPath(modelFile),
-      texture: scored[0] ? webPath(scored[0].t) : null,
+      model: webPath(modelExport ?? modelFile),
+      format: modelExport ? path.extname(modelExport).slice(1).toLowerCase() : 'blockymodel',
+      texture: modelExport ? null : scored[0] ? webPath(scored[0].t) : null,
       textures: textures.map(webPath),
-      animations: animations
-        .map((a) => ({
-          name: kebab(path.basename(a, path.extname(a))),
-          src: webPath(a),
-        }))
-        .sort((a, b) => a.name.localeCompare(b.name)),
+    });
+  }
+
+  for (const modelFile of exportedModels.filter((file) => !indexedExports.has(file))) {
+    const modelDir = path.dirname(modelFile);
+    const dirBase = path.basename(modelDir).toLowerCase();
+    const entityDir = ['model', 'models'].includes(dirBase)
+      ? path.dirname(modelDir)
+      : modelDir;
+    const base = path.basename(modelFile, path.extname(modelFile));
+    const baseId = kebab(base);
+    const parentId = kebab(path.basename(modelDir));
+    const needsPathPrefix = baseExportCounts.get(baseId) > 1 || usedModelIds.has(baseId);
+    const id = uniqueModelId(needsPathPrefix ? `${parentId}-${baseId}` : baseId);
+    const namePrefix = needsPathPrefix ? path.basename(modelDir).replace(/[_-]+/g, ' ').trim() : '';
+    const baseName = base.replace(/[_-]+/g, ' ').trim();
+
+    manifest.models.push({
+      id,
+      name: [namePrefix, baseName].filter(Boolean).join(' '),
+      category: normalizeRel(path.relative(modelsRoot, entityDir)).split('/')[0] ?? '',
+      model: webPath(modelFile),
+      format: path.extname(modelFile).slice(1).toLowerCase(),
+      texture: null,
+      textures: [],
     });
   }
 

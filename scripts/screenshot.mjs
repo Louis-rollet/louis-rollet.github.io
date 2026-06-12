@@ -23,8 +23,9 @@ const MIME = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.gltf': 'model/gltf+json',
+  '.glb': 'model/gltf-binary',
   '.blockymodel': 'application/json',
-  '.blockyanim': 'application/json',
 };
 
 const server = createServer(async (req, res) => {

@@ -1,21 +1,19 @@
 /**
- * Hytale .blockymodel / .blockyanim viewer for three.js.
+ * Hytale model viewer for three.js.
  *
- * The formats are plain JSON (Blockbench Hytale plugin output):
+ * The legacy .blockymodel format is plain JSON (Blockbench Hytale plugin output):
  * - .blockymodel: a node tree; each node has position (relative to parent),
  *   orientation (quaternion) and optionally a box shape: settings.size
  *   (model units, zero/missing axis → flat plane), offset (box center
  *   relative to the node pivot), stretch (per-axis scale) and a
  *   textureLayout mapping each rendered face to a texel rect (1 model unit
  *   = 1 texel; faces missing from the layout are not rendered).
- * - .blockyanim: per-node keyframe tracks; position keys are deltas added
- *   to the rest pose, orientation keys are delta quaternions applied on top
- *   of the rest orientation. Times are in frames at 60 fps.
  *
- * Models are rendered unlit-ish (Lambert + strong hemisphere) with
- * NearestFilter to keep the voxel/pixel aesthetic crisp.
+ * Prefer .glb/.gltf exports when present; .blockymodel remains as a fallback
+ * for older static assets. Only embedded idle animation clips are played.
  */
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 /* ------------------------------------------------------------------ */
 /* Format types                                                        */
@@ -63,24 +61,6 @@ interface BlockyModel {
   nodes: BlockyNode[];
   format?: string;
 }
-
-interface AnimKey {
-  time: number;
-  delta: { x: number; y: number; z: number; w?: number };
-  interpolationType?: string;
-}
-
-interface BlockyAnim {
-  formatVersion?: number;
-  duration: number;
-  holdLastKeyframe?: boolean;
-  nodeAnimations: Record<
-    string,
-    { position?: AnimKey[]; orientation?: AnimKey[]; [key: string]: unknown }
-  >;
-}
-
-const FPS = 60;
 
 /* ------------------------------------------------------------------ */
 /* Geometry building                                                   */
@@ -251,12 +231,16 @@ function buildShapeGeometry(
 interface RestPose {
   position: THREE.Vector3;
   quaternion: THREE.Quaternion;
+  scale: THREE.Vector3;
 }
 
 export interface LoadedModel {
-  root: THREE.Group;
+  root: THREE.Object3D;
   nodesByName: Map<string, THREE.Object3D>;
   restPose: Map<THREE.Object3D, RestPose>;
+  materials: Set<THREE.Material>;
+  textureFlipY: boolean;
+  idleClip: LoadedClip | null;
 }
 
 function buildNode(
@@ -290,6 +274,7 @@ function buildNode(
   out.restPose.set(group, {
     position: group.position.clone(),
     quaternion: group.quaternion.clone(),
+    scale: group.scale.clone(),
   });
 
   for (const child of node.children ?? []) {
@@ -298,25 +283,67 @@ function buildNode(
   return group;
 }
 
-async function loadTexture(url: string): Promise<THREE.Texture> {
-  const texture = await new THREE.TextureLoader().loadAsync(url);
+function isMesh(object: THREE.Object3D): object is THREE.Mesh {
+  return (object as THREE.Mesh).isMesh === true;
+}
+
+function eachMaterial(object: THREE.Object3D, fn: (material: THREE.Material) => void): void {
+  if (!isMesh(object)) return;
+  const materials = Array.isArray(object.material) ? object.material : [object.material];
+  for (const material of materials) fn(material);
+}
+
+function configureTexture(texture: THREE.Texture): void {
   texture.magFilter = THREE.NearestFilter;
   texture.minFilter = THREE.NearestFilter;
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.generateMipmaps = false;
+}
+
+function configureMaterial(material: THREE.Material): void {
+  material.alphaTest = Math.max(material.alphaTest ?? 0, 0.5);
+  material.side = THREE.DoubleSide;
+  const textured = material as THREE.Material & { map?: THREE.Texture | null };
+  if (textured.map) configureTexture(textured.map);
+}
+
+async function loadTexture(url: string, flipY = true): Promise<THREE.Texture> {
+  const texture = await new THREE.TextureLoader().loadAsync(url);
+  texture.flipY = flipY;
+  configureTexture(texture);
   return texture;
+}
+
+async function applyTexture(loaded: LoadedModel, url: string): Promise<void> {
+  const texture = await loadTexture(url, loaded.textureFlipY);
+  const previous = new Set<THREE.Texture>();
+
+  if (loaded.materials.size === 0) {
+    texture.dispose();
+    return;
+  }
+
+  for (const material of loaded.materials) {
+    const textured = material as THREE.Material & { map?: THREE.Texture | null };
+    if (textured.map && textured.map !== texture) previous.add(textured.map);
+    textured.map = texture;
+    configureMaterial(material);
+    material.needsUpdate = true;
+  }
+
+  for (const old of previous) old.dispose();
 }
 
 export async function loadBlockyModel(
   modelUrl: string,
   textureUrl: string | null
-): Promise<LoadedModel & { material: THREE.MeshLambertMaterial }> {
+): Promise<LoadedModel> {
   const [model, texture] = await Promise.all([
     fetch(modelUrl).then((r) => {
       if (!r.ok) throw new Error(`model fetch failed: ${r.status}`);
       return r.json() as Promise<BlockyModel>;
     }),
-    textureUrl ? loadTexture(textureUrl) : Promise.resolve(null),
+    textureUrl ? loadTexture(textureUrl, true) : Promise.resolve(null),
   ]);
 
   const image = texture?.image as { width?: number; height?: number } | undefined;
@@ -334,13 +361,51 @@ export async function loadBlockyModel(
     root: new THREE.Group(),
     nodesByName: new Map(),
     restPose: new Map(),
+    materials: new Set([material]),
+    textureFlipY: true,
+    idleClip: null,
   };
 
   for (const node of model.nodes) {
     loaded.root.add(buildNode(node, material, texWidth, texHeight, loaded));
   }
 
-  return { ...loaded, material };
+  return loaded;
+}
+
+export async function loadGltfModel(
+  modelUrl: string,
+  textureUrl: string | null
+): Promise<LoadedModel> {
+  const gltf = await new GLTFLoader().loadAsync(modelUrl);
+  const loaded: LoadedModel = {
+    root: gltf.scene,
+    nodesByName: new Map(),
+    restPose: new Map(),
+    materials: new Set(),
+    textureFlipY: false,
+    idleClip: null,
+  };
+
+  loaded.root.traverse((object) => {
+    if (object.name && !loaded.nodesByName.has(object.name)) {
+      loaded.nodesByName.set(object.name, object);
+    }
+    loaded.restPose.set(object, {
+      position: object.position.clone(),
+      quaternion: object.quaternion.clone(),
+      scale: object.scale.clone(),
+    });
+    eachMaterial(object, (material) => {
+      configureMaterial(material);
+      loaded.materials.add(material);
+    });
+  });
+
+  if (textureUrl) await applyTexture(loaded, textureUrl);
+  loaded.idleClip = loadGltfIdleClip(loaded.root, gltf.animations);
+
+  return loaded;
 }
 
 /* ------------------------------------------------------------------ */
@@ -351,106 +416,92 @@ export interface LoadedClip {
   name: string;
   duration: number; // seconds
   apply: (model: LoadedModel, timeSeconds: number) => void;
+  dispose?: () => void;
 }
 
-function sampleKeys(
-  keys: AnimKey[],
-  frame: number,
-  duration: number,
-  hold: boolean
-): { a: AnimKey; b: AnimKey; t: number } | null {
-  if (keys.length === 0) return null;
-  const wrapped = hold ? Math.min(frame, duration) : frame % Math.max(duration, 1);
-  let prev = keys[0]!;
-  let next = keys[keys.length - 1]!;
-  for (let i = 0; i < keys.length; i++) {
-    if (keys[i]!.time <= wrapped) prev = keys[i]!;
-    if (keys[i]!.time >= wrapped) {
-      next = keys[i]!;
-      break;
-    }
-  }
-  const span = next.time - prev.time;
-  let t = span > 0 ? (wrapped - prev.time) / span : 0;
-  if (prev.interpolationType === 'smooth') t = t * t * (3 - 2 * t); // smoothstep
-  return { a: prev, b: next, t };
+function normalizeClipName(name: string, suffix = ''): string {
+  return `${name.replace(/[_\s]+/g, '-').toLowerCase()}${suffix}`;
 }
 
-export async function loadBlockyAnim(url: string, name: string): Promise<LoadedClip> {
-  const anim = (await fetch(url).then((r) => {
-    if (!r.ok) throw new Error(`anim fetch failed: ${r.status}`);
-    return r.json();
-  })) as BlockyAnim;
+function loadGltfIdleClip(
+  root: THREE.Object3D,
+  clips: THREE.AnimationClip[]
+): LoadedClip | null {
+  const clip = clips.find((candidate) => /idle/i.test(candidate.name));
+  if (!clip) return null;
 
-  const durationSeconds = Math.max(anim.duration, 1) / FPS;
-  const hold = anim.holdLastKeyframe ?? false;
+  const mixer = new THREE.AnimationMixer(root);
+  const action = mixer.clipAction(clip);
+  action.enabled = true;
+  action.setLoop(THREE.LoopRepeat, Infinity);
+  action.play();
 
-  const qa = new THREE.Quaternion();
-  const qb = new THREE.Quaternion();
-  const qd = new THREE.Quaternion();
-
-  const apply = (model: LoadedModel, timeSeconds: number) => {
-    const frame = (timeSeconds * FPS) % Math.max(anim.duration, 1);
-    for (const [nodeName, tracks] of Object.entries(anim.nodeAnimations)) {
-      const node = model.nodesByName.get(nodeName);
-      if (!node) continue;
-      const rest = model.restPose.get(node);
-      if (!rest) continue;
-
-      const pos = sampleKeys(tracks.position ?? [], frame, anim.duration, hold);
-      if (pos) {
-        const dx = pos.a.delta.x + (pos.b.delta.x - pos.a.delta.x) * pos.t;
-        const dy = pos.a.delta.y + (pos.b.delta.y - pos.a.delta.y) * pos.t;
-        const dz = pos.a.delta.z + (pos.b.delta.z - pos.a.delta.z) * pos.t;
-        node.position.set(rest.position.x + dx, rest.position.y + dy, rest.position.z + dz);
-      }
-
-      const rot = sampleKeys(tracks.orientation ?? [], frame, anim.duration, hold);
-      if (rot) {
-        qa.set(rot.a.delta.x, rot.a.delta.y, rot.a.delta.z, rot.a.delta.w ?? 1);
-        qb.set(rot.b.delta.x, rot.b.delta.y, rot.b.delta.z, rot.b.delta.w ?? 1);
-        qd.slerpQuaternions(qa, qb, rot.t);
-        node.quaternion.copy(rest.quaternion).multiply(qd);
-      }
-    }
+  return {
+    name: normalizeClipName(clip.name || 'idle'),
+    duration: Math.max(clip.duration, 0.001),
+    apply(_model: LoadedModel, timeSeconds: number) {
+      mixer.setTime(timeSeconds % Math.max(clip.duration, 0.001));
+    },
+    dispose() {
+      mixer.stopAllAction();
+      mixer.uncacheRoot(root);
+    },
   };
-
-  return { name, duration: durationSeconds, apply };
-}
-
-export function resetPose(model: LoadedModel): void {
-  for (const [node, rest] of model.restPose) {
-    node.position.copy(rest.position);
-    node.quaternion.copy(rest.quaternion);
-  }
 }
 
 /* ------------------------------------------------------------------ */
 /* Viewer                                                              */
 /* ------------------------------------------------------------------ */
 
+function isGltfUrl(url: string): boolean {
+  return /\.(gltf|glb)(?:$|[?#])/i.test(url);
+}
+
+async function loadModel(options: ViewerOptions): Promise<LoadedModel> {
+  return isGltfUrl(options.modelSrc)
+    ? loadGltfModel(options.modelSrc, options.textureSrc)
+    : loadBlockyModel(options.modelSrc, options.textureSrc);
+}
+
+function disposeLoadedModel(loaded: LoadedModel): void {
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+
+  loaded.root.traverse((object) => {
+    if (!isMesh(object)) return;
+    geometries.add(object.geometry);
+    eachMaterial(object, (material) => {
+      materials.add(material);
+      const textured = material as THREE.Material & { map?: THREE.Texture | null };
+      if (textured.map) textures.add(textured.map);
+    });
+  });
+
+  for (const geometry of geometries) geometry.dispose();
+  for (const texture of textures) texture.dispose();
+  for (const material of materials) material.dispose();
+}
+
 export interface ViewerOptions {
   modelSrc: string;
   textureSrc: string | null;
-  animations?: { name: string; src: string }[];
   /** Spin slowly when idle (disabled for reduced motion). */
   idleSpin?: boolean;
 }
 
-export interface BlockyViewer {
-  clips: string[];
-  setClip(name: string | null): void;
-  /** Drive the current clip externally (0..1), e.g. from a ScrollTrigger. */
-  setProgress(progress: number): void;
+export interface ModelViewerHandle {
   setPlaying(playing: boolean): void;
   setTexture(url: string): Promise<void>;
   dispose(): void;
 }
 
-export async function createBlockyViewer(
+export type BlockyViewer = ModelViewerHandle;
+
+export async function createModelViewer(
   container: HTMLElement,
   options: ViewerOptions
-): Promise<BlockyViewer> {
+): Promise<ModelViewerHandle> {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
@@ -468,7 +519,7 @@ export async function createBlockyViewer(
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 5000);
 
-  const loaded = await loadBlockyModel(options.modelSrc, options.textureSrc);
+  const loaded = await loadModel(options);
   const pivot = new THREE.Group();
   pivot.add(loaded.root);
   scene.add(pivot);
@@ -479,25 +530,16 @@ export async function createBlockyViewer(
     const center = box.getCenter(new THREE.Vector3());
     const sphere = box.getBoundingSphere(new THREE.Sphere());
     loaded.root.position.sub(center);
+    const rootRest = loaded.restPose.get(loaded.root);
+    if (rootRest) rootRest.position.copy(loaded.root.position);
     const dist = (sphere.radius / Math.tan((camera.fov * Math.PI) / 360)) * 1.15;
     camera.position.set(dist * 0.55, dist * 0.4, dist * 0.85);
     camera.lookAt(0, 0, 0);
   };
   frame();
 
-  // animations
-  const clipList: LoadedClip[] = [];
-  for (const anim of options.animations ?? []) {
-    try {
-      clipList.push(await loadBlockyAnim(anim.src, anim.name));
-    } catch {
-      // missing/corrupt animation: skip silently, model still shows
-    }
-  }
-
-  let activeClip: LoadedClip | null =
-    clipList.find((c) => c.name === 'idle') ?? clipList[0] ?? null;
-  let playing = !reducedMotion && activeClip !== null;
+  const idleClip = loaded.idleClip;
+  let playing = !reducedMotion && idleClip !== null;
   let clipTime = 0;
   let needsRender = true;
   let disposed = false;
@@ -551,9 +593,9 @@ export async function createBlockyViewer(
     lastTime = now;
     if (!visible) return;
 
-    if (playing && activeClip) {
+    if (playing && idleClip) {
       clipTime += dt;
-      activeClip.apply(loaded, clipTime);
+      idleClip.apply(loaded, clipTime);
       needsRender = true;
     }
     if (spin && !dragging) {
@@ -565,41 +607,15 @@ export async function createBlockyViewer(
       needsRender = false;
     }
   };
-  if (activeClip) activeClip.apply(loaded, 0);
+  if (idleClip) idleClip.apply(loaded, 0);
   tick();
 
   return {
-    clips: clipList.map((c) => c.name),
-    setClip(name) {
-      activeClip = name ? (clipList.find((c) => c.name === name) ?? null) : null;
-      clipTime = 0;
-      resetPose(loaded);
-      if (activeClip) activeClip.apply(loaded, 0);
-      needsRender = true;
-    },
-    setProgress(progress) {
-      if (!activeClip) return;
-      playing = false;
-      clipTime = progress * activeClip.duration;
-      activeClip.apply(loaded, clipTime);
-      needsRender = true;
-    },
     setPlaying(value) {
-      playing = value && activeClip !== null;
+      playing = value && idleClip !== null;
     },
     async setTexture(url) {
-      const texture = await loadTexture(url);
-      const material = (loaded as unknown as { material?: THREE.MeshLambertMaterial }).material;
-      // material reference also lives on every mesh — update via traversal
-      loaded.root.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
-          const mat = obj.material as THREE.MeshLambertMaterial;
-          mat.map?.dispose();
-          mat.map = texture;
-          mat.needsUpdate = true;
-        }
-      });
-      void material;
+      await applyTexture(loaded, url);
       needsRender = true;
     },
     dispose() {
@@ -608,14 +624,10 @@ export async function createBlockyViewer(
       io.disconnect();
       renderer.dispose();
       renderer.domElement.remove();
-      loaded.root.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
-          obj.geometry.dispose();
-          const mat = obj.material as THREE.MeshLambertMaterial;
-          mat.map?.dispose();
-          mat.dispose();
-        }
-      });
+      idleClip?.dispose?.();
+      disposeLoadedModel(loaded);
     },
   };
 }
+
+export const createBlockyViewer = createModelViewer;

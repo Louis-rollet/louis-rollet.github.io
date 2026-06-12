@@ -8,9 +8,9 @@ before `dev` and `build`) normalizes everything into `public/assets/`:
 - Large PNG/JPG are converted to WebP (max 1920 px wide; `bigmap` and `wiki/`
   images up to 4096 px). PNGs under 50 KB are kept as-is so pixel art stays
   crisp.
-- `.blockymodel` / `.blockyanim` / their textures are copied verbatim and
-  indexed into a manifest the 3D viewer reads. **No Blockbench export
-  needed** — the site loads Hytale's format directly.
+- `.glb` / `.gltf` / `.blockymodel` / their textures are copied verbatim and
+  indexed into a manifest the 3D viewer reads. When a matching `.glb` or
+  `.gltf` sits next to a `.blockymodel`, `.glb` is preferred.
 - The manifest lives at `src/lib/assets-manifest.json` (generated, gitignored).
 
 Components look assets up by key; anything missing renders a designed
@@ -22,13 +22,13 @@ placeholder, so partial asset drops never break a page.
 assets/
 ├── icons/<project>/…      project logos (SVG + PNG)
 ├── images/<project>/…     screenshots & art per project
-└── models/<category>/<Entity>/{Model|model}/*.blockymodel + *.png
-                           └ {Animations|animations}/*.blockyanim
+└── models/<category>/<Entity>/{Model|model}/*.{glb,gltf,blockymodel} + *.png
 ```
 
-The model entity convention: the folder holding the `Model/` + `Animations/`
-pair is one entity; PNGs in subfolders (e.g. `acid/`, `fire/`) become
-selectable texture variants in the viewer.
+The model entity convention: the folder holding `Model/` is one entity; PNGs
+in subfolders (e.g. `acid/`, `fire/`) become selectable texture variants in
+the viewer. Embedded `idle` animation clips in GLB/glTF files play
+automatically.
 
 ## QA page
 

@@ -20,6 +20,7 @@ export default defineConfig({
         'react/jsx-runtime',
         'react/jsx-dev-runtime',
         'three',
+        'three/examples/jsm/loaders/GLTFLoader.js',
         'gsap',
       ],
     },

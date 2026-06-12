@@ -1,10 +1,11 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
 import ModelViewer from '@components/islands/ModelViewer.tsx';
+import WeaponModelPicker from '@components/islands/WeaponModelPicker.tsx';
 import LiteYouTube from '@components/LiteYouTube.astro';
 import Shot from '@components/projects/shared/Shot.astro';
 import Placeholder from '@components/Placeholder.astro';
-import { getImage, getModel } from '@lib/assets';
+import { getAllModels, getImage, getModel } from '@lib/assets';
 import '@fontsource/unbounded/index.css';
 
 const TRAILERS = [
@@ -27,24 +28,101 @@ const enemies = [
   { id: 'radioactive-wolf', name: 'Radioactive Wolf' },
 ].map((enemy) => ({ ...enemy, model: getModel(enemy.id) }));
 
-const blunderbuss = getModel('crystal-blunderbuss');
-
-const weaponSprites = [
-  ['assault-rifle', 'Assault rifle'],
-  ['blunderbuss', 'Blunderbuss'],
-  ['musket-fire', 'Fire musket'],
-  ['musket-ice', 'Ice musket'],
-  ['musket-lightning', 'Lightning musket'],
-  ['musket-void', 'Void musket'],
-  ['crystal-sword', 'Crystal sword'],
-  ['voidlance', 'Void lance'],
-  ['corrupted-shotgun', 'Corrupted shotgun'],
-  ['kweebec-launcher', 'Kweebec launcher'],
-  ['blitzer-crystal', 'Blitzer crystal'],
-  ['taser', 'Taser'],
-  ['pistol', 'Pistol'],
-  ['rifle', 'Rifle'],
+const weaponOrder = [
+  'acid-crystal-blunderbuss',
+  'fire-crystal-blunderbuss',
+  'ice-crystal-blunderbuss',
+  'lightning-crystal-blunderbuss',
+  'void-crystal-blunderbuss',
+  'fire-musket-crystal',
+  'ice-musket-crystal',
+  'lightning-musket-crystal',
+  'void-musket-crystal',
+  'corrupted-shotgun',
+  'kinetic-overunder-rifle',
+  'kweebec-crystal-launcher',
+  'lightning-gun',
+  'toxic-launcher',
+  'crystal-power-sword',
+  'void-lance-wip-fix',
+  'blitzer-crystal',
 ] as const;
+
+const weaponNames: Record<string, string> = {
+  'acid-crystal-blunderbuss': 'Acid blunderbuss',
+  'fire-crystal-blunderbuss': 'Fire blunderbuss',
+  'ice-crystal-blunderbuss': 'Ice blunderbuss',
+  'lightning-crystal-blunderbuss': 'Lightning blunderbuss',
+  'void-crystal-blunderbuss': 'Void blunderbuss',
+  'fire-musket-crystal': 'Fire musket',
+  'ice-musket-crystal': 'Ice musket',
+  'lightning-musket-crystal': 'Lightning musket',
+  'void-musket-crystal': 'Void musket',
+  'corrupted-shotgun': 'Corrupted shotgun',
+  'kinetic-overunder-rifle': 'Kinetic overunder rifle',
+  'kweebec-crystal-launcher': 'Kweebec crystal launcher',
+  'lightning-gun': 'Lightning gun',
+  'toxic-launcher': 'Toxic launcher',
+  'crystal-power-sword': 'Crystal power sword',
+  'void-lance-wip-fix': 'Void lance',
+  'blitzer-crystal': 'Blitzer crystal',
+};
+
+const weaponIconKeys: Record<string, string> = {
+  'acid-crystal-blunderbuss': 'blunderbuss-acid',
+  'fire-crystal-blunderbuss': 'blunderbuss-fire',
+  'ice-crystal-blunderbuss': 'blunderbuss-ice',
+  'lightning-crystal-blunderbuss': 'blunderbuss-lightning',
+  'void-crystal-blunderbuss': 'blunderbuss-void',
+  'fire-musket-crystal': 'musket-fire',
+  'ice-musket-crystal': 'musket-ice',
+  'lightning-musket-crystal': 'musket-lightning',
+  'void-musket-crystal': 'musket-void',
+  'corrupted-shotgun': 'corrupted-shotgun',
+  'kinetic-overunder-rifle': 'rifle',
+  'kweebec-crystal-launcher': 'kweebec-launcher',
+  'crystal-power-sword': 'crystal-sword',
+  'void-lance-wip-fix': 'voidlance',
+  'blitzer-crystal': 'blitzer-crystal',
+};
+
+const weaponRanks = Object.fromEntries(weaponOrder.map((id, index) => [id, index])) as Record<
+  string,
+  number
+>;
+
+const titleCase = (text: string) =>
+  text
+    .replace(/[_-]+/g, ' ')
+    .toLowerCase()
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+const weaponPreviews = getAllModels()
+  .filter((model) => model.format === 'glb' && model.model.includes('/weapons/'))
+  .sort(
+    (a, b) =>
+      (weaponRanks[a.id] ?? Number.MAX_SAFE_INTEGER) -
+        (weaponRanks[b.id] ?? Number.MAX_SAFE_INTEGER) || a.name.localeCompare(b.name)
+  )
+  .map((model) => {
+    const name = weaponNames[model.id] ?? titleCase(model.name);
+    const iconKey = weaponIconKeys[model.id];
+    const icon = iconKey ? getImage(`images/unstable-rifts/wiki/${iconKey}`) : undefined;
+
+    return {
+      id: model.id,
+      name,
+      modelSrc: model.model,
+      icon: icon
+        ? {
+            src: icon.src,
+            width: icon.width,
+            height: icon.height,
+            alt: name,
+          }
+        : undefined,
+    };
+  });
 
 const armorSets = [
   ['bone-set', 'Bone set'],
@@ -80,9 +158,8 @@ const armorSets = [
   <section aria-label="Bosses">
     <h2>The bosses - actual in-game models</h2>
     <p class="hint">
-      These are the real Blockbench models that ship with the mod, loaded
-      straight from Hytale's format and animated in your browser. Drag to
-      rotate; pick an attack.
+      These are the real Blockbench models that ship with the mod, rendered
+      from GLB exports and animated in your browser. Drag to rotate.
     </p>
     <div class="boss-grid">
       {
@@ -95,10 +172,8 @@ const armorSets = [
                 client:visible
                 modelSrc={boss.model.model}
                 textureSrc={boss.model.texture}
-                animations={boss.model.animations}
                 label={boss.name}
                 height={340}
-                showControls
               />
             </article>
           ) : (
@@ -122,7 +197,6 @@ const armorSets = [
                 client:visible
                 modelSrc={enemy.model.model}
                 textureSrc={enemy.model.texture}
-                animations={enemy.model.animations}
                 label={enemy.name}
                 height={240}
               />
@@ -140,54 +214,16 @@ const armorSets = [
   <section aria-label="Weapons">
     <h2>The armory</h2>
     <p class="hint">
-      Custom guns and melee weapons with elemental variants - switch the
-      blunderbuss skins below, then browse the full arsenal.
+      Custom guns and melee weapons loaded from embedded GLB exports - pick a
+      3D weapon to preview below.
     </p>
     {
-      blunderbuss && (
-        <div class="blunderbuss" data-scrub="rise">
-          <ModelViewer
-            client:visible
-            modelSrc={blunderbuss.model}
-            textureSrc={blunderbuss.texture}
-            variants={[
-              { name: 'acid', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/acid/acid-blunderbuss-texture.png' },
-              { name: 'fire', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/fire/fire-blunderbuss-texture.png' },
-              { name: 'ice', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/ice/ice-blunderbuss-texture.png' },
-              { name: 'lightning', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/lightning/lightning-blunderbuss-texture.png' },
-              { name: 'void', src: '/assets/models/items/weapons/unstablerifts/crystal-blunderbuss/void/void-blunderbuss-texture.png' },
-            ]}
-            label="Crystal blunderbuss with elemental skins"
-            height={300}
-            showControls
-          />
+      weaponPreviews.length > 0 && (
+        <div data-scrub="rise">
+          <WeaponModelPicker client:visible weapons={weaponPreviews} height={250} />
         </div>
       )
     }
-    <ul class="arsenal" role="list">
-      {
-        weaponSprites.map(([key, name]) => {
-          const sprite = getImage(`images/unstable-rifts/wiki/${key}`);
-          return (
-            <li class="weapon" data-scrub="rise">
-              {sprite ? (
-                <img
-                  src={sprite.src}
-                  alt={name}
-                  width={sprite.width}
-                  height={sprite.height}
-                  loading="lazy"
-                  class="pixelated"
-                />
-              ) : (
-                <span class="missing">?</span>
-              )}
-              <span>{name}</span>
-            </li>
-          );
-        })
-      }
-    </ul>
   </section>
 
   {/* ---- armor ---- */}
@@ -318,50 +354,111 @@ const armorSets = [
     padding-top: var(--space-xs);
   }
 
-  .blunderbuss {
+  :global([data-theme='unstable-rifts'] .weapon-picker) {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--bg-raised);
-    padding: var(--space-m);
+    padding: var(--space-s);
     margin-bottom: var(--space-l);
     box-shadow: var(--shadow);
-  }
-
-  .arsenal {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    grid-template-columns: minmax(20rem, 1fr) minmax(14rem, 18rem);
     gap: var(--space-s);
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    align-items: stretch;
+    max-width: 58rem;
   }
 
-  .weapon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-xs);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--void-deep, #0c0813) 60%, var(--bg-raised));
+  :global([data-theme='unstable-rifts'] .weapon-picker-preview) {
+    min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    border-radius: calc(var(--radius) - 2px);
+    background: color-mix(in srgb, var(--void-deep, #0c0813) 70%, var(--bg-raised));
     padding: var(--space-s);
-    font-size: var(--step--1);
-    color: var(--text-muted);
-    text-align: center;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
-  .weapon img {
-    height: 48px;
+  :global([data-theme='unstable-rifts'] .weapon-picker-title) {
+    color: var(--accent);
+    font-size: var(--step-0);
+    line-height: 1.15;
+    margin-bottom: var(--space-2xs, 0.35rem);
+  }
+
+  :global([data-theme='unstable-rifts'] .weapon-picker-options) {
+    display: grid;
+    grid-auto-rows: minmax(3.2rem, auto);
+    gap: 0.4rem;
+    max-height: 20.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.25rem;
+    scrollbar-color: var(--accent) transparent;
+  }
+
+  :global([data-theme='unstable-rifts'] .weapon-picker-option) {
+    min-height: 3.2rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    background: color-mix(in srgb, var(--void-deep, #0c0813) 60%, var(--bg-raised));
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    padding: 0.45rem 0.55rem;
+    font: inherit;
+    font-size: 0.82rem;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  :global([data-theme='unstable-rifts'] .weapon-picker-option:hover),
+  :global([data-theme='unstable-rifts'] .weapon-picker-option:focus-visible) {
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  :global([data-theme='unstable-rifts'] .weapon-picker-option[data-active='true']) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg-raised));
+  }
+
+  :global([data-theme='unstable-rifts'] .weapon-picker-icon) {
+    width: 2.45rem;
+    height: 2.45rem;
+    flex: 0 0 2.45rem;
+    display: grid;
+    place-items: center;
+    border-radius: calc(var(--radius) - 4px);
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+  }
+
+  :global([data-theme='unstable-rifts'] .weapon-picker-icon img) {
+    max-width: 2.1rem;
+    max-height: 2.1rem;
     width: auto;
+    height: auto;
     image-rendering: pixelated;
   }
 
-  .missing {
-    height: 48px;
-    display: grid;
-    place-items: center;
-    color: var(--border);
-    font-size: var(--step-2);
+  :global([data-theme='unstable-rifts'] .weapon-picker-missing) {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  :global([data-theme='unstable-rifts'] .weapon-picker-name) {
+    line-height: 1.15;
+    overflow-wrap: anywhere;
   }
 
   .sets,
@@ -371,17 +468,28 @@ const armorSets = [
     gap: var(--space-l);
   }
 
-  :global([data-theme='unstable-rifts'] .mv-chip) {
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    border-radius: 999px;
-    padding: 0.15rem 0.7rem;
-    font-size: 0.78rem;
-  }
+  @media (max-width: 720px) {
+    :global([data-theme='unstable-rifts'] .weapon-picker) {
+      grid-template-columns: 1fr;
+      max-width: none;
+    }
 
-  :global([data-theme='unstable-rifts'] .mv-chip[data-active='true']) {
-    border-color: var(--accent);
-    color: var(--accent);
+    :global([data-theme='unstable-rifts'] .weapon-picker-options) {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-height: none;
+      padding-right: 0;
+      padding-bottom: 0.2rem;
+    }
+
+    :global([data-theme='unstable-rifts'] .weapon-picker-option) {
+      min-width: 8.25rem;
+      min-height: 4.7rem;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.35rem;
+      text-align: center;
+    }
   }
 </style>
