@@ -1824,12 +1824,12 @@
       ],
       "metrics": [
         {
-          "label": "Team size",
-          "value": "6"
+          "label": "of development",
+          "value": "2+ years"
         },
         {
-          "label": "Development duration",
-          "value": "2+ years"
+          "label": "People",
+          "value": "6"
         },
         {
           "label": "Frontend commits",

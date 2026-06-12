@@ -1,79 +1,340 @@
 ---
+/**
+ * The project library: every project is a game cartridge standing on a
+ * shelf, grouped by domain. Cartridges wear their project's theme, slide
+ * out of the shelf on hover, and either open their full page (featured -
+ * with a view-transition morph) or slide open an info tray right under the
+ * shelf (archive). Shelves scroll horizontally on phones, like a real rack.
+ */
 import BaseLayout from '@layouts/BaseLayout.astro';
-import ArchiveCard from '@components/archive/ArchiveCard.astro';
-import {
-  assertFeaturedPagesExist,
-  getArchiveProjects,
-  getFeaturedProjects,
-} from '@lib/curation';
-import '@styles/themes/archive-cards.css';
+import LinksRow from '@components/projects/shared/LinksRow.astro';
+import Splash from '@components/Splash.astro';
+import { getProject, formatRange } from '@lib/portfolio';
+import { assertFeaturedPagesExist, BESPOKE_SLUGS } from '@lib/curation';
+import { getProjectTheme, PROJECT_LOGO } from '@lib/themes';
+import { getImage, getImagesByPrefix } from '@lib/assets';
 import '@fontsource/press-start-2p/index.css';
 
-// Build-time guard: a featured slug without a bespoke page fails the build.
 assertFeaturedPagesExist(import.meta.glob('./*.astro'));
 
-const featured = getFeaturedProjects();
-const archive = getArchiveProjects();
+const SHELVES: { label: string; blurb: string; slugs: string[] }[] = [
+  {
+    label: 'Hytale mods',
+    blurb: 'Shipped to hundreds of thousands of players',
+    slugs: ['bettermap', 'unstable-rifts', 'hylamity'],
+  },
+  {
+    label: 'Games & engines',
+    blurb: 'From game jams to C++ engines',
+    slugs: ['naucto', 'electrain', 'r-type', 'zappy', 'arcade', 'raytracer'],
+  },
+  {
+    label: 'AI & machine learning',
+    blurb: 'Agents, anomaly detection and research',
+    slugs: [
+      'epiwise-geospatial-llm-chatbot',
+      'klesia-dsn-anomaly-detection',
+      'biotemporal-har',
+      'movie-recommendation-system',
+      'neural-network-scratch',
+    ],
+  },
+  {
+    label: 'Web & systems',
+    blurb: 'Platforms, pipelines and a memory-war VM',
+    slugs: ['naucto', 'job-finder-ai-company-search', 'area', 'corewar'],
+  },
+];
+
+const TILTS = [-1.6, 1.1, -0.7, 1.8, -1.2, 0.9];
+
+// a slug may sit on two shelves (Naucto is a game AND a web platform);
+// only its first cartridge carries the view-transition morph name
+const seenSlugs = new Set<string>();
+
+const shelves = SHELVES.map((shelf) => ({
+  ...shelf,
+  projects: shelf.slugs.map((slug, index) => {
+    const project = getProject(slug);
+    const theme = getProjectTheme(slug);
+    const logoKey = PROJECT_LOGO[slug];
+    const morph = !seenSlugs.has(slug);
+    seenSlugs.add(slug);
+    return {
+      project,
+      theme,
+      morph,
+      logo: logoKey ? getImage(logoKey) : undefined,
+      hasPage: BESPOKE_SLUGS.includes(slug),
+      tilt: TILTS[index % TILTS.length]!,
+      metric: project.metrics?.[0],
+      gallery: slug === 'r-type' ? getImagesByPrefix('images/r-type/').slice(0, 2) : [],
+    };
+  }),
+}));
 ---
 
 <BaseLayout
-  title="Projects - Louis Rollet"
-  description="All projects: Hytale mods, AI agents, machine learning research, web platforms, game jams and systems programming."
+  title="Projects | Louis Rollet"
+  description="All projects as a game library: Hytale mods, games and engines, AI and machine learning, web platforms and systems."
 >
   <div class="container">
     <header class="page-head">
-      <h1>Projects</h1>
+      <div class="head-art" aria-hidden="true">
+        <Splash color="var(--accent-2)" variant={1} opacity={0.14} rotate={24} />
+      </div>
+      <h1>The project library</h1>
       <p>
-        Featured projects have full pages with their own visual identity.
-        The rest of the archive expands in place.
+        Pick a cartridge. Bright boxes open a full project page; the smaller
+        ones slide open right here on the shelf.
       </p>
     </header>
 
-    <section aria-label="Featured projects">
-      <h2>Featured projects</h2>
-      <div class="grid">
-        {featured.map((project) => <ArchiveCard {project} />)}
-      </div>
-    </section>
+    <div class="library">
+      {
+        shelves.map((shelf) => (
+          <section class="shelf" aria-label={shelf.label}>
+            <div class="shelf-head">
+              <h2 class="shelf-label">{shelf.label}</h2>
+              <p class="shelf-blurb">{shelf.blurb}</p>
+            </div>
 
-    <section aria-label="More projects">
-      <h2>The archive</h2>
-      <div class="grid">
-        {archive.map((project) => <ArchiveCard {project} />)}
-      </div>
-    </section>
+            <div class="shelf-row">
+              {shelf.projects.map(({ project, theme, logo, hasPage, tilt, metric, morph }) =>
+                hasPage ? (
+                  <a
+                    class="cart"
+                    data-theme={theme.id}
+                    href={`/projects/${project.slug}/`}
+                    transition:name={morph ? `proj-${project.slug}` : undefined}
+                    style={`--tilt: ${tilt}deg`}
+                    data-scrub="rise"
+                  >
+                    <span class="cart-star" aria-hidden="true" title="Has a full project page">★</span>
+                    <span class="cart-grip" aria-hidden="true" />
+                    <span class="cart-window">
+                      {logo ? (
+                        <img
+                          src={logo.src}
+                          alt=""
+                          width="56"
+                          height="56"
+                          loading="lazy"
+                          class:list={{ pixelated: logo.pixelArt }}
+                        />
+                      ) : (
+                        <span class="cart-mono" aria-hidden="true">
+                          {project.title[0]}
+                        </span>
+                      )}
+                    </span>
+                    <span class="cart-title">{project.title}</span>
+                    <span class="cart-sub">
+                      {metric ? (metric.displayValue ?? metric.value) + ' ' + metric.label : project.category}
+                    </span>
+                    <span class="cart-cta">Open page →</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    class="cart cart-tray-btn"
+                    data-theme={theme.id}
+                    data-tray={project.slug}
+                    id={project.slug}
+                    aria-expanded="false"
+                    aria-controls={`tray-${project.slug}`}
+                    style={`--tilt: ${tilt}deg`}
+                    data-scrub="rise"
+                  >
+                    <span class="cart-grip" aria-hidden="true" />
+                    <span class="cart-window">
+                      {logo ? (
+                        <img
+                          src={logo.src}
+                          alt=""
+                          width="56"
+                          height="56"
+                          loading="lazy"
+                          class:list={{ pixelated: logo.pixelArt }}
+                        />
+                      ) : (
+                        <span class="cart-mono" aria-hidden="true">
+                          {project.title[0]}
+                        </span>
+                      )}
+                    </span>
+                    <span class="cart-title">{project.title}</span>
+                    <span class="cart-sub">{project.category}</span>
+                    <span class="cart-cta">Insert ▾</span>
+                  </button>
+                )
+              )}
+            </div>
+            <div class="shelf-bar" aria-hidden="true"></div>
+
+            {shelf.projects
+              .filter(({ hasPage }) => !hasPage)
+              .map(({ project, theme, gallery }) => (
+                <div class="tray" id={`tray-${project.slug}`} data-theme={theme.id} hidden>
+                  <div class="tray-inner">
+                    <div class="tray-head">
+                      <h3>{project.title}</h3>
+                      <span class="tray-when">
+                        {formatRange(project.timeline.startDate || project.startDate, project.timeline.endDate ?? project.endDate)}
+                      </span>
+                      <button type="button" class="tray-close" data-tray-close aria-label="Close details">
+                        ✕
+                      </button>
+                    </div>
+                    <p class="tray-desc">{project.longDescription ?? project.shortDescription}</p>
+                    {gallery.length > 0 && (
+                      <div class="tray-gallery">
+                        {gallery.map(({ image }) => (
+                          <img
+                            src={image.src}
+                            alt={`${project.title} screenshot`}
+                            width={image.width}
+                            height={image.height}
+                            loading="lazy"
+                            class:list={{ pixelated: image.pixelArt }}
+                          />
+                        ))}
+                      </div>
+                    )}
+                    {project.features && (
+                      <ul class="tray-features">
+                        {project.features.slice(0, 5).map((feature) => (
+                          <li>{feature}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <p class="tray-tech">{project.technologies.join(' · ')}</p>
+                    {project.links && <LinksRow links={project.links} />}
+                  </div>
+                </div>
+              ))}
+          </section>
+        ))
+      }
+    </div>
   </div>
 </BaseLayout>
 
 <script>
-  // deep links like /projects/#zappy scroll to the card, open its details
-  // and spotlight it for a moment so there's no doubt which one it is
-  let spotlightTimer: ReturnType<typeof setTimeout> | undefined;
+  import { navigate } from 'astro:transitions/client';
 
-  function openHashCard() {
-    const slug = decodeURIComponent(location.hash.slice(1));
-    if (!slug) return;
-    const card = document.getElementById(slug);
-    if (!card) return;
-    card.querySelector('details')?.setAttribute('open', '');
-    card.scrollIntoView({ block: 'start' });
+  // featured cartridges: play the insert-into-slot animation, then open the
+  // project page once the cartridge has disappeared behind the shelf bar.
+  // Capture phase + stopPropagation beats ClientRouter's own click handler,
+  // which would otherwise navigate instantly.
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a.cart');
+      if (!link) return;
+      const mouse = event as MouseEvent;
+      if (mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey || mouse.button !== 0) {
+        return; // let new-tab/middle-click behave normally
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      if (link.classList.contains('is-loading')) return;
 
-    document.querySelector('.is-spotlit')?.classList.remove('is-spotlit');
-    // restart the animation even when re-clicking the same link
-    void card.offsetWidth;
-    card.classList.add('is-spotlit');
-    clearTimeout(spotlightTimer);
-    spotlightTimer = setTimeout(() => card.classList.remove('is-spotlit'), 3200);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        navigate(link.href);
+        return;
+      }
+
+      link.classList.add('is-loading');
+      setTimeout(() => {
+        // the clipped cartridge would make a glitchy morph snapshot
+        link.style.viewTransitionName = 'none';
+        navigate(link.href);
+      }, 680);
+    },
+    { capture: true }
+  );
+
+  // cartridge trays: insert/eject with a slide animation; deep links like
+  // /projects/#zappy open the right tray and spotlight its cartridge
+  function closeTray(tray: HTMLElement) {
+    tray.style.maxHeight = '0px';
+    tray.addEventListener(
+      'transitionend',
+      () => {
+        if (tray.style.maxHeight === '0px') tray.hidden = true;
+      },
+      { once: true }
+    );
+    const button = document.querySelector(`[data-tray][aria-controls='${tray.id}']`);
+    button?.setAttribute('aria-expanded', 'false');
+    button?.classList.remove('is-inserted');
   }
 
-  document.addEventListener('astro:page-load', openHashCard);
-  window.addEventListener('hashchange', openHashCard);
+  function openTray(slug: string, spotlight = false) {
+    const cart = document.getElementById(slug);
+    const tray = document.getElementById(`tray-${slug}`);
+    if (!cart || !tray) return;
+
+    // eject any other open tray first
+    document.querySelectorAll<HTMLElement>('.tray:not([hidden])').forEach((other) => {
+      if (other !== tray) closeTray(other);
+    });
+
+    const isOpen = !tray.hidden && tray.style.maxHeight !== '0px';
+    if (isOpen) {
+      closeTray(tray);
+      return;
+    }
+
+    tray.hidden = false;
+    tray.style.maxHeight = '0px';
+    requestAnimationFrame(() => {
+      tray.style.maxHeight = `${tray.scrollHeight + 40}px`;
+    });
+    cart.setAttribute('aria-expanded', 'true');
+    cart.classList.add('is-inserted');
+
+    if (spotlight) {
+      cart.scrollIntoView({ block: 'center' });
+      cart.classList.add('is-spotlit');
+      setTimeout(() => cart.classList.remove('is-spotlit'), 3200);
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const closeButton = target.closest('[data-tray-close]');
+    if (closeButton) {
+      const tray = closeButton.closest<HTMLElement>('.tray');
+      if (tray) closeTray(tray);
+      return;
+    }
+    const cart = target.closest<HTMLElement>('[data-tray]');
+    if (cart?.dataset.tray) openTray(cart.dataset.tray);
+  });
+
+  function openFromHash() {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    if (slug && document.getElementById(`tray-${slug}`)) openTray(slug, true);
+  }
+
+  document.addEventListener('astro:page-load', openFromHash);
+  window.addEventListener('hashchange', openFromHash);
 </script>
 
 <style>
   .page-head {
+    position: relative;
     padding-block: var(--space-2xl) var(--space-xl);
-    max-width: 44rem;
+    max-width: 46rem;
+  }
+
+  .head-art {
+    position: absolute;
+    inset: -20% 0 auto auto;
+    width: 14rem;
+    height: 14rem;
   }
 
   h1 {
@@ -85,20 +346,324 @@ const archive = getArchiveProjects();
     color: var(--text-muted);
   }
 
-  h2 {
-    font-size: var(--step-2);
+  .library {
+    display: grid;
+    gap: var(--space-3xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  /* ---------------- shelf ---------------- */
+  .shelf-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-s) var(--space-m);
     margin-bottom: var(--space-l);
   }
 
-  section {
-    margin-bottom: var(--space-2xl);
+  .shelf-label {
+    font-family: 'Press Start 2P', var(--font-display);
+    font-size: var(--step-0);
+    background: var(--ink);
+    color: var(--bg);
+    padding: var(--space-xs) var(--space-m);
+    border-radius: var(--radius-sm);
+    transform: rotate(-1.2deg);
+    box-shadow: var(--shadow-sticker);
   }
 
-  .grid {
+  .shelf-blurb {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .shelf-row {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-m);
+    padding: var(--space-m) var(--space-s) 0;
+    /* desktop: everything fits, nothing may scroll (no stray scrollbars) */
+    overflow: visible;
+  }
+
+  /* narrow screens: the shelf scrolls sideways like a real rack */
+  @media (max-width: 1100px) {
+    .shelf-row {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-top: var(--space-l);
+      padding-bottom: var(--space-2xs);
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+    }
+  }
+
+  .shelf-bar {
+    position: relative;
+    /* the bar sits in front of inserting cartridges: they vanish behind it */
+    z-index: 3;
+    height: 16px;
+    border-radius: 8px;
+    background: var(--ink);
+    box-shadow: 5px 6px 0 rgb(32 36 58 / 0.18);
+    margin-top: -4px;
+  }
+
+  /* ---------------- cartridge ---------------- */
+  .cart {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(9.5rem, 12vw, 11rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    align-items: center;
+    text-align: center;
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    color: var(--text);
+    border: 2.5px solid var(--ink, var(--border));
+    border-radius: 14px 14px 6px 6px;
+    padding: var(--space-s) var(--space-s) var(--space-m);
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+    scroll-snap-align: start;
+    transform: rotate(var(--tilt, 0deg));
+    box-shadow: 4px 4px 0 rgb(32 36 58 / 0.15);
+    transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.5, 1), box-shadow 0.22s ease;
+  }
+
+  .cart:hover,
+  .cart:focus-visible {
+    transform: rotate(0deg) translateY(-14px);
+    box-shadow: 6px 18px 0 -6px rgb(32 36 58 / 0.22);
+    z-index: 2;
+  }
+
+  .cart:active {
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .cart.is-inserted {
+    transform: rotate(0deg) translateY(6px);
+    box-shadow: 3px 2px 0 rgb(32 36 58 / 0.18);
+  }
+
+  /* the page-open ritual: lift, breathe, then sink into the slot behind the
+     shelf bar (clip-path swallows the cartridge as it descends) */
+  .cart.is-loading {
+    animation: cart-insert 0.68s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @keyframes cart-insert {
+    0% {
+      transform: rotate(0deg) translateY(-14px);
+      clip-path: inset(-30px -30px 0 -30px);
+      box-shadow: 6px 18px 0 -6px rgb(32 36 58 / 0.22);
+    }
+    28% {
+      transform: rotate(-1.2deg) translateY(-20px);
+      clip-path: inset(-30px -30px 0 -30px);
+    }
+    100% {
+      transform: rotate(0deg) translateY(78px);
+      clip-path: inset(-30px -30px 100% -30px);
+      box-shadow: 0 0 0 rgb(32 36 58 / 0);
+    }
+  }
+
+  /* deep-link spotlight pulse, themed per cartridge */
+  .cart.is-spotlit {
+    animation: cart-spotlight 1s ease 3;
+  }
+
+  @keyframes cart-spotlight {
+    0%,
+    100% {
+      box-shadow: 4px 4px 0 rgb(32 36 58 / 0.15);
+    }
+    45% {
+      box-shadow:
+        0 0 0 7px color-mix(in srgb, var(--accent) 55%, transparent),
+        0 0 26px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+  }
+
+  /* grip ridges along the cartridge top — --text always contrasts the
+     cartridge background, dark and light themes alike */
+  .cart-grip {
+    width: 58%;
+    height: 9px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--text) 65%, transparent) 0 4px,
+      transparent 4px 8px
+    );
+    margin-bottom: var(--space-2xs);
+  }
+
+  /* label window with the box art */
+  .cart-window {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
-    gap: var(--space-l);
-    /* expanding one card's <details> must not stretch its row neighbors */
-    align-items: start;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 5 / 3.4;
+    background: var(--bg-raised);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .cart-window img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+
+  .cart:hover .cart-window img {
+    transform: scale(1.12) rotate(-3deg);
+  }
+
+  .cart-mono {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .cart-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step--1);
+    line-height: 1.25;
+  }
+
+  .cart-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+    min-height: 2em;
+  }
+
+  .cart-cta {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.74rem;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .cart:hover .cart-cta,
+  .cart:focus-visible .cart-cta,
+  .cart.is-inserted .cart-cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (hover: none) {
+    .cart-cta {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------------- tray ---------------- */
+  .tray {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s cubic-bezier(0.3, 0.9, 0.4, 1);
+  }
+
+  .tray-inner {
+    margin-top: var(--space-m);
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    color: var(--text);
+    border: 2.5px solid var(--ink, var(--border));
+    border-radius: 18px 14px 20px 12px / 14px 18px 12px 16px;
+    padding: var(--space-l);
+    box-shadow: 5px 5px 0 rgb(32 36 58 / 0.15);
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .tray-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-m);
+  }
+
+  .tray-head h3 {
+    font-size: var(--step-1);
+    color: var(--accent);
+  }
+
+  .tray-when {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .tray-close {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--ink, var(--border));
+    background: var(--bg-raised);
+    color: var(--text);
+    transition: transform 0.15s ease;
+  }
+
+  .tray-close:hover {
+    transform: rotate(90deg);
+  }
+
+  .tray-desc {
+    color: var(--text-muted);
+    max-width: 60ch;
+  }
+
+  .tray-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  /* screenshots live in fixed-height frames so they can never blow up the tray */
+  .tray-gallery img {
+    height: clamp(8rem, 22vw, 12rem);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+  }
+
+  .tray-features {
+    padding-left: 1.2em;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2xs);
+    font-size: var(--step--1);
+  }
+
+  .tray-features li::marker {
+    color: var(--accent);
+  }
+
+  .tray-tech {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
   }
 </style>
