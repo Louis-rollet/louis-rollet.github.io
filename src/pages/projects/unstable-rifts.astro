@@ -285,12 +285,57 @@ const armorSets = [
       />
     </div>
   </section>
+
+  {/* ---- art credits ---- */}
+  <section aria-label="Art credits">
+    <h2>Art credits</h2>
+    <p class="hint">
+      The 3D models and animations shown on this page are the work of the
+      Unstable Rifts art team.
+    </p>
+    <ul class="credits">
+      <li data-scrub="rise"><strong>NPC design</strong><span>That_Worm &amp; TheCommando315</span></li>
+      <li data-scrub="rise"><strong>NPC animations</strong><span>TheCommando315 &amp; danilerts</span></li>
+      <li data-scrub="rise"><strong>Custom weapons</strong><span>kill_dill</span></li>
+      <li data-scrub="rise"><strong>Props &amp; items</strong><span>Sylano</span></li>
+    </ul>
+  </section>
 </ProjectLayout>
 
 <style>
   h2 {
     font-size: var(--step-2);
     margin-bottom: var(--space-s);
+  }
+
+  .credits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-s);
+  }
+
+  .credits li {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+    padding: var(--space-s) var(--space-m);
+    display: grid;
+    gap: 2px;
+  }
+
+  .credits strong {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+  }
+
+  .credits span {
+    color: var(--text-muted);
+    font-size: var(--step--1);
   }
 
   .hint {

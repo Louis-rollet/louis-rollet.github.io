@@ -115,6 +115,7 @@ const minis = [
                   <span class="mini-title">{project.title}</span>
                   <span class="mini-blurb">{blurb}</span>
                 </span>
+                <span class="mini-go" aria-hidden="true">→</span>
               </a>
             );
           })
@@ -359,6 +360,33 @@ const minis = [
 
   .mini:hover {
     transform: translateY(-3px) rotate(-0.5deg);
+    border-color: #ee7c3d;
+    box-shadow: 0 7px 0 rgb(51 48 60 / 0.35);
+  }
+
+  .mini-go {
+    margin-left: auto;
+    font-family: 'Baloo 2 Variable', 'Baloo 2', var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-1);
+    color: #ee7c3d;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .mini:hover .mini-go {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* touch devices: the arrow is always visible */
+  @media (hover: none) {
+    .mini-go {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .mini img {

@@ -1,28 +1,29 @@
-/* Klesia anomaly detection — neural network night-lab.
-   Dark scientific palette; cyan signal + alert red for anomalies
-   (Klesia brand pairs deep blue with a red accent). */
+/* Klesia anomaly detection — institutional insurance data science, matching
+   the Klesia company identity: warm paper, taupe wordmark ink, the orange
+   swoosh as accent, with a risk-red reserved for anomaly signals. */
 [data-theme='klesia'] {
-  --bg: #0b1220;
-  --bg-raised: #131e33;
-  --bg-overlay: #131e33ee;
-  --text: #dbe4f3;
-  --text-muted: #8fa1bd;
-  --accent: #22d3ee;
-  --accent-2: #e11d48;
-  --on-accent: #06141a;
-  --border: #24365a;
-  --shadow-color: rgb(0 0 0 / 0.55);
+  --bg: #f8f5f1;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffee;
+  --text: #564b4b;
+  --text-muted: #8a7d7a;
+  --ink: #564b4b;
+  --accent: #f59c00;
+  --accent-2: #564b4b;
+  --on-accent: #2c2424;
+  --border: #e3dad1;
+  --shadow-color: rgb(86 75 75 / 0.16);
 
-  --node-glow: rgb(34 211 238 / 0.35);
+  /* anomaly / risk signal */
+  --alert: #d6454f;
 
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
 
   --radius: 10px;
   --radius-sm: 5px;
-  --shadow: 0 0 0 1px rgb(34 211 238 / 0.12), 0 14px 32px -16px var(--shadow-color);
-  --motif-bg: radial-gradient(ellipse at 15% 20%, rgb(34 211 238 / 0.06), transparent 45%),
-    radial-gradient(ellipse at 85% 80%, rgb(225 29 72 / 0.05), transparent 45%);
+  --shadow: 0 1px 3px var(--shadow-color), 0 10px 26px -14px var(--shadow-color);
+  --motif-bg: radial-gradient(ellipse at 90% -10%, rgb(245 156 0 / 0.1), transparent 45%);
 
-  color-scheme: dark;
+  color-scheme: light;
 }

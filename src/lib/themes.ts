@@ -76,9 +76,9 @@ export const THEMES: Record<ThemeId, ThemeMeta> = {
   },
   klesia: {
     id: 'klesia',
-    themeColor: '#0b1220',
-    accent: '#22d3ee',
-    vibe: 'Neural networks',
+    themeColor: '#f8f5f1',
+    accent: '#f59c00',
+    vibe: 'Insurance data science',
   },
   biotemporal: {
     id: 'biotemporal',
@@ -107,15 +107,15 @@ export const PROJECT_THEME: Record<FeaturedSlug, ThemeId> = {
 
 /** Archive (non-featured) projects reuse the closest world as a mini-theme. */
 export const ARCHIVE_PROJECT_THEME: Record<string, ThemeId> = {
-  'movie-recommendation-system': 'klesia',
+  'movie-recommendation-system': 'epiwise',
   hylamity: 'unstable-rifts',
   electrain: 'naucto', // pixel-art mini theme refined in archive-cards.css
   'r-type': 'naucto',
   raytracer: 'biotemporal',
-  zappy: 'klesia',
+  zappy: 'naucto',
   arcade: 'naucto',
-  corewar: 'klesia',
-  'neural-network-scratch': 'klesia',
+  corewar: 'naucto',
+  'neural-network-scratch': 'epiwise',
   area: 'job-finder',
 };
 

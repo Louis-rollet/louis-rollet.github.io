@@ -331,6 +331,8 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
     grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
     gap: var(--space-m);
     margin-top: var(--space-m);
+    /* a box growing (skill reveal) must not stretch its siblings */
+    align-items: start;
   }
 
   .domain {

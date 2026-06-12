@@ -216,8 +216,8 @@ export const HERO_WORLDS: HeroBadge[] = [
 ];
 
 export const HERO_PLACES: HeroBadge[] = [
-  { label: 'EPITECH', theme: 'louis', href: '/#journey', org: 'epitech' },
-  { label: 'Tsinghua', theme: 'louis', href: '/#journey', org: 'tsinghua' },
+  { label: 'EPITECH', theme: 'louis', href: '/education/education-epitech/', org: 'epitech' },
+  { label: 'Tsinghua', theme: 'louis', href: '/education/education-tsinghua-exchange/', org: 'tsinghua' },
   { label: 'Ninesliced', theme: 'louis', href: '/experience/exp-ninesliced/', org: 'ninesliced', logoKey: 'icons/modding/modding/ninesliced-modding-mascot' },
   { label: 'Geomatys', theme: 'louis', href: '/experience/exp-geomatys-epiwise/', org: 'geomatys' },
   { label: 'Klesia', theme: 'louis', href: '/experience/exp-klesia/', org: 'klesia' },

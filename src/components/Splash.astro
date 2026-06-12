@@ -42,4 +42,13 @@ const BLOBS = {
     transform: rotate(var(--splash-rotate, 0deg));
     pointer-events: none;
   }
+
+  /* tighter overhang on phones so blobs never push past the viewport */
+  @media (max-width: 540px) {
+    .splash {
+      inset: -5%;
+      width: 110%;
+      height: 110%;
+    }
+  }
 </style>

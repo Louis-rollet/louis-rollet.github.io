@@ -13,7 +13,7 @@ const { metrics } = Astro.props;
     <dl class="metrics">
       {metrics.map((metric) => (
         <div class="metric">
-          <dd>{metric.displayValue ?? metric.value}</dd>
+          <dd data-countup>{metric.displayValue ?? metric.value}</dd>
           <dt>{metric.label}</dt>
         </div>
       ))}

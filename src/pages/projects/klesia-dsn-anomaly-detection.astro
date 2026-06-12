@@ -315,7 +315,7 @@ const knnDots = [
   }
 
   .edge.hot {
-    stroke: color-mix(in srgb, var(--accent-2) 65%, transparent);
+    stroke: color-mix(in srgb, var(--alert, #d6454f) 70%, transparent);
     stroke-width: 1.6;
   }
 
@@ -423,8 +423,8 @@ const knnDots = [
   }
 
   .node.anomaly {
-    stroke: var(--accent-2);
-    fill: color-mix(in srgb, var(--accent-2) 25%, var(--bg));
+    stroke: var(--alert, #d6454f);
+    fill: color-mix(in srgb, var(--alert, #d6454f) 22%, var(--bg));
   }
 
   .node.is-pulsing {
@@ -477,7 +477,7 @@ const knnDots = [
 
   .dot-in { background: var(--accent); }
   .dot-hidden { background: color-mix(in srgb, var(--accent) 45%, var(--bg)); border: 1px solid var(--accent); }
-  .dot-anomaly { background: var(--accent-2); }
+  .dot-anomaly { background: var(--alert, #d6454f); }
 
   .steps {
     list-style: none;

@@ -1,0 +1,276 @@
+---
+/**
+ * Per-company decorative motif for experience/education heroes — each org
+ * gets an idle-animated emblem of its domain: Geomatys gets a satellite in
+ * orbit (precision geospatial), Coxidev the four fluent tiles (Microsoft
+ * ecosystem), Klesia a sheltering umbrella (insurance), EPITECH code braces,
+ * Tsinghua its seal star. Purely decorative; hidden from screen readers.
+ */
+interface Props {
+  org?: string;
+}
+
+const { org } = Astro.props;
+---
+
+{
+  org === 'geomatys' && (
+    <div class="flourish radar" aria-hidden="true">
+      <span class="sweep"></span>
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="86" stroke="var(--accent)" stroke-width="1.5" opacity="0.5" />
+        <circle cx="100" cy="100" r="58" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 6" opacity="0.4" />
+        <circle cx="100" cy="100" r="30" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 6" opacity="0.35" />
+        <path d="M100 8v184M8 100h184" stroke="var(--accent)" stroke-width="1" opacity="0.3" />
+        <path d="M100 2v12M100 186v12M2 100h12M186 100h12" stroke="var(--accent)" stroke-width="2" opacity="0.6" />
+        <circle cx="100" cy="100" r="4.5" fill="var(--accent)" opacity="0.85" />
+        <circle class="blip" cx="142" cy="68" r="5" fill="var(--accent-2)" />
+        <circle class="blip blip-2" cx="64" cy="136" r="4" fill="var(--accent-2)" />
+        <circle class="blip blip-3" cx="122" cy="146" r="3.5" fill="var(--accent)" />
+      </svg>
+    </div>
+  )
+}
+
+{
+  org === 'coxidev' && (
+    <div class="flourish tiles" aria-hidden="true">
+      <span style="--tile: #f25022; --d: 0s"></span>
+      <span style="--tile: #7fba00; --d: 0.4s"></span>
+      <span style="--tile: #00a4ef; --d: 0.8s"></span>
+      <span style="--tile: #ffb900; --d: 1.2s"></span>
+    </div>
+  )
+}
+
+{
+  org === 'klesia' && (
+    <div class="flourish umbrella" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2Z" />
+        <path d="M12 12v7a2 2 0 0 0 4 0" />
+        <path d="M12 2v2" />
+      </svg>
+    </div>
+  )
+}
+
+{
+  org === 'epitech' && (
+    <div class="flourish braces" aria-hidden="true">
+      <span>&lbrace;</span>
+      <span class="brace-e">ε</span>
+      <span>&rbrace;</span>
+    </div>
+  )
+}
+
+{
+  org === 'tsinghua' && (
+    <div class="flourish seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="120" height="120" fill="var(--accent)">
+        <path d="M12 2.5l2.4 5 5.5.8-4 3.9.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.9 5.5-.8Z" opacity="0.9" />
+      </svg>
+      <svg class="seal-ring" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="88" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 8" opacity="0.5" />
+      </svg>
+    </div>
+  )
+}
+
+<style>
+  .flourish {
+    position: absolute;
+    top: 50%;
+    right: 2%;
+    transform: translateY(-50%);
+    width: clamp(120px, 18vw, 200px);
+    aspect-ratio: 1;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* geomatys: precision radar — rings, sweep beam, contact blips */
+  .radar svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sweep {
+    position: absolute;
+    inset: 7%;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      color-mix(in srgb, var(--accent) 35%, transparent) 0deg,
+      color-mix(in srgb, var(--accent) 12%, transparent) 38deg,
+      transparent 70deg
+    );
+    animation: radar-sweep 7s linear infinite;
+  }
+
+  @keyframes radar-sweep {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .blip {
+    animation: blip-ping 7s ease-out infinite;
+    animation-delay: 1.3s;
+  }
+
+  .blip-2 {
+    animation-delay: 4.2s;
+  }
+
+  .blip-3 {
+    animation-delay: 5.6s;
+  }
+
+  @keyframes blip-ping {
+    0%,
+    100% {
+      opacity: 0.15;
+    }
+    4% {
+      opacity: 1;
+    }
+    40% {
+      opacity: 0.3;
+    }
+  }
+
+  /* coxidev: fluent tiles pulsing in sequence */
+  .tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    padding: 14%;
+  }
+
+  .tiles span {
+    background: var(--tile);
+    border-radius: 4px;
+    animation: tile-pulse 3.2s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+
+  @keyframes tile-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.85;
+    }
+    12% {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+    24% {
+      transform: scale(1);
+      opacity: 0.85;
+    }
+  }
+
+  /* klesia: sheltering umbrella, gentle sway */
+  .umbrella {
+    display: grid;
+    place-items: center;
+  }
+
+  .umbrella svg {
+    width: 80%;
+    height: 80%;
+    animation: sway 5.5s ease-in-out infinite;
+    transform-origin: 50% 20%;
+  }
+
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(4deg);
+    }
+  }
+
+  /* epitech: floating code braces */
+  .braces {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1em;
+    font-family: var(--font-mono);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .braces span {
+    animation: brace-float 4.5s ease-in-out infinite;
+  }
+
+  .braces span:nth-child(2) {
+    animation-delay: 0.6s;
+    font-size: 0.6em;
+    color: var(--accent-2);
+  }
+
+  .braces span:nth-child(3) {
+    animation-delay: 1.2s;
+  }
+
+  @keyframes brace-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* tsinghua: seal star inside a slowly turning ring */
+  .seal {
+    display: grid;
+    place-items: center;
+  }
+
+  .seal > svg:first-child {
+    width: 46%;
+    height: 46%;
+  }
+
+  .seal-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: ring-turn 30s linear infinite;
+  }
+
+  @keyframes ring-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .satellite,
+    .tiles span,
+    .umbrella svg,
+    .braces span,
+    .seal-ring {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .flourish {
+      display: none;
+    }
+  }
+</style>

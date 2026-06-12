@@ -33,6 +33,24 @@ const TRAILERS = [
 
   {/* ---- the real map, pannable like in game ---- */}
   <section class="atlas" aria-label="Explore the map">
+    <svg
+      class="compass"
+      data-scrub="spin"
+      viewBox="0 0 64 64"
+      width="64"
+      height="64"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="32" cy="32" r="28"></circle>
+      <circle cx="32" cy="32" r="22" stroke-dasharray="2 5"></circle>
+      <path d="M32 8v6M32 50v6M8 32h6M50 32h6"></path>
+      <path d="M40 24 34.5 34.5 24 40l5.5-10.5Z" fill="currentColor" stroke="none"></path>
+    </svg>
     <h2>Explore the actual map</h2>
     <p class="hint">
       This is a real world map rendered by BetterMap - drag to pan, scroll or
@@ -148,6 +166,24 @@ const TRAILERS = [
       />
     </div>
   </section>
+
+  {/* ---- get the mod ---- */}
+  <section class="cf-band" aria-label="Get the mod" data-scrub="rise">
+    <div class="cf-inner">
+      <p class="cf-line">
+        <span class="cf-big" data-countup>824,090 downloads</span>
+        <span class="cf-sub">and a 20,000+ player community, with weekly compatibility updates every Hytale pre-release</span>
+      </p>
+      <a
+        class="cf-btn"
+        href="https://www.curseforge.com/hytale/mods/bettermap"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Get BetterMap on CurseForge
+      </a>
+    </div>
+  </section>
 </ProjectLayout>
 
 <style>
@@ -177,6 +213,73 @@ const TRAILERS = [
     color: var(--text-muted);
     text-align: center;
     padding-top: var(--space-xs);
+  }
+
+  .atlas {
+    position: relative;
+  }
+
+  .compass {
+    position: absolute;
+    top: -0.6rem;
+    right: 0;
+    color: var(--accent);
+    opacity: 0.85;
+  }
+
+  /* CurseForge call-to-action band */
+  .cf-band {
+    border: 3px solid var(--ink, var(--text));
+    border-radius: var(--radius);
+    background:
+      radial-gradient(ellipse at 12% 0%, rgb(217 111 31 / 0.14), transparent 55%),
+      var(--bg-raised);
+    box-shadow: var(--shadow);
+    padding: var(--space-xl);
+  }
+
+  .cf-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+  }
+
+  .cf-line {
+    max-width: 34rem;
+  }
+
+  .cf-big {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .cf-sub {
+    color: var(--text-muted);
+  }
+
+  .cf-btn {
+    display: inline-block;
+    background: #f16436;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    border: 2.5px solid var(--ink, var(--text));
+    border-radius: var(--radius);
+    padding: var(--space-s) var(--space-l);
+    text-decoration: none;
+    box-shadow: 4px 4px 0 rgb(42 34 55 / 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cf-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgb(42 34 55 / 0.25);
   }
 
   /* treasure-map frame with inked corners */

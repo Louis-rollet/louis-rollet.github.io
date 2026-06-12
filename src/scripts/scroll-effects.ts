@@ -150,6 +150,20 @@ export function initScrollEffects(): void {
     );
   });
 
+  // decorative elements that rotate with scroll (compasses, gears, stars)
+  document.querySelectorAll<HTMLElement>('[data-scrub="spin"]').forEach((el) => {
+    gsap.to(el, {
+      rotation: 360,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: el.closest('section') ?? el,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 0.6,
+      },
+    });
+  });
+
   const risers = document.querySelectorAll<HTMLElement>('[data-scrub="rise"]');
   risers.forEach((el, index) => {
     gsap.fromTo(
@@ -172,6 +186,43 @@ export function initScrollEffects(): void {
       start: 'top 75%',
       onEnter: () => el.classList.add('is-pulsing'),
       once: true,
+    });
+  });
+
+  // numbers count up when they enter the viewport ("824K+" → 0..824K+).
+  // The full value is server-rendered, so no-JS readers see the real number.
+  document.querySelectorAll<HTMLElement>('[data-countup]').forEach((el) => {
+    const original = el.textContent ?? '';
+    const match = original.match(/(\d[\d,.]*)/);
+    if (!match) return;
+    const numText = match[1]!;
+    const clean = numText.replace(/,/g, '');
+    const target = parseFloat(clean);
+    if (!Number.isFinite(target) || target === 0) return;
+
+    const decimals = clean.includes('.') ? (clean.split('.')[1]?.length ?? 0) : 0;
+    const grouped = numText.includes(',');
+    const format = (value: number) => {
+      let s = value.toFixed(decimals);
+      if (grouped) {
+        const [int, dec] = s.split('.');
+        s = int!.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (dec ? `.${dec}` : '');
+      }
+      return s;
+    };
+
+    const counter = { value: 0 };
+    gsap.to(counter, {
+      value: target,
+      duration: 1.6,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      onUpdate: () => {
+        el.textContent = original.replace(numText, format(counter.value));
+      },
+      onComplete: () => {
+        el.textContent = original;
+      },
     });
   });
 }

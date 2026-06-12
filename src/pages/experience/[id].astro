@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
 import Splash from '@components/Splash.astro';
+import OrgFlourish from '@components/OrgFlourish.astro';
 import { getExperience, getProjectById, formatRange } from '@lib/portfolio';
 import { ORG_OF, ORG_LOGO, getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { projectHref } from '@lib/curation';
@@ -34,6 +35,7 @@ const related = (experience.relatedProjectIds ?? [])
 >
   <article class="container org-page" data-org={org}>
     <header class="exp-hero">
+      <OrgFlourish {org} />
       <div class="org-mark" aria-hidden="true">
         <Splash color="var(--accent)" variant={2} opacity={0.18} rotate={-12} />
         {
@@ -137,6 +139,7 @@ const related = (experience.relatedProjectIds ?? [])
 
 <style>
   .exp-hero {
+    position: relative;
     display: flex;
     gap: var(--space-l);
     align-items: flex-start;
