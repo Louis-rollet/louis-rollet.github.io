@@ -7,6 +7,7 @@
 interface Props {
   href: string;
   org?: string;
+  logoSrc?: string;
   monogram: string;
   kicker: string;
   title: string;
@@ -16,7 +17,7 @@ interface Props {
   current?: boolean;
 }
 
-const { href, org, monogram, kicker, title, subtitle, dates, gpa, current } = Astro.props;
+const { href, org, logoSrc, monogram, kicker, title, subtitle, dates, gpa, current } = Astro.props;
 ---
 
 <a class="gradcard org-card" data-org={org} data-grad href={href} data-scrub="rise">
@@ -36,7 +37,15 @@ const { href, org, monogram, kicker, title, subtitle, dates, gpa, current } = As
   <span class="plaque">
     <span class="p-kicker">{kicker}{current && <span class="dot">●</span>}</span>
     <span class="p-title">
-      <span class="p-mono" aria-hidden="true">{monogram}</span>
+      <span class="p-logo" aria-hidden="true">
+        {
+          logoSrc ? (
+            <img src={logoSrc} alt="" width="28" height="28" loading="lazy" />
+          ) : (
+            <span class="p-mono">{monogram}</span>
+          )
+        }
+      </span>
       {title}
     </span>
     <span class="p-sub">{subtitle}</span>
@@ -284,16 +293,35 @@ const { href, org, monogram, kicker, title, subtitle, dates, gpa, current } = As
     line-height: 1.1;
   }
 
+  /* logo chip (or letter fallback) next to the school name */
+  .p-logo {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+  }
+
+  .p-logo img {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+  }
+
   .p-mono {
     display: grid;
     place-items: center;
-    width: 1.7rem;
-    height: 1.7rem;
-    flex-shrink: 0;
-    border-radius: 6px;
+    width: 100%;
+    height: 100%;
     background: var(--accent);
     color: var(--on-accent);
-    font-size: 0.9rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
   }
 
   .p-sub {

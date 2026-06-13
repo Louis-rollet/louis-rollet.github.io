@@ -2,7 +2,8 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import GradCard from '@components/GradCard.astro';
 import { getEducation, formatRange } from '@lib/portfolio';
-import { ORG_OF } from '@lib/themes';
+import { ORG_OF, ORG_LOGO } from '@lib/themes';
+import { getImage } from '@lib/assets';
 
 const education = getEducation();
 
@@ -12,17 +13,22 @@ const SHORT: Record<string, string> = {
   'education-baccalaureate': 'Lycée J.-H. Fabre',
 };
 
-const caps = education.map((entry) => ({
-  href: `/education/${entry.id}/`,
-  org: ORG_OF[entry.id],
-  monogram: entry.institution[0]!,
-  kicker: entry.type,
-  title: SHORT[entry.id] ?? entry.institution,
-  subtitle: entry.degreeOrProgram,
-  dates: formatRange(entry.startDate, entry.endDate),
-  gpa: entry.gpa,
-  current: entry.status === 'current',
-}));
+const caps = education.map((entry) => {
+  const org = ORG_OF[entry.id];
+  const logo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
+  return {
+    href: `/education/${entry.id}/`,
+    org,
+    logoSrc: logo?.src,
+    monogram: entry.institution[0]!,
+    kicker: entry.type,
+    title: SHORT[entry.id] ?? entry.institution,
+    subtitle: entry.degreeOrProgram,
+    dates: formatRange(entry.startDate, entry.endDate),
+    gpa: entry.gpa,
+    current: entry.status === 'current',
+  };
+});
 ---
 
 <BaseLayout
