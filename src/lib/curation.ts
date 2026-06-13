@@ -213,6 +213,7 @@ export interface HeroBadge {
   /** Manifest key for a logo image; orgs without one get a monogram. */
   logoKey?: string;
   org?: string;
+  kind?: 'education' | 'company';
 }
 
 export const HERO_WORLDS: HeroBadge[] = [
@@ -223,12 +224,12 @@ export const HERO_WORLDS: HeroBadge[] = [
 ];
 
 export const HERO_PLACES: HeroBadge[] = [
-  { label: 'EPITECH', theme: 'louis', href: '/education/education-epitech/', org: 'epitech' },
-  { label: 'Tsinghua', theme: 'louis', href: '/education/education-tsinghua-exchange/', org: 'tsinghua' },
-  { label: 'Ninesliced', theme: 'louis', href: '/experience/exp-ninesliced/', org: 'ninesliced', logoKey: 'icons/modding/modding/ninesliced-modding-mascot' },
-  { label: 'Geomatys', theme: 'louis', href: '/experience/exp-geomatys-epiwise/', org: 'geomatys' },
-  { label: 'Klesia', theme: 'louis', href: '/experience/exp-klesia/', org: 'klesia' },
-  { label: 'Coxidev', theme: 'louis', href: '/experience/exp-coxidev/', org: 'coxidev' },
+  { label: 'EPITECH', theme: 'louis', href: '/education/education-epitech/', org: 'epitech', kind: 'education' },
+  { label: 'Tsinghua', theme: 'louis', href: '/education/education-tsinghua-exchange/', org: 'tsinghua', kind: 'education' },
+  { label: 'Ninesliced', theme: 'louis', href: '/experience/exp-ninesliced/', org: 'ninesliced', logoKey: 'icons/modding/modding/ninesliced-modding-mascot', kind: 'company' },
+  { label: 'Geomatys', theme: 'louis', href: '/experience/exp-geomatys-epiwise/', org: 'geomatys', kind: 'company' },
+  { label: 'Klesia', theme: 'louis', href: '/experience/exp-klesia/', org: 'klesia', kind: 'company' },
+  { label: 'Coxidev', theme: 'louis', href: '/experience/exp-coxidev/', org: 'coxidev', kind: 'company' },
 ];
 
 export interface JourneyTeaser {

@@ -54,6 +54,7 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
   <h2 id="skills-title">Skills</h2>
   <p class="intro">Select any skill to see the projects where I used it.</p>
 
+  <p class="group-label">Programming languages</p>
   <div class="lang-grid" role="list" aria-label="Programming languages">
     {
       languages.map((lang) => (
@@ -77,6 +78,7 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
     <ul id="skill-reveal-list"></ul>
   </div>
 
+  <p class="group-label">Technologies &amp; libraries</p>
   <div class="domains">
     {
       domains.map((domain) => (
@@ -187,6 +189,33 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
     color: var(--text-muted);
     max-width: 40rem;
     margin-bottom: var(--space-l);
+  }
+
+  .group-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: var(--space-s);
+  }
+
+  .group-label::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+
+  .domains + .group-label,
+  .reveal + .group-label,
+  .lang-grid + .group-label {
+    margin-top: var(--space-xl);
   }
 
   /* ---- languages as inventory tiles with level pips ---- */

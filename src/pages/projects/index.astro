@@ -48,6 +48,12 @@ const SHELVES: { label: string; blurb: string; slugs: string[] }[] = [
 
 const TILTS = [-1.6, 1.1, -0.7, 1.8, -1.2, 0.9];
 
+// Some categories are too long to read on a small cartridge label; a short
+// override keeps the sub-line to one clean line. Falls back to project.category.
+const CART_SUB: Record<string, string> = {
+  'movie-recommendation-system': 'Recommender systems',
+};
+
 // a slug may sit on two shelves (Naucto is a game AND a web platform);
 // only its first cartridge carries the view-transition morph name
 const seenSlugs = new Set<string>();
@@ -68,6 +74,7 @@ const shelves = SHELVES.map((shelf) => ({
       hasPage: BESPOKE_SLUGS.includes(slug),
       tilt: TILTS[index % TILTS.length]!,
       metric: project.metrics?.[0],
+      cartSub: CART_SUB[slug] ?? project.category,
       gallery: slug === 'r-type' ? getImagesByPrefix('images/r-type/').slice(0, 2) : [],
     };
   }),
@@ -97,7 +104,7 @@ const shelves = SHELVES.map((shelf) => ({
             </div>
 
             <div class="shelf-row">
-              {shelf.projects.map(({ project, theme, logo, hasPage, tilt, metric, morph }) =>
+              {shelf.projects.map(({ project, theme, logo, hasPage, tilt, metric, morph, cartSub }) =>
                 hasPage ? (
                   <a
                     class="cart"
@@ -130,7 +137,7 @@ const shelves = SHELVES.map((shelf) => ({
                     </span>
                     <span class="cart-title">{project.title}</span>
                     <span class="cart-sub">
-                      {metric ? (metric.displayValue ?? metric.value) + ' ' + metric.label : project.category}
+                      {metric ? (metric.displayValue ?? metric.value) + ' ' + metric.label : cartSub}
                     </span>
                     <span class="cart-cta">Open page →</span>
                   </a>
@@ -164,7 +171,7 @@ const shelves = SHELVES.map((shelf) => ({
                       )}
                     </span>
                     <span class="cart-title">{project.title}</span>
-                    <span class="cart-sub">{project.category}</span>
+                    <span class="cart-sub">{cartSub}</span>
                     <span class="cart-cta">Insert ▾</span>
                   </button>
                 )
@@ -510,8 +517,17 @@ const shelves = SHELVES.map((shelf) => ({
     z-index: 3;
     height: 18px;
     border-radius: 8px;
-    background: var(--ink);
-    box-shadow: 5px 6px 0 rgb(32 36 58 / 0.18);
+    /* a lit top "lip" draws a clear ledge line across every cartridge foot -
+       without it, dark-themed cartridges (whose bg matches --ink) merge into
+       the bar and look like they are levitating */
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ink) 48%, #fff) 0 3px,
+      var(--ink) 3px 100%
+    );
+    box-shadow:
+      0 -2px 6px rgb(32 36 58 / 0.22),
+      5px 6px 0 rgb(32 36 58 / 0.18);
     margin-top: -0.9rem;
   }
 

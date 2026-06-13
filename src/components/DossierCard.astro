@@ -372,23 +372,27 @@ const {
     opacity: 0.8;
   }
 
-  /* the CLOCK IN stamp, hidden until click */
+  /* the CLOCK IN stamp, hidden until click - lands in the empty right-middle
+     of the badge (clear of the title/sub text), tilted top-left to
+     bottom-right, with no fill so it reads as an inked outline stamp */
   .stamp {
     position: absolute;
-    top: 42%;
-    left: 50%;
+    top: 49%;
+    left: 72%;
+    z-index: 6;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: var(--step-1);
-    letter-spacing: 0.08em;
+    font-size: var(--step-0);
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    text-align: center;
     color: #d6454f;
-    border: 4px solid #d6454f;
+    border: 3.5px solid #d6454f;
     border-radius: 8px;
-    padding: 0.2em 0.5em;
-    transform: translate(-50%, -50%) rotate(-16deg) scale(2.4);
+    padding: 0.22em 0.4em;
+    transform: translate(-50%, -50%) rotate(13deg) scale(2.4);
     opacity: 0;
     pointer-events: none;
-    mix-blend-mode: multiply;
   }
 
   .dossier.is-stamping .stamp {
@@ -398,18 +402,18 @@ const {
   @keyframes stamp-thud {
     0% {
       opacity: 0;
-      transform: translate(-50%, -50%) rotate(-16deg) scale(2.4);
+      transform: translate(-50%, -50%) rotate(13deg) scale(2.4);
     }
     55% {
       opacity: 1;
-      transform: translate(-50%, -50%) rotate(-16deg) scale(0.95);
+      transform: translate(-50%, -50%) rotate(13deg) scale(0.95);
     }
     70% {
-      transform: translate(-50%, -50%) rotate(-16deg) scale(1.05);
+      transform: translate(-50%, -50%) rotate(13deg) scale(1.05);
     }
     100% {
       opacity: 1;
-      transform: translate(-50%, -50%) rotate(-16deg) scale(1);
+      transform: translate(-50%, -50%) rotate(13deg) scale(1);
     }
   }
 

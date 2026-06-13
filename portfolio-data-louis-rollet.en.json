@@ -3378,7 +3378,7 @@
       "status": "completed",
       "teamSize": "4 people",
       "role": "C++ developer",
-      "shortDescription": "A C++ ray-tracing renderer designed around extensible rendering components and plugin-style architecture for shapes, materials, lights, and scene configuration.",
+      "shortDescription": "An EPITECH school project: a C++ ray-tracing renderer built around extensible rendering components and a plugin-style architecture for shapes, materials, lights, and scenes.",
       "features": [
         "Ray tracing renderer",
         "Plugin-style extensibility",
@@ -3388,6 +3388,7 @@
         "PPM image output"
       ],
       "technologies": [
+        "School project",
         "C++",
         "Computer graphics",
         "Ray tracing",
@@ -3513,24 +3514,25 @@
       "id": "project-zappy",
       "slug": "zappy",
       "title": "Zappy",
-      "subtitle": "A concurrent game server in C, visualized inside Minecraft.",
+      "subtitle": "A concurrent game server in C, visualized inside 3d space.",
       "category": "Systems / Networking / Game simulation",
       "status": "completed",
       "role": "Developer",
-      "shortDescription": "A concurrent server project simulating teams of autonomous players in a shared world, with the simulation visualized inside Minecraft.",
+      "shortDescription": "An EPITECH school project: a concurrent C server simulating teams of autonomous players in a shared world, visualized in real-time 3D.",
       "features": [
         "Concurrent C game server",
         "Client/server protocol",
         "Multi-team world simulation",
-        "Minecraft-based visualization",
+        "3d visualization",
         "AI/client behavior"
       ],
       "technologies": [
+        "School project",
         "C",
         "Networking",
         "Concurrency",
         "Protocol design",
-        "Minecraft visualization",
+        "3D visualization",
         "Simulation"
       ],
       "links": [
@@ -3544,14 +3546,14 @@
       "endDate": "2024",
       "responsibilities": [
         "Contributed to the C server handling concurrent clients, world state, protocol commands, and game rules.",
-        "Worked on real-time visualization concepts to represent the simulation inside Minecraft.",
+        "Worked on real-time visualization concepts to represent the simulation inside 3D space.",
         "Implemented or integrated systems around AI clients, communication, and game-state updates."
       ],
       "timeline": {
         "startDate": "2024",
         "endDate": "2024",
         "precision": "year",
-        "summary": "Concurrent C server project with autonomous teams and a Minecraft-based visualization layer.",
+        "summary": "Concurrent C server project with autonomous teams and a 3D visualization layer.",
         "lanes": [
           {
             "id": "idea",
@@ -3623,16 +3625,16 @@
             "lane": "development"
           },
           {
-            "id": "zappy-minecraft-visualization",
+            "id": "zappy-3d-visualization",
             "date": "2024",
             "endDate": null,
             "precision": "year",
             "approximate": true,
             "type": "feature",
-            "title": "Minecraft visualization",
-            "description": "Connected the simulation to a visualization layer inside Minecraft.",
+            "title": "3D visualization",
+            "description": "Connected the simulation to a visualization layer in 3D space.",
             "tags": [
-              "Minecraft",
+              "3D",
               "visualization"
             ],
             "status": null,
@@ -3664,7 +3666,7 @@
         "C",
         "Networking",
         "Concurrency",
-        "Minecraft"
+        "3D"
       ]
     },
     {
@@ -4702,7 +4704,7 @@
         "status": null
       },
       {
-        "id": "project-zappy::zappy-minecraft-visualization",
+        "id": "project-zappy::zappy-3D-visualization",
         "parentId": "project-zappy",
         "parentTitle": "Zappy",
         "collection": "projects",
@@ -4711,7 +4713,7 @@
         "precision": "year",
         "approximate": true,
         "type": "feature",
-        "title": "Minecraft visualization",
+        "title": "3D visualization",
         "lane": "impact",
         "status": null
       },
