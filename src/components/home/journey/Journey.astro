@@ -10,7 +10,16 @@ import JourneyConnector from './JourneyConnector.astro';
 import MilestoneCard from './MilestoneCard.astro';
 import ProjectTeaserCard from './ProjectTeaserCard.astro';
 
-const nodes = getJourneyNodes();
+interface Props {
+  /** Short teaser for the homepage - recent highlights + a link to the full page. */
+  preview?: boolean;
+}
+
+const { preview = false } = Astro.props;
+
+const allNodes = getJourneyNodes();
+// the preview shows the most recent run of milestones (the strongest stretch)
+const nodes = preview ? allNodes.slice(-6) : allNodes;
 
 // horizontal anchors (viewBox %) the route travels through - varied on
 // purpose so the path wanders across the page instead of zigzagging
@@ -32,12 +41,22 @@ const rows = nodes.map((node, index) => {
 <section class="journey" id="journey" aria-labelledby="journey-title">
   <div class="container">
     <header class="journey-head">
-      <h2 id="journey-title">The journey</h2>
-      <p>
-        Six years of <mark class="hl">education</mark>, <mark class="hl">internships</mark> and
-        <mark class="hl">shipped projects</mark>, in order. The large stops open full project
-        pages.
-      </p>
+      <h2 id="journey-title">{preview ? 'The journey, lately' : 'The journey'}</h2>
+      {
+        preview ? (
+          <p>
+            The most recent stops on a six-year route through
+            <mark class="hl">education</mark>, <mark class="hl">internships</mark> and
+            <mark class="hl">shipped projects</mark>.
+          </p>
+        ) : (
+          <p>
+            Six years of <mark class="hl">education</mark>, <mark class="hl">internships</mark> and
+            <mark class="hl">shipped projects</mark>, in order. The large stops open full project
+            pages.
+          </p>
+        )
+      }
     </header>
 
     <ol class="route-list" data-route>
@@ -82,9 +101,20 @@ const rows = nodes.map((node, index) => {
       }
     </ol>
 
-    <p class="road-ahead" data-scrub="rise">
-      <span aria-hidden="true">···</span> next stop: EPITECH graduation, 2027
-    </p>
+    {
+      preview ? (
+        <div class="journey-expand">
+          <a class="expand-btn" href="/journey/">
+            Explore the full journey
+            <span aria-hidden="true">2020 → now ↗</span>
+          </a>
+        </div>
+      ) : (
+        <p class="road-ahead" data-scrub="rise">
+          <span aria-hidden="true">···</span> next stop: EPITECH graduation, 2027
+        </p>
+      )
+    }
   </div>
 </section>
 
@@ -106,6 +136,39 @@ const rows = nodes.map((node, index) => {
 
   .journey-head p {
     color: var(--text-muted);
+  }
+
+  .journey-expand {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-l);
+  }
+
+  .expand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-s);
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: var(--space-s) var(--space-xl);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-sticker);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .expand-btn span {
+    font-weight: 600;
+    opacity: 0.85;
+    font-size: var(--step--1);
+  }
+
+  .expand-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgb(32 36 58 / 0.14);
   }
 
   .route-list {

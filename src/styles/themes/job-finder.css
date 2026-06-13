@@ -1,24 +1,28 @@
-/* Job Finder — search engine. Crisp white results page, link blue,
-   confirmation green. */
+/* Job Finder - intelligent search: crisp results-page light, link blue,
+   confirmation green. Structure inherited from :root. */
 [data-theme='job-finder'] {
-  --bg: #ffffff;
-  --bg-raised: #f8f9fa;
+  --bg: #f6f7f9;
+  --bg-raised: #ffffff;
   --bg-overlay: #ffffffee;
   --text: #202124;
   --text-muted: #5f6368;
+  --ink: #202124;
   --accent: #1a56db;
   --accent-2: #188038;
   --on-accent: #ffffff;
   --border: #dadce0;
-  --shadow-color: rgb(32 33 36 / 0.18);
+  --shadow-color: rgb(32 33 36 / 0.16);
 
-  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --theme-color: #f6f7f9;
 
-  --radius: 24px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 6px var(--shadow-color);
-  --motif-bg: none;
+  /* shared AI-family neural node grid + a faint search-blue corner */
+  --motif-bg: radial-gradient(circle, rgb(32 33 36 / 0.06) 1.4px, transparent 1.6px),
+    radial-gradient(ellipse at 88% -8%, rgb(26 86 219 / 0.07), transparent 45%);
 
   color-scheme: light;
+}
+
+[data-theme='job-finder'] body {
+  background-size: 26px 26px, auto;
 }

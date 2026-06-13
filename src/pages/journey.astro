@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Journey from '@components/home/journey/Journey.astro';
+
+// theme display fonts for the journey's project teaser cards
+import '@fontsource/press-start-2p/index.css';
+import '@fontsource/unbounded/index.css';
+import '@fontsource-variable/alegreya/index.css';
+import '@fontsource-variable/source-serif-4/index.css';
+---
+
+<BaseLayout
+  title="The journey | Louis Rollet"
+  description="A six-year route through education, internships and shipped projects, from the 2020 baccalaureate to now."
+>
+  <div class="journey-page-head container">
+    <a class="back" href="/">← Back home</a>
+  </div>
+  <Journey />
+</BaseLayout>
+
+<style>
+  .journey-page-head {
+    padding-top: var(--space-xl);
+  }
+
+  .back {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent);
+  }
+</style>

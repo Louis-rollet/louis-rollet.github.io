@@ -32,6 +32,50 @@ const related = (education.relatedProjectIds ?? [])
 
 const inProgress = education.status === 'current' || education.status === 'in_progress';
 const statusStamp = inProgress ? 'IN PROGRESS' : 'COMPLETED';
+
+/**
+ * What each course actually covered. Keyed by lowercased course name; edit
+ * freely to refine. Courses without an entry still list, just without an
+ * expandable note.
+ */
+const COURSE_DESCRIPTIONS: Record<string, string> = {
+  // Tsinghua
+  'advanced machine learning':
+    'Graduate-level ML: kernel methods, ensemble learning, deep architectures, optimisation and the probabilistic foundations behind them.',
+  'distributed databases':
+    'Replication, partitioning, consistency models and distributed transactions - how databases stay correct and fast across many machines.',
+  'big data':
+    'Large-scale data processing with distributed compute frameworks, storage formats and the systems trade-offs of working at scale.',
+  'combinatorics and algorithms':
+    'Advanced algorithm design and the combinatorial mathematics behind complexity, counting and optimisation problems.',
+  'natural language processing':
+    'From classical language models to transformer-based architectures for understanding and generating text.',
+  'computer graphics':
+    'The rendering pipeline, transformations, shading and rasterisation - the maths and GPU work behind real-time 3D.',
+  'web information retrieval':
+    'How search engines index, rank and retrieve documents: inverted indexes, ranking models and relevance evaluation.',
+  'time series analysis':
+    'Modelling sequential data: stationarity, forecasting, and signal models - the basis for my BioTemporal-HAR research.',
+  // EPITECH
+  'c programming':
+    'Low-level C, memory management and re-implementing standard library tools from scratch on Linux.',
+  'advanced c++':
+    'Modern C++: templates, RAII, the STL and object-oriented design, applied to engines and a multiplayer game.',
+  'artificial intelligence / machine learning':
+    'Foundations of AI and ML, including building a neural network from scratch and training models on real data.',
+  cybersecurity: 'Offensive and defensive security fundamentals, cryptography and secure-by-design thinking.',
+  devops: 'CI/CD pipelines, containerisation with Docker and the automation behind shipping software reliably.',
+  'functional programming':
+    'Pure functional thinking in Haskell: immutability, higher-order functions and type-driven design.',
+  'object-oriented programming':
+    'Designing maintainable systems with classes, polymorphism and design patterns.',
+};
+
+const courses = (education.courses ?? []).map((course, index) => ({
+  name: course,
+  index,
+  desc: COURSE_DESCRIPTIONS[course.toLowerCase()],
+}));
 ---
 
 <BaseLayout
@@ -82,24 +126,37 @@ const statusStamp = inProgress ? 'IN PROGRESS' : 'COMPLETED';
       {education.description && <p class="abstract">{education.description}</p>}
 
       {
-        education.courses && education.courses.length > 0 && (
+        courses.length > 0 && (
           <section class="ledger" aria-label="Coursework">
             <div class="ledger-head">
               <span>Course</span>
-              <span class="col-status">Result</span>
+              <span class="col-status">Details</span>
             </div>
-            {education.courses.map((course, index) => (
-              <div class="course-row" data-scrub="rise" style={`--row: ${index}`}>
-                <span class="c-no">{String(index + 1).padStart(2, '0')}</span>
-                <span class="c-name">{course}</span>
-                <span class="c-mark">
-                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m5 13 4 4L19 7" />
-                  </svg>
-                  Passed
-                </span>
-              </div>
-            ))}
+            {courses.map((course) =>
+              course.desc ? (
+                <div class="course" data-scrub="rise">
+                  <button class="course-row is-toggle" type="button" aria-expanded="false">
+                    <span class="c-no">{String(course.index + 1).padStart(2, '0')}</span>
+                    <span class="c-name">{course.name}</span>
+                    <span class="c-toggle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="course-desc">
+                    <p>{course.desc}</p>
+                  </div>
+                </div>
+              ) : (
+                <div class="course">
+                  <div class="course-row">
+                    <span class="c-no">{String(course.index + 1).padStart(2, '0')}</span>
+                    <span class="c-name">{course.name}</span>
+                  </div>
+                </div>
+              )
+            )}
           </section>
         )
       }
@@ -165,6 +222,15 @@ const statusStamp = inProgress ? 'IN PROGRESS' : 'COMPLETED';
     <a class="back" href="/education/">← All education</a>
   </article>
 </BaseLayout>
+
+<script>
+  // expand/collapse course descriptions
+  document.addEventListener('click', (event) => {
+    const row = (event.target as HTMLElement).closest<HTMLButtonElement>('button.course-row');
+    if (!row) return;
+    row.setAttribute('aria-expanded', row.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+  });
+</script>
 
 <style>
   .transcript {
@@ -343,13 +409,38 @@ const statusStamp = inProgress ? 'IN PROGRESS' : 'COMPLETED';
     margin-bottom: var(--space-2xs);
   }
 
+  .course {
+    border-bottom: 1px dashed var(--border);
+  }
+
   .course-row {
     display: grid;
     grid-template-columns: 1.6rem 1fr auto;
     align-items: center;
     gap: var(--space-s);
-    padding: var(--space-xs) 0;
-    border-bottom: 1px dashed var(--border);
+    width: 100%;
+    padding: var(--space-xs) var(--space-xs);
+    margin-inline: calc(var(--space-xs) * -1);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    /* a left accent bar that grows in on hover/open + a slide */
+    box-shadow: inset 0 0 0 0 var(--accent);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  button.course-row {
+    cursor: pointer;
+  }
+
+  button.course-row:hover,
+  button.course-row[aria-expanded='true'] {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+    transform: translateX(4px);
+    box-shadow: inset 3px 0 0 0 var(--accent);
   }
 
   .c-no {
@@ -362,16 +453,60 @@ const statusStamp = inProgress ? 'IN PROGRESS' : 'COMPLETED';
     font-weight: 600;
   }
 
-  .c-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
+  /* the expand/retract chevron - lights up on hover/open */
+  .c-toggle {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    transition: transform 0.25s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  button.course-row:hover .c-toggle {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  button.course-row[aria-expanded='true'] .c-toggle {
+    transform: rotate(180deg);
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* the description panel slides open */
+  .course-desc {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+
+  .course-row[aria-expanded='true'] + .course-desc {
+    grid-template-rows: 1fr;
+  }
+
+  .course-desc > p {
+    overflow: hidden;
+    margin: 0;
+    color: var(--text-muted);
     font-size: var(--step--1);
-    font-weight: 700;
-    color: #1f8a5f;
-    border: 1.5px solid #1f8a5f;
-    border-radius: 999px;
-    padding: 0 var(--space-s);
+    padding-left: calc(1.6rem + var(--space-s));
+  }
+
+  .course-row[aria-expanded='true'] + .course-desc > p {
+    padding-bottom: var(--space-s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .course-row,
+    .c-toggle,
+    .course-desc {
+      transition: none;
+    }
   }
 
   .block h2 {

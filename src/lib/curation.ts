@@ -74,7 +74,7 @@ export function assertFeaturedPagesExist(pageGlobs: Record<string, unknown>): vo
 /* ------------------------------------------------------------------ */
 
 export const NAV_ITEMS = [
-  { label: 'Journey', href: '/#journey' },
+  { label: 'Journey', href: '/journey/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Experience', href: '/experience/' },
   { label: 'Education', href: '/education/' },

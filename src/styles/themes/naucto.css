@@ -1,36 +1,98 @@
-/* Naucto — fantasy console night.
-   Grounded in the pixel moon logo + TIC-80/PICO-8 style limited palettes. */
+/* GAME family (Naucto, Electrain, and the school games) - a pixel-art arcade
+   night: warm-dark indigo, Press Start 2P headings, neon moon-yellow +
+   console-blue, CRT scanlines and a pixel grid. Shares the site's sticker
+   DNA (borders, shadows, grain, body font) but turns the dial to "arcade". */
 [data-theme='naucto'] {
-  --bg: #1a1c2c;
-  --bg-raised: #29366f;
-  --bg-overlay: #29366fe6;
-  --text: #f4f4f4;
-  --text-muted: #94b0c2;
-  --accent: #e0d068;
-  --accent-2: #41a6f6;
-  --on-accent: #1a1c2c;
-  --border: #3b5dc9;
-  --shadow-color: rgb(0 0 0 / 0.5);
+  --bg: #1d1b2e;
+  --bg-raised: #2a2742;
+  --bg-overlay: #2a2742ee;
+  --text: #f4f1ea;
+  --text-muted: #a9a6c2;
+  --ink: #f2ead4;
+  --accent: #ffd34d;
+  --accent-2: #5aa6f0;
+  --on-accent: #1d1b2e;
+  --border: #45406a;
+  --shadow-color: rgb(0 0 0 / 0.55);
 
   --console-pink: #ef7d57;
-  --console-green: #38b764;
+  --console-green: #4cc06a;
 
   --font-display: 'Press Start 2P', 'Space Grotesk', monospace;
-  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --theme-color: #1d1b2e;
 
-  --radius: 0px;
-  --radius-sm: 0px;
-  --shadow: 4px 4px 0 rgb(0 0 0 / 0.4);
-  --motif-bg: none;
+  /* pixel grid + neon corner glows */
+  --motif-bg: linear-gradient(rgb(90 166 240 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(90 166 240 / 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 0%, rgb(255 211 77 / 0.1), transparent 42%),
+    radial-gradient(ellipse at 88% 100%, rgb(90 166 240 / 0.1), transparent 45%);
 
   color-scheme: dark;
 }
 
-/* Pixel display font runs huge — compensate. */
+[data-theme='naucto'] body {
+  background-size: 22px 22px, 22px 22px, auto, auto;
+}
+
+/* the pixel font is wide - rein the headings in so they never overflow */
 [data-theme='naucto'] h1,
 [data-theme='naucto'] h2,
 [data-theme='naucto'] h3 {
-  line-height: 1.5;
+  font-family: 'Press Start 2P', monospace;
+  line-height: 1.55;
   letter-spacing: 0;
-  font-size: 0.8em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+[data-theme='naucto'] h1 {
+  font-size: clamp(1.05rem, 0.9rem + 1.4vw, 1.9rem);
+}
+
+[data-theme='naucto'] h2 {
+  font-size: clamp(0.85rem, 0.78rem + 0.7vw, 1.25rem);
+}
+
+[data-theme='naucto'] h3 {
+  font-size: clamp(0.72rem, 0.68rem + 0.4vw, 0.95rem);
+}
+
+/* neon accent links/buttons get a soft glow */
+[data-theme='naucto'] .pixel-label {
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 0;
+}
+
+/* page-level CRT scanlines + vignette (only when the whole page is Naucto) */
+html[data-theme='naucto'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.12) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme='naucto'] body::after {
+    animation: crt-flicker 5s steps(60) infinite;
+  }
+}
+
+@keyframes crt-flicker {
+  0%,
+  97%,
+  100% {
+    opacity: 0.5;
+  }
+  98% {
+    opacity: 0.38;
+  }
 }

@@ -1,29 +1,32 @@
-/* Klesia anomaly detection — institutional insurance data science, matching
-   the Klesia company identity: warm paper, taupe wordmark ink, the orange
-   swoosh as accent, with a risk-red reserved for anomaly signals. */
+/* Klesia anomaly detection - institutional insurance data science: warm
+   paper, taupe ink, the orange swoosh as accent, a risk-red for anomalies.
+   Structure inherited from :root. */
 [data-theme='klesia'] {
-  --bg: #f8f5f1;
+  --bg: #f6f2ed;
   --bg-raised: #ffffff;
   --bg-overlay: #ffffffee;
-  --text: #564b4b;
-  --text-muted: #8a7d7a;
-  --ink: #564b4b;
+  --text: #463c3c;
+  --text-muted: #877a77;
+  --ink: #463c3c;
   --accent: #f59c00;
-  --accent-2: #564b4b;
+  --accent-2: #6f6160;
   --on-accent: #2c2424;
   --border: #e3dad1;
-  --shadow-color: rgb(86 75 75 / 0.16);
+  --shadow-color: rgb(86 75 75 / 0.18);
 
   /* anomaly / risk signal */
   --alert: #d6454f;
 
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --theme-color: #f6f2ed;
 
-  --radius: 10px;
-  --radius-sm: 5px;
-  --shadow: 0 1px 3px var(--shadow-color), 0 10px 26px -14px var(--shadow-color);
-  --motif-bg: radial-gradient(ellipse at 90% -10%, rgb(245 156 0 / 0.1), transparent 45%);
+  /* shared AI-family neural node grid + the orange swoosh glow */
+  --motif-bg: radial-gradient(circle, rgb(70 60 60 / 0.07) 1.4px, transparent 1.6px),
+    radial-gradient(ellipse at 90% -10%, rgb(245 156 0 / 0.1), transparent 45%);
 
   color-scheme: light;
+}
+
+[data-theme='klesia'] body {
+  background-size: 26px 26px, auto;
 }
