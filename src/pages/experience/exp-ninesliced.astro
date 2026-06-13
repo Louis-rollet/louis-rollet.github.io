@@ -9,6 +9,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
 import LiteYouTube from '@components/LiteYouTube.astro';
 import Splash from '@components/Splash.astro';
+import OrgEntry from '@components/OrgEntry.astro';
 import { getExperienceById, getProject, formatRange } from '@lib/portfolio';
 import { PROJECT_LOGO } from '@lib/themes';
 import { projectHref } from '@lib/curation';
@@ -17,6 +18,16 @@ import '@fontsource-variable/baloo-2/index.css';
 
 const experience = getExperienceById('exp-ninesliced');
 const mascot = getImage('icons/modding/modding/ninesliced-modding-mascot');
+
+const startYear = Number(experience.startDate.slice(0, 4));
+const startMonth = Number(experience.startDate.slice(5, 7) || '1');
+const now = new Date();
+const months = Math.max((now.getFullYear() - startYear) * 12 + (now.getMonth() + 1 - startMonth) + 1, 1);
+const stats = [
+  { value: `${months}+`, label: 'months' },
+  { value: '4', label: 'mods & games' },
+  { value: '824K+', label: 'downloads' },
+];
 
 const showcases = [
   {
@@ -51,6 +62,7 @@ const minis = [
   ogType="article"
   org="ninesliced"
 >
+  <OrgEntry org="ninesliced" label="Ninesliced" sub="Game Programmer" logoSrc={mascot?.src} />
   <article class="ns">
     {/* the brand-orange lives in this band; the rest of the page stays calm */}
     <header class="ns-hero">
@@ -65,6 +77,17 @@ const minis = [
         <a class="ns-btn" href="https://ninesliced.com/" rel="noopener noreferrer" target="_blank">
           ninesliced.com ↗
         </a>
+
+        <dl class="ns-stats">
+          {
+            stats.map((stat) => (
+              <div class="ns-stat" data-scrub="rise">
+                <dd data-countup>{stat.value}</dd>
+                <dt>{stat.label}</dt>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </header>
 
@@ -263,6 +286,39 @@ const minis = [
   .ns-btn:active {
     transform: translateY(2px);
     box-shadow: 0 2px 0 #33303c;
+  }
+
+  /* count-up stat chips on the orange hero band */
+  .ns-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-m);
+    margin: var(--space-xl) 0 0;
+  }
+
+  .ns-stat {
+    background: #fbeec6;
+    border: 2.5px solid #33303c;
+    border-radius: 16px;
+    padding: var(--space-s) var(--space-l);
+    min-width: 7rem;
+    box-shadow: 0 5px 0 #33303c;
+  }
+
+  .ns-stat dd {
+    margin: 0;
+    font-family: 'Baloo 2 Variable', 'Baloo 2', var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-3);
+    color: #d95818;
+    line-height: 1;
+  }
+
+  .ns-stat dt {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: #6e5340;
   }
 
   .ns-btn-sm {

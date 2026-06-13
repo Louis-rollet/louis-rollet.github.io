@@ -1,8 +1,15 @@
 ---
+/**
+ * Education detail page styled as an official academic transcript - a paper
+ * document with a seal, a GPA stamp, a coursework ledger that rows in on
+ * scroll, distinctions and an enrolment-status stamp. Deliberately distinct
+ * from the experience pages while keeping the org colour, flourish and the
+ * themed entry gate.
+ */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
-import Splash from '@components/Splash.astro';
 import OrgFlourish from '@components/OrgFlourish.astro';
+import OrgEntry from '@components/OrgEntry.astro';
 import { getEducation, getProjectById, formatRange } from '@lib/portfolio';
 import { ORG_OF, ORG_LOGO, getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { projectHref } from '@lib/curation';
@@ -22,6 +29,9 @@ const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
 const related = (education.relatedProjectIds ?? [])
   .map((id) => getProjectById(id))
   .filter((p) => p !== undefined);
+
+const inProgress = education.status === 'current' || education.status === 'in_progress';
+const statusStamp = inProgress ? 'IN PROGRESS' : 'COMPLETED';
 ---
 
 <BaseLayout
@@ -30,56 +40,75 @@ const related = (education.relatedProjectIds ?? [])
   ogType="article"
   {org}
 >
-  <article class="container org-page" data-org={org}>
-    <header class="edu-hero">
-      <OrgFlourish {org} />
-      <div class="org-mark" aria-hidden="true">
-        <Splash color="var(--accent)" variant={3} opacity={0.18} rotate={20} />
+  <OrgEntry {org} label={education.institution} sub={education.degreeOrProgram} logoSrc={orgLogo?.src} />
+  <article class="container org-page transcript" data-org={org}>
+    <OrgFlourish {org} />
+
+    <div class="sheet">
+      <span class="punch p1" aria-hidden="true"></span>
+      <span class="punch p2" aria-hidden="true"></span>
+      <span class="punch p3" aria-hidden="true"></span>
+
+      <header class="sheet-head">
+        <div class="seal" aria-hidden="true">
+          {
+            orgLogo ? (
+              <img src={orgLogo.src} alt="" width="48" height="48" />
+            ) : (
+              <span class="seal-mono">{education.institution[0]}</span>
+            )
+          }
+          <span class="seal-ring"></span>
+        </div>
+        <div class="head-text">
+          <p class="doc-label">Official transcript</p>
+          <h1>{education.institution}</h1>
+          <p class="program">{education.degreeOrProgram}</p>
+          <p class="terms">
+            {formatRange(education.startDate, education.endDate)}
+            {education.location && ` · ${education.location}`}
+          </p>
+        </div>
         {
-          orgLogo ? (
-            <img
-              src={orgLogo.src}
-              alt=""
-              width={orgLogo.width ?? 64}
-              height={orgLogo.height ?? 64}
-            />
-          ) : (
-            <span class="org-monogram">{education.institution[0]}</span>
+          education.gpa && (
+            <div class="gpa">
+              <span class="gpa-num" data-countup>{education.gpa}</span>
+              <span class="gpa-label">GPA</span>
+            </div>
           )
         }
-      </div>
-      <div>
-        <p class="kind">{education.type}</p>
-        <h1>{education.institution}</h1>
-        <p class="program">{education.degreeOrProgram}</p>
-        <p class="meta">
-          {formatRange(education.startDate, education.endDate)}
-          {education.location && ` · ${education.location}`}
-          {education.gpa && ` · GPA ${education.gpa}`}
-        </p>
-        {education.description && <p class="summary">{education.description}</p>}
-      </div>
-    </header>
+      </header>
 
-    <div class="body">
+      {education.description && <p class="abstract">{education.description}</p>}
+
       {
         education.courses && education.courses.length > 0 && (
-          <section aria-label="Coursework">
-            <h2>Coursework</h2>
-            <ul class="chips">
-              {education.courses.map((course) => (
-                <li data-scrub="rise">{course}</li>
-              ))}
-            </ul>
+          <section class="ledger" aria-label="Coursework">
+            <div class="ledger-head">
+              <span>Course</span>
+              <span class="col-status">Result</span>
+            </div>
+            {education.courses.map((course, index) => (
+              <div class="course-row" data-scrub="rise" style={`--row: ${index}`}>
+                <span class="c-no">{String(index + 1).padStart(2, '0')}</span>
+                <span class="c-name">{course}</span>
+                <span class="c-mark">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7" />
+                  </svg>
+                  Passed
+                </span>
+              </div>
+            ))}
           </section>
         )
       }
 
       {
         education.highlights && education.highlights.length > 0 && (
-          <section aria-label="Highlights">
-            <h2>Highlights</h2>
-            <ul class="list">
+          <section class="block" aria-label="Distinctions">
+            <h2>Distinctions</h2>
+            <ul class="distinctions">
               {education.highlights.map((item) => (
                 <li data-scrub="rise">{item}</li>
               ))}
@@ -90,8 +119,8 @@ const related = (education.relatedProjectIds ?? [])
 
       {
         education.activities && education.activities.length > 0 && (
-          <section aria-label="Activities">
-            <h2>Campus life</h2>
+          <section class="block" aria-label="Activities">
+            <h2>Extracurricular</h2>
             <ul class="chips">
               {education.activities.map((activity) => (
                 <li>{activity}</li>
@@ -101,117 +130,273 @@ const related = (education.relatedProjectIds ?? [])
         )
       }
 
-      <TimelinePath timeline={education.timeline} title="How it unfolded" />
-
-      {
-        related.length > 0 && (
-          <section aria-label="Related projects">
-            <h2>Projects built there</h2>
-            <div class="related">
-              {related.map((project) => {
-                const theme = getProjectTheme(project.slug);
-                const logoKey = PROJECT_LOGO[project.slug];
-                const logo = logoKey ? getImage(logoKey) : undefined;
-                return (
-                  <a class="related-card" data-theme={theme.id} href={projectHref(project.slug)}>
-                    {logo && <img src={logo.src} alt="" width="36" height="36" loading="lazy" />}
-                    <span>
-                      <span class="related-title">{project.title}</span>
-                      <span class="related-desc">{project.subtitle ?? project.category}</span>
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-        )
-      }
-
-      <a class="back" href="/education/">← All education</a>
+      <div class="sheet-foot">
+        <span class="signature">Recorded for L. Rollet</span>
+        <span class:list={['status-stamp', { progress: inProgress }]}>{statusStamp}</span>
+      </div>
     </div>
+
+    {
+      related.length > 0 && (
+        <section class="block" aria-label="Related projects">
+          <h2 class="outside">Projects built during this curriculum</h2>
+          <div class="related">
+            {related.map((project) => {
+              const theme = getProjectTheme(project.slug);
+              const logoKey = PROJECT_LOGO[project.slug];
+              const logo = logoKey ? getImage(logoKey) : undefined;
+              return (
+                <a class="related-card" data-theme={theme.id} href={projectHref(project.slug)}>
+                  {logo && <img src={logo.src} alt="" width="36" height="36" loading="lazy" />}
+                  <span>
+                    <span class="related-title">{project.title}</span>
+                    <span class="related-desc">{project.subtitle ?? project.category}</span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
+
+    <TimelinePath timeline={education.timeline} title="Academic record" />
+
+    <a class="back" href="/education/">← All education</a>
   </article>
 </BaseLayout>
 
 <style>
-  .edu-hero {
+  .transcript {
     position: relative;
-    display: flex;
-    gap: var(--space-l);
-    align-items: flex-start;
-    padding-block: var(--space-2xl) var(--space-xl);
-    border-bottom: 4px solid var(--accent);
-    margin-bottom: var(--space-xl);
+    padding-block: var(--space-2xl) var(--space-2xl);
+    display: grid;
+    gap: var(--space-2xl);
   }
 
-  .org-mark {
+  /* the paper document */
+  .sheet {
+    position: relative;
+    background: var(--bg-raised);
+    border: 2px solid var(--ink, var(--border));
+    border-radius: 6px;
+    padding: var(--space-xl) var(--space-xl) var(--space-l) calc(var(--space-xl) + 1.2rem);
+    box-shadow: 6px 8px 0 rgb(32 36 58 / 0.14);
+    /* faint ruled paper lines + a red margin rule */
+    background-image: repeating-linear-gradient(
+      var(--bg-raised) 0 2.1rem,
+      color-mix(in srgb, var(--accent) 12%, transparent) 2.1rem 2.15rem
+    );
+    overflow: hidden;
+  }
+
+  .sheet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1.6rem;
+    width: 2px;
+    background: color-mix(in srgb, var(--accent-2, #d6454f) 55%, transparent);
+  }
+
+  /* punched holes down the left margin */
+  .punch {
+    position: absolute;
+    left: 0.55rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+
+  .p1 {
+    top: 18%;
+  }
+  .p2 {
+    top: 50%;
+  }
+  .p3 {
+    top: 82%;
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-l);
+    border-bottom: 2.5px solid var(--ink, var(--border));
+    padding-bottom: var(--space-m);
+    margin-bottom: var(--space-m);
+  }
+
+  .seal {
+    position: relative;
     display: grid;
     place-items: center;
-    width: 88px;
-    height: 64px;
+    width: 4.5rem;
+    height: 4.5rem;
     flex-shrink: 0;
-    position: relative;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
   }
 
-  .org-mark img {
-    width: auto;
-    max-width: 88px;
-    max-height: 64px;
+  .seal img {
+    width: 2.6rem;
+    height: 2.6rem;
     object-fit: contain;
   }
 
-  .org-monogram {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: var(--radius);
-    background: var(--accent);
-    color: var(--on-accent);
+  .seal-mono {
     font-family: var(--font-display);
-    font-size: var(--step-3);
-    font-weight: 700;
-    box-shadow: var(--shadow-sticker);
+    font-weight: 800;
+    font-size: var(--step-2);
+    color: var(--accent);
   }
 
-  .kind {
-    color: var(--text-muted);
-    font-size: var(--step--1);
+  .seal-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed var(--accent);
+    animation: seal-turn 24s linear infinite;
+  }
+
+  @keyframes seal-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .doc-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: var(--space-xs);
+    color: var(--text-muted);
   }
 
   h1 {
     font-size: var(--step-3);
-    margin-bottom: var(--space-2xs);
+    line-height: 1.1;
+    margin-block: 2px;
   }
 
   .program {
     font-family: var(--font-display);
     font-weight: 600;
     color: var(--accent);
-    margin-bottom: var(--space-xs);
   }
 
-  .meta {
+  .terms {
     color: var(--text-muted);
-    margin-bottom: var(--space-m);
+    font-size: var(--step--1);
   }
 
-  .summary {
-    font-size: var(--step-1);
-    max-width: 48rem;
-  }
-
-  .body {
+  /* GPA stamp, top-right */
+  .gpa {
+    margin-left: auto;
+    flex-shrink: 0;
     display: grid;
-    gap: var(--space-2xl);
-    padding-bottom: var(--space-xl);
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border: 3px solid var(--accent);
+    border-radius: 12px;
+    transform: rotate(4deg);
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-raised));
   }
 
-  h2 {
+  .gpa-num {
+    font-family: var(--font-display);
+    font-weight: 800;
     font-size: var(--step-2);
-    margin-bottom: var(--space-m);
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .gpa-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+  }
+
+  .abstract {
+    max-width: 52rem;
+    margin-bottom: var(--space-l);
+    color: var(--text);
+  }
+
+  /* coursework ledger */
+  .ledger {
+    margin-bottom: var(--space-l);
+  }
+
+  .ledger-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: var(--space-2xs);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .course-row {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr auto;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-xs) 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .c-no {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .c-name {
+    font-weight: 600;
+  }
+
+  .c-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: #1f8a5f;
+    border: 1.5px solid #1f8a5f;
+    border-radius: 999px;
+    padding: 0 var(--space-s);
+  }
+
+  .block h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-s);
+  }
+
+  .block h2.outside {
+    font-size: var(--step-2);
+  }
+
+  .block {
+    margin-bottom: var(--space-l);
+  }
+
+  .distinctions {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: 1.2em;
+    margin: 0;
+  }
+
+  .distinctions li::marker {
+    content: '★ ';
+    color: var(--accent);
   }
 
   .chips {
@@ -229,28 +414,58 @@ const related = (education.relatedProjectIds ?? [])
     border-radius: var(--radius-sm);
     padding: var(--space-2xs) var(--space-s);
     font-size: var(--step--1);
-    background: var(--bg-raised);
+    background: var(--bg);
   }
 
-  .list {
-    display: grid;
-    gap: var(--space-xs);
-    padding-left: 1.2em;
-    margin: 0;
-    max-width: 50rem;
+  .sheet-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    border-top: 2.5px solid var(--ink, var(--border));
+    padding-top: var(--space-m);
+    margin-top: var(--space-m);
   }
 
-  .list li::marker {
-    color: var(--accent);
+  .signature {
+    font-family: 'Alegreya Variable', Georgia, serif;
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--text-muted);
   }
 
+  /* official status stamp */
+  .status-stamp {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    font-size: var(--step-0);
+    color: #1f8a5f;
+    border: 3px solid #1f8a5f;
+    border-radius: 8px;
+    padding: 0.15em 0.6em;
+    transform: rotate(-7deg);
+    opacity: 0.92;
+  }
+
+  .status-stamp.progress {
+    color: #c77d12;
+    border-color: #c77d12;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seal-ring {
+      animation: none;
+    }
+  }
+
+  /* related projects (outside the sheet) */
   .related {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
     gap: var(--space-m);
   }
 
-  /* each related card previews its project's theme */
   .related-card {
     display: flex;
     gap: var(--space-s);
@@ -298,8 +513,12 @@ const related = (education.relatedProjectIds ?? [])
   }
 
   @media (max-width: 560px) {
-    .edu-hero {
-      flex-direction: column;
+    .sheet-head {
+      flex-wrap: wrap;
+    }
+
+    .gpa {
+      margin-left: 0;
     }
   }
 </style>

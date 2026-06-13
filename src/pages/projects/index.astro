@@ -105,6 +105,9 @@ const shelves = SHELVES.map((shelf) => ({
                   <a
                     class="cart"
                     data-theme={theme.id}
+                    data-boot
+                    data-title={project.title}
+                    data-logo={logo?.src ?? ''}
                     href={`/projects/${project.slug}/`}
                     transition:name={morph ? `proj-${project.slug}` : undefined}
                     style={`--tilt: ${tilt}deg`}
@@ -171,6 +174,7 @@ const shelves = SHELVES.map((shelf) => ({
               )}
             </div>
             <div class="shelf-bar" aria-hidden="true"></div>
+            <span class="shelf-more" aria-hidden="true">→</span>
 
             {shelf.projects
               .filter(({ hasPage }) => !hasPage)
@@ -223,14 +227,45 @@ const shelves = SHELVES.map((shelf) => ({
 <script>
   import { navigate } from 'astro:transitions/client';
 
-  // featured cartridges: play the insert-into-slot animation, then open the
-  // project page once the cartridge has disappeared behind the shelf bar.
+  /* ---- boot sequence: a themed handheld console powers up the cartridge ---- */
+  function playBoot(link: HTMLAnchorElement) {
+    const theme = link.dataset.theme ?? 'louis';
+    const title = link.dataset.title ?? '';
+    const logo = link.dataset.logo ?? '';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'boot-overlay';
+    overlay.dataset.theme = theme;
+    overlay.innerHTML = `
+      <div class="boot-console">
+        <div class="boot-slot">
+          <span class="boot-cart">
+            ${logo ? `<img src="${logo}" alt="" />` : `<span class="boot-cart-mono">${title.charAt(0)}</span>`}
+          </span>
+          <span class="boot-slot-lip"></span>
+        </div>
+        <div class="boot-screen">
+          <span class="boot-scanlines"></span>
+          <span class="boot-flash"></span>
+          <span class="boot-content">
+            ${logo ? `<img class="boot-screen-logo" src="${logo}" alt="" />` : ''}
+            <span class="boot-title">${title}</span>
+            <span class="boot-status">LOADING<i>.</i><i>.</i><i>.</i></span>
+            <span class="boot-bar"><i></i></span>
+          </span>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+    return overlay;
+  }
+
+  // featured cartridges: play the boot-up sequence, then open the project page.
   // Capture phase + stopPropagation beats ClientRouter's own click handler,
   // which would otherwise navigate instantly.
   document.addEventListener(
     'click',
     (event) => {
-      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a.cart');
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-boot]');
       if (!link) return;
       const mouse = event as MouseEvent;
       if (mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey || mouse.button !== 0) {
@@ -238,25 +273,38 @@ const shelves = SHELVES.map((shelf) => ({
       }
       event.preventDefault();
       event.stopPropagation();
-      if (link.classList.contains('is-loading')) return;
+      if (link.dataset.booting) return;
+      link.dataset.booting = 'true';
 
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
         navigate(link.href);
         return;
       }
 
-      link.classList.add('is-loading');
-      setTimeout(() => {
-        // the clipped cartridge would make a glitchy morph snapshot
-        link.style.viewTransitionName = 'none';
-        navigate(link.href);
-      }, 680);
+      // the morph snapshot would fight the boot overlay - drop it for this nav
+      link.style.viewTransitionName = 'none';
+      const overlay = playBoot(link);
+
+      // reveal step triggers the CRT power-on midway through
+      window.setTimeout(() => overlay.classList.add('is-on'), 950);
+      // navigate once the screen is lit and covering everything
+      window.setTimeout(() => navigate(link.href), 1850);
     },
     { capture: true }
   );
 
-  // cartridge trays: insert/eject with a slide animation; deep links like
-  // /projects/#zappy open the right tray and spotlight its cartridge
+  /* ---- shelves: flag the ones that can still scroll sideways ---- */
+  function refreshShelfHints() {
+    document.querySelectorAll<HTMLElement>('.shelf').forEach((shelf) => {
+      const row = shelf.querySelector<HTMLElement>('.shelf-row');
+      if (!row) return;
+      const more = row.scrollWidth - row.clientWidth - row.scrollLeft > 24;
+      shelf.classList.toggle('can-scroll', more);
+    });
+  }
+
+  /* ---- cartridge trays: insert/eject with a slide animation; deep links
+     like /projects/#zappy open the right tray and spotlight its cartridge --- */
   function closeTray(tray: HTMLElement) {
     tray.style.maxHeight = '0px';
     tray.addEventListener(
@@ -319,8 +367,19 @@ const shelves = SHELVES.map((shelf) => ({
     if (slug && document.getElementById(`tray-${slug}`)) openTray(slug, true);
   }
 
-  document.addEventListener('astro:page-load', openFromHash);
+  function setupShelves() {
+    refreshShelfHints();
+    document.querySelectorAll<HTMLElement>('.shelf-row').forEach((row) => {
+      row.addEventListener('scroll', refreshShelfHints, { passive: true });
+    });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    openFromHash();
+    setupShelves();
+  });
   window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('resize', refreshShelfHints, { passive: true });
 </script>
 
 <style>
@@ -377,36 +436,86 @@ const shelves = SHELVES.map((shelf) => ({
     font-size: var(--step--1);
   }
 
+  /* the shelf is a horizontal rack: it scrolls sideways whenever the
+     cartridges overflow (long shelves on desktop, any shelf on phones), and
+     shows no scrollbar when they fit. Generous vertical padding leaves room
+     for the hover lift without clipping it. */
   .shelf-row {
     display: flex;
     align-items: flex-end;
     gap: var(--space-m);
-    padding: var(--space-m) var(--space-s) 0;
-    /* desktop: everything fits, nothing may scroll (no stray scrollbars) */
-    overflow: visible;
+    /* tiny bottom pad: the cartridges rest right on the shelf bar below */
+    padding: 1.75rem var(--space-2xs) 0.35rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent;
   }
 
-  /* narrow screens: the shelf scrolls sideways like a real rack */
-  @media (max-width: 1100px) {
-    .shelf-row {
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding-top: var(--space-l);
-      padding-bottom: var(--space-2xs);
-      scroll-snap-type: x proximity;
-      scrollbar-width: thin;
+  .shelf-row::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .shelf-row::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 999px;
+  }
+
+  /* peeking "more →" hint sits at the right edge while a shelf can scroll */
+  .shelf {
+    position: relative;
+    /* min-width:0 lets the shelf shrink below its cartridges' total width as
+       a grid item, so the row's own overflow-x scroll engages instead of the
+       whole shelf widening (and getting clipped by the page) */
+    min-width: 0;
+  }
+
+  .shelf-more {
+    position: absolute;
+    /* sits on the cartridge band at the right edge of a scrollable shelf */
+    top: 9.5rem;
+    right: -0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 2px solid var(--ink, var(--border));
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-sticker);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 4;
+  }
+
+  .shelf.can-scroll .shelf-more {
+    opacity: 0.95;
+    animation: more-nudge 1.5s ease-in-out infinite;
+  }
+
+  @keyframes more-nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
     }
   }
 
   .shelf-bar {
     position: relative;
-    /* the bar sits in front of inserting cartridges: they vanish behind it */
+    /* the bar sits in front and rides up over the cartridge feet, so the
+       cartridges visibly rest on (and tuck behind) the shelf */
     z-index: 3;
-    height: 16px;
+    height: 18px;
     border-radius: 8px;
     background: var(--ink);
     box-shadow: 5px 6px 0 rgb(32 36 58 / 0.18);
-    margin-top: -4px;
+    margin-top: -0.9rem;
   }
 
   /* ---------------- cartridge ---------------- */
@@ -414,6 +523,8 @@ const shelves = SHELVES.map((shelf) => ({
     position: relative;
     flex: 0 0 auto;
     width: clamp(9.5rem, 12vw, 11rem);
+    /* fixed height so every cartridge sits level on the shelf */
+    height: 15.5rem;
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
@@ -436,13 +547,13 @@ const shelves = SHELVES.map((shelf) => ({
 
   .cart:hover,
   .cart:focus-visible {
-    transform: rotate(0deg) translateY(-14px);
-    box-shadow: 6px 18px 0 -6px rgb(32 36 58 / 0.22);
+    transform: rotate(0deg) translateY(-18px);
+    box-shadow: 6px 22px 0 -6px rgb(32 36 58 / 0.22);
     z-index: 2;
   }
 
   .cart:active {
-    transform: rotate(0deg) translateY(-4px);
+    transform: rotate(0deg) translateY(-6px);
   }
 
   .cart.is-inserted {
@@ -450,29 +561,28 @@ const shelves = SHELVES.map((shelf) => ({
     box-shadow: 3px 2px 0 rgb(32 36 58 / 0.18);
   }
 
-  /* the page-open ritual: lift, breathe, then sink into the slot behind the
-     shelf bar (clip-path swallows the cartridge as it descends) */
-  .cart.is-loading {
-    animation: cart-insert 0.68s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
-    z-index: 0;
-    pointer-events: none;
+  /* gold star marks cartridges that open a full project page */
+  .cart-star {
+    position: absolute;
+    top: -0.7rem;
+    right: -0.5rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.85rem;
+    border: 2px solid var(--ink, var(--border));
+    box-shadow: 2px 2px 0 rgb(32 36 58 / 0.2);
+    transform: rotate(8deg);
+    transition: transform 0.2s ease;
   }
 
-  @keyframes cart-insert {
-    0% {
-      transform: rotate(0deg) translateY(-14px);
-      clip-path: inset(-30px -30px 0 -30px);
-      box-shadow: 6px 18px 0 -6px rgb(32 36 58 / 0.22);
-    }
-    28% {
-      transform: rotate(-1.2deg) translateY(-20px);
-      clip-path: inset(-30px -30px 0 -30px);
-    }
-    100% {
-      transform: rotate(0deg) translateY(78px);
-      clip-path: inset(-30px -30px 100% -30px);
-      box-shadow: 0 0 0 rgb(32 36 58 / 0);
-    }
+  .cart:hover .cart-star {
+    transform: rotate(0deg) scale(1.12);
   }
 
   /* deep-link spotlight pulse, themed per cartridge */
@@ -506,12 +616,14 @@ const shelves = SHELVES.map((shelf) => ({
     margin-bottom: var(--space-2xs);
   }
 
-  /* label window with the box art */
+  /* label window with the box art - grows to fill any slack so the card
+     is always full (no themed background gap at the bottom) */
   .cart-window {
     display: grid;
     place-items: center;
     width: 100%;
-    aspect-ratio: 5 / 3.4;
+    flex: 1 1 auto;
+    min-height: 5rem;
     background: var(--bg-raised);
     border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
@@ -547,7 +659,12 @@ const shelves = SHELVES.map((shelf) => ({
     font-size: 0.72rem;
     color: var(--text-muted);
     line-height: 1.3;
-    min-height: 2em;
+    /* clamp to two lines so titles/subtitles never change the card height */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .cart-cta {
@@ -665,5 +782,285 @@ const shelves = SHELVES.map((shelf) => ({
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--text-muted);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* boot overlay: a themed handheld console powers up the cartridge     */
+  /* ------------------------------------------------------------------ */
+  :global(.boot-overlay) {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    background-image: var(--motif-bg);
+    animation: boot-in 0.32s ease both;
+  }
+
+  @keyframes boot-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  :global(.boot-console) {
+    width: min(24rem, 82vw);
+    display: grid;
+    justify-items: center;
+    animation: console-pop 0.45s cubic-bezier(0.34, 1.5, 0.5, 1) both;
+  }
+
+  @keyframes console-pop {
+    from {
+      opacity: 0;
+      transform: translateY(26px) scale(0.92);
+    }
+  }
+
+  /* the slot the cartridge drops into */
+  :global(.boot-slot) {
+    position: relative;
+    width: 62%;
+    height: 5.5rem;
+    z-index: 2;
+  }
+
+  :global(.boot-cart) {
+    position: absolute;
+    left: 50%;
+    bottom: 0.2rem;
+    width: 7.5rem;
+    height: 8.5rem;
+    margin-left: -3.75rem;
+    display: grid;
+    place-items: center;
+    background: var(--bg-raised);
+    border: 3px solid var(--ink, var(--border));
+    border-radius: 12px 12px 5px 5px;
+    box-shadow: 4px 6px 0 rgb(32 36 58 / 0.25);
+    /* clipped by the slot lip below; starts hovering, then drops in */
+    animation: cart-drop 0.85s cubic-bezier(0.5, 0, 0.5, 1) 0.35s both;
+  }
+
+  :global(.boot-cart img) {
+    width: 3.4rem;
+    height: 3.4rem;
+    object-fit: contain;
+  }
+
+  :global(.boot-cart-mono) {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  @keyframes cart-drop {
+    0% {
+      transform: translateY(-5.2rem) rotate(-2deg);
+    }
+    55% {
+      transform: translateY(-5.2rem) rotate(-2deg);
+    }
+    82% {
+      transform: translateY(2.1rem) rotate(0deg);
+    }
+    90% {
+      transform: translateY(1.7rem);
+    }
+    100% {
+      transform: translateY(2rem);
+    }
+  }
+
+  /* the slot mouth, drawn in front so the cartridge seats behind it */
+  :global(.boot-slot-lip) {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 9rem;
+    height: 1.5rem;
+    margin-left: -4.5rem;
+    background: var(--ink);
+    border-radius: 6px;
+    box-shadow: inset 0 4px 6px rgb(0 0 0 / 0.45);
+    z-index: 3;
+  }
+
+  /* the console screen below the slot */
+  :global(.boot-screen) {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-top: -0.4rem;
+    overflow: hidden;
+    background: #05060a;
+    border: 4px solid var(--ink, #222);
+    border-radius: 16px;
+    box-shadow: 0 10px 0 rgb(32 36 58 / 0.25), inset 0 0 40px rgb(0 0 0 / 0.7);
+  }
+
+  :global(.boot-scanlines) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.05) 0 1px,
+      transparent 1px 3px
+    );
+    opacity: 0;
+  }
+
+  /* the CRT power-on flash: a bright line that snaps open vertically */
+  :global(.boot-flash) {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 3px;
+    background: color-mix(in srgb, var(--accent) 70%, #fff);
+    box-shadow: 0 0 24px 6px color-mix(in srgb, var(--accent) 70%, #fff);
+    transform: translateY(-50%) scaleY(1) scaleX(0);
+    opacity: 0;
+  }
+
+  :global(.boot-content) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    color: var(--accent);
+  }
+
+  :global(.boot-screen-logo) {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 60%, transparent));
+  }
+
+  :global(.boot-title) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    color: color-mix(in srgb, var(--accent) 50%, #fff);
+  }
+
+  :global(.boot-status) {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.2em;
+    color: color-mix(in srgb, var(--accent) 60%, #fff);
+  }
+
+  :global(.boot-status i) {
+    animation: boot-dot 1s steps(1) infinite;
+    opacity: 0;
+  }
+
+  :global(.boot-status i:nth-child(2)) {
+    animation-delay: 0.2s;
+  }
+
+  :global(.boot-status i:nth-child(3)) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes boot-dot {
+    0%,
+    60% {
+      opacity: 1;
+    }
+    61%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  :global(.boot-bar) {
+    width: 60%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    overflow: hidden;
+  }
+
+  :global(.boot-bar i) {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+  }
+
+  /* power-on sequence, triggered ~0.95s in by the .is-on class */
+  :global(.boot-overlay.is-on .boot-flash) {
+    animation: flash-on 0.55s ease forwards;
+  }
+
+  :global(.boot-overlay.is-on .boot-scanlines) {
+    animation: scan-on 0.4s ease 0.35s forwards;
+  }
+
+  :global(.boot-overlay.is-on .boot-content) {
+    animation: content-on 0.4s ease 0.45s forwards;
+  }
+
+  :global(.boot-overlay.is-on .boot-bar i) {
+    animation: bar-fill 0.8s ease 0.5s forwards;
+  }
+
+  @keyframes flash-on {
+    0% {
+      opacity: 1;
+      transform: translateY(-50%) scaleX(0) scaleY(1);
+    }
+    35% {
+      opacity: 1;
+      transform: translateY(-50%) scaleX(1) scaleY(1);
+    }
+    55% {
+      opacity: 1;
+      transform: translateY(-50%) scaleX(1) scaleY(80);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-50%) scaleX(1) scaleY(80);
+    }
+  }
+
+  @keyframes scan-on {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes content-on {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes bar-fill {
+    to {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.boot-overlay),
+    :global(.boot-console),
+    :global(.boot-cart) {
+      animation: none;
+    }
   }
 </style>

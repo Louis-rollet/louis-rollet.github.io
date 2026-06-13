@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import TimelinePath from '@components/timeline/TimelinePath.astro';
 import Splash from '@components/Splash.astro';
 import OrgFlourish from '@components/OrgFlourish.astro';
+import OrgEntry from '@components/OrgEntry.astro';
 import { getExperience, getProjectById, formatRange } from '@lib/portfolio';
 import { ORG_OF, ORG_LOGO, getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { projectHref } from '@lib/curation';
@@ -25,6 +26,23 @@ const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
 const related = (experience.relatedProjectIds ?? [])
   .map((id) => getProjectById(id))
   .filter((p) => p !== undefined);
+
+function monthsBetween(start: string, end: string | null): number {
+  const [sy, sm = '1'] = start.split('-');
+  const e = end ? end.split('-') : [String(new Date().getFullYear()), String(new Date().getMonth() + 1)];
+  return Math.max((Number(e[0]) - Number(sy)) * 12 + (Number(e[1] ?? '1') - Number(sm)) + 1, 1);
+}
+
+const months = monthsBetween(experience.startDate, experience.endDate);
+const stats = [
+  { value: experience.current ? `${months}+` : String(months), label: months > 1 ? 'months' : 'month' },
+  experience.technologies?.length
+    ? { value: String(experience.technologies.length), label: 'technologies' }
+    : null,
+  related.length
+    ? { value: String(related.length), label: related.length > 1 ? 'projects shipped' : 'project shipped' }
+    : null,
+].filter(Boolean) as { value: string; label: string }[];
 ---
 
 <BaseLayout
@@ -33,6 +51,7 @@ const related = (experience.relatedProjectIds ?? [])
   ogType="article"
   {org}
 >
+  <OrgEntry {org} label={experience.organization} sub={experience.role} logoSrc={orgLogo?.src} />
   <article class="container org-page" data-org={org}>
     <header class="exp-hero">
       <OrgFlourish {org} />
@@ -65,6 +84,17 @@ const related = (experience.relatedProjectIds ?? [])
         <p class="summary">{experience.summary}</p>
       </div>
     </header>
+
+    <dl class="stat-row">
+      {
+        stats.map((stat) => (
+          <div class="stat" data-scrub="rise">
+            <dd data-countup>{stat.value}</dd>
+            <dt>{stat.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
 
     <div class="body">
       {
@@ -213,6 +243,40 @@ const related = (experience.relatedProjectIds ?? [])
   .summary {
     font-size: var(--step-1);
     max-width: 48rem;
+  }
+
+  /* animated count-up stat tiles */
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin: 0 0 var(--space-xl);
+  }
+
+  .stat {
+    flex: 1 1 8rem;
+    min-width: 7rem;
+    border: 2px solid var(--ink, var(--border));
+    border-bottom-width: 5px;
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+    box-shadow: var(--shadow-sticker);
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-3);
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat dt {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-2xs);
   }
 
   .body {

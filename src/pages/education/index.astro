@@ -1,10 +1,28 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import GradCard from '@components/GradCard.astro';
 import { getEducation, formatRange } from '@lib/portfolio';
-import { ORG_OF, ORG_LOGO } from '@lib/themes';
-import { getImage } from '@lib/assets';
+import { ORG_OF } from '@lib/themes';
 
 const education = getEducation();
+
+const SHORT: Record<string, string> = {
+  'education-tsinghua-exchange': 'Tsinghua University',
+  'education-epitech': 'EPITECH',
+  'education-baccalaureate': 'Lycée J.-H. Fabre',
+};
+
+const caps = education.map((entry) => ({
+  href: `/education/${entry.id}/`,
+  org: ORG_OF[entry.id],
+  monogram: entry.institution[0]!,
+  kicker: entry.type,
+  title: SHORT[entry.id] ?? entry.institution,
+  subtitle: entry.degreeOrProgram,
+  dates: formatRange(entry.startDate, entry.endDate),
+  gpa: entry.gpa,
+  current: entry.status === 'current',
+}));
 ---
 
 <BaseLayout
@@ -14,40 +32,15 @@ const education = getEducation();
   <div class="container">
     <header class="page-head">
       <h1>Education</h1>
-      <p>From a math-focused baccalaureate to EPITECH's project-based curriculum and a computer science exchange year at Tsinghua University.</p>
+      <p>
+        From a math-focused baccalaureate to EPITECH's project-based
+        curriculum and a computer science exchange year at Tsinghua University.
+        Pick a student card to enroll.
+      </p>
     </header>
 
-    <div class="grid">
-      {
-        education.map((entry) => {
-          const org = ORG_OF[entry.id];
-          const logo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
-          return (
-            <a class="card org-card" data-org={org} href={`/education/${entry.id}/`}>
-              <span class="org-mark" aria-hidden="true">
-                {logo ? (
-                  <img
-                    src={logo.src}
-                    alt=""
-                    width={logo.width ?? 52}
-                    height={logo.height ?? 52}
-                    loading="lazy"
-                  />
-                ) : (
-                  <span class="org-monogram">{entry.institution[0]}</span>
-                )}
-              </span>
-              <span class="card-body">
-                <span class="when">{formatRange(entry.startDate, entry.endDate)}</span>
-                <span class="name">{entry.institution}</span>
-                <span class="program">{entry.degreeOrProgram}</span>
-                {entry.description && <span class="desc">{entry.description}</span>}
-              </span>
-              <span class="go" aria-hidden="true">&rarr;</span>
-            </a>
-          );
-        })
-      }
+    <div class="wall">
+      {caps.map((cap) => <GradCard {...cap} />)}
     </div>
   </div>
 </BaseLayout>
@@ -67,123 +60,11 @@ const education = getEducation();
     color: var(--text-muted);
   }
 
-  .grid {
+  .wall {
     display: grid;
-    gap: var(--space-l);
-    padding-bottom: var(--space-2xl);
-  }
-
-  /* each card renders inside its school's full identity */
-  .card {
-    display: flex;
-    gap: var(--space-l);
-    align-items: flex-start;
-    border: 2.5px solid var(--ink);
-    border-left: 8px solid var(--accent);
-    border-radius: 20px 14px 22px 12px / 14px 20px 12px 18px;
-    background: var(--bg);
-    background-image: var(--motif-bg);
-    padding: var(--space-l);
-    text-decoration: none;
-    color: var(--text);
-    box-shadow: 5px 5px 0 rgb(32 36 58 / 0.14);
-    transition: transform 0.18s ease;
-  }
-
-  .card:hover {
-    transform: translate(-2px, -3px);
-  }
-
-  .card:hover .go,
-  .card:focus-visible .go {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .org-mark {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 52px;
-    flex-shrink: 0;
-  }
-
-  .org-mark img {
-    width: auto;
-    max-width: 72px;
-    max-height: 52px;
-    object-fit: contain;
-  }
-
-  .org-monogram {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: var(--radius-sm);
-    background: var(--accent);
-    color: var(--on-accent);
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: 700;
-  }
-
-  .card-body {
-    display: grid;
-    gap: var(--space-2xs);
-    flex: 1;
-    min-width: 0;
-  }
-
-  .when {
-    font-size: var(--step--1);
-    color: var(--text-muted);
-  }
-
-  .name {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    font-weight: 700;
-  }
-
-  .program {
-    color: var(--accent);
-    font-weight: 600;
-    font-size: var(--step--1);
-  }
-
-  .desc {
-    color: var(--text-muted);
-    font-size: var(--step--1);
-  }
-
-  .go {
-    margin-left: auto;
-    align-self: center;
-    flex-shrink: 0;
-    color: var(--accent);
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: 800;
-    opacity: 0;
-    transform: translateX(-8px);
-    transition: opacity 0.18s ease, transform 0.18s ease;
-  }
-
-  @media (hover: none) {
-    .go {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .card {
-      gap: var(--space-m);
-    }
-
-    .go {
-      font-size: var(--step-1);
-    }
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: var(--space-2xl) var(--space-l);
+    padding: var(--space-m) 0 var(--space-3xl);
+    justify-items: center;
   }
 </style>
