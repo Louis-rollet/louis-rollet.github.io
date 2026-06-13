@@ -98,8 +98,10 @@ const { href, org, logoSrc, monogram, kicker, title, subtitle, dates, gpa, curre
     display: block;
     position: relative;
     width: 100%;
-    /* just tall enough for the board + dome + tassel - no dead space on top */
-    height: 6.4rem;
+    /* the cap graphic sits at the bottom edge so it rests on the card below */
+    height: 4.8rem;
+    /* render in front of the plaque so the cap (and its toss) stays on top */
+    z-index: 2;
   }
 
   .cap-lift {
@@ -110,13 +112,13 @@ const { href, org, logoSrc, monogram, kicker, title, subtitle, dates, gpa, curre
 
   .gradcard:hover .cap-lift,
   .gradcard:focus-visible .cap-lift {
-    transform: translateY(-6px);
+    transform: translateY(-9px);
   }
 
-  /* the cap dome that sits on the head */
+  /* the cap dome that rests on the card top */
   .dome {
     position: absolute;
-    bottom: 1.7rem;
+    bottom: 0.1rem;
     left: 50%;
     width: 5rem;
     height: 2.4rem;
@@ -131,7 +133,7 @@ const { href, org, logoSrc, monogram, kicker, title, subtitle, dates, gpa, curre
      scaleY is applied AFTER the rotate so the diamond stays symmetric) */
   .board {
     position: absolute;
-    bottom: 2.7rem;
+    bottom: 1.1rem;
     left: 50%;
     width: 5rem;
     height: 5rem;
@@ -145,7 +147,7 @@ const { href, org, logoSrc, monogram, kicker, title, subtitle, dates, gpa, curre
 
   .button {
     position: absolute;
-    bottom: 3.55rem;
+    bottom: 1.95rem;
     left: 50%;
     width: 0.65rem;
     height: 0.65rem;
@@ -159,7 +161,7 @@ const { href, org, logoSrc, monogram, kicker, title, subtitle, dates, gpa, curre
   /* gold tassel hangs from the centre button toward the right, then down */
   .tassel {
     position: absolute;
-    bottom: 3.7rem;
+    bottom: 2.1rem;
     left: 50%;
     transform-origin: top left;
     z-index: 3;
@@ -252,6 +254,8 @@ const { href, org, logoSrc, monogram, kicker, title, subtitle, dates, gpa, curre
   /* ---- the plaque ---- */
   .plaque {
     position: relative;
+    /* the cap's dome bottom rests right on the card's top edge (not under it) */
+    margin-top: -0.1rem;
     display: grid;
     gap: var(--space-2xs);
     background: var(--bg-raised);
