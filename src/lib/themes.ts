@@ -42,8 +42,8 @@ export const PROJECT_LOGO: Record<string, string> = {
 export const THEMES: Record<ThemeId, ThemeMeta> = {
   louis: {
     id: 'louis',
-    themeColor: '#f7efdd',
-    accent: '#e8702a',
+    themeColor: '#edf3fb',
+    accent: '#1a8fd1',
     vibe: 'Game & AI engineering',
   },
   bettermap: {

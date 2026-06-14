@@ -150,7 +150,7 @@ mark.hl::before {
   right: -0.22em;
   top: 22%;
   bottom: 2%;
-  background: var(--accent, #e8702a);
+  background: var(--accent, #1a8fd1);
   opacity: 0.3;
   transform: rotate(var(--hl-angle, -1.6deg)) skewX(-10deg);
   border-radius: 0.18em 0.3em 0.15em 0.32em;

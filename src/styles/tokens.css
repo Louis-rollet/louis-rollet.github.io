@@ -1,7 +1,7 @@
 /*
- * Design-token contract. :root carries the default site theme — warm
- * cream paper + ink + studio orange, in the spirit of ninesliced.com:
- * a light, playful game-dev canvas on which each project's dark/colored
+ * Design-token contract. :root carries the default site theme — a clean,
+ * airy sky-blue canvas (soft sky paper + ink slate + sky-blue & indigo
+ * accents): a light, polished surface on which each project's dark/colored
  * card pops like a sticker.
  *
  * Every theme file under themes/ redefines the SAME custom properties,
@@ -11,18 +11,18 @@
  */
 :root,
 [data-theme='louis'] {
-  /* palette — cream paper, ink, studio orange, arcade violet */
-  --bg: #f7efdd;
-  --bg-raised: #fffaf0;
-  --bg-overlay: #fffaf0e6;
-  --text: #20243a;
-  --text-muted: #6d6755;
-  --accent: #e8702a;
-  --accent-2: #7c4dbe;
-  --on-accent: #fffaf0;
-  --border: #e3d3b4;
-  --ink: #20243a;
-  --shadow-color: rgb(32 36 58 / 0.16);
+  /* palette — soft sky canvas, ink slate, sky blue + indigo accents */
+  --bg: #edf3fb;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffffe6;
+  --text: #15243c;
+  --text-muted: #58697f;
+  --accent: #1a8fd1;
+  --accent-2: #5b6ef0;
+  --on-accent: #ffffff;
+  --border: #d3e2f2;
+  --ink: #15243c;
+  --shadow-color: rgb(21 36 60 / 0.16);
 
   /* typography */
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
