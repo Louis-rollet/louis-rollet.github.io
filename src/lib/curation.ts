@@ -11,6 +11,7 @@ import {
   getProject,
   getProjects,
 } from './portfolio';
+import { DEFAULT_LOCALE, localizePath, type Locale } from './i18n';
 import type { MasterTimepoint, Project } from './types';
 
 /* ------------------------------------------------------------------ */
@@ -31,11 +32,11 @@ export const FEATURED_SLUGS = [
 
 export type FeaturedSlug = (typeof FEATURED_SLUGS)[number];
 
-export const getFeaturedProjects = (): Project[] =>
-  FEATURED_SLUGS.map((slug) => getProject(slug));
+export const getFeaturedProjects = (locale: Locale = DEFAULT_LOCALE): Project[] =>
+  FEATURED_SLUGS.map((slug) => getProject(slug, locale));
 
-export const getArchiveProjects = (): Project[] =>
-  getProjects().filter((p) => !(FEATURED_SLUGS as readonly string[]).includes(p.slug));
+export const getArchiveProjects = (locale: Locale = DEFAULT_LOCALE): Project[] =>
+  getProjects(locale).filter((p) => !(FEATURED_SLUGS as readonly string[]).includes(p.slug));
 
 export const HOMEPAGE_FEATURED_SLUGS = [
   'bettermap',
@@ -44,8 +45,8 @@ export const HOMEPAGE_FEATURED_SLUGS = [
   'epiwise-geospatial-llm-chatbot',
 ] as const;
 
-export const getHomepageFeaturedProjects = (): Project[] =>
-  HOMEPAGE_FEATURED_SLUGS.map((slug) => getProject(slug));
+export const getHomepageFeaturedProjects = (locale: Locale = DEFAULT_LOCALE): Project[] =>
+  HOMEPAGE_FEATURED_SLUGS.map((slug) => getProject(slug, locale));
 
 /** Every slug with its own page (featured + extra bespoke pages). */
 export const BESPOKE_SLUGS: readonly string[] = [
@@ -56,8 +57,11 @@ export const BESPOKE_SLUGS: readonly string[] = [
  * Link target for a project: its own page when one exists, otherwise the
  * archive anchored on its card (the archive auto-opens the card's details).
  */
-export const projectHref = (slug: string): string =>
-  BESPOKE_SLUGS.includes(slug) ? `/projects/${slug}/` : `/projects/#${slug}`;
+export const projectHref = (slug: string, locale: Locale = DEFAULT_LOCALE): string =>
+  localizePath(
+    BESPOKE_SLUGS.includes(slug) ? `/projects/${slug}/` : `/projects/#${slug}`,
+    locale
+  );
 
 /** Build-time guard: every featured slug must have a bespoke page file. */
 export function assertFeaturedPagesExist(pageGlobs: Record<string, unknown>): void {
@@ -74,11 +78,11 @@ export function assertFeaturedPagesExist(pageGlobs: Record<string, unknown>): vo
 /* ------------------------------------------------------------------ */
 
 export const NAV_ITEMS = [
-  { label: 'Journey', href: '/journey/' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Experience', href: '/experience/' },
-  { label: 'Education', href: '/education/' },
-  { label: 'Contact', href: '/#contact' },
+  { key: 'nav.journey', href: '/journey/' },
+  { key: 'nav.projects', href: '/projects/' },
+  { key: 'nav.experience', href: '/experience/' },
+  { key: 'nav.education', href: '/education/' },
+  { key: 'nav.contact', href: '/#contact' },
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -130,14 +134,14 @@ export interface DomainSkill {
 export interface SkillDomain {
   /** Theme of the project family this domain belongs to (drives the card palette). */
   theme: 'klesia' | 'unstable-rifts' | 'job-finder' | 'epiwise' | 'naucto' | 'bettermap';
-  title: string;
+  title: Record<Locale, string>;
   skills: DomainSkill[];
 }
 
 export const SKILL_DOMAINS: SkillDomain[] = [
   {
     theme: 'klesia',
-    title: 'AI & Machine Learning',
+    title: { en: 'AI & Machine Learning', fr: 'IA & Machine Learning' },
     skills: [
       { label: 'PyTorch', match: ['pytorch'] },
       { label: 'Azure ML', match: ['azure ml'] },
@@ -150,7 +154,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
   },
   {
     theme: 'job-finder',
-    title: 'Web, Backend & Real-time',
+    title: { en: 'Web, Backend & Real-time', fr: 'Web, Backend & Temps réel' },
     skills: [
       { label: 'React + TypeScript', match: ['react', 'typescript'] },
       { label: 'NestJS · Prisma · PostgreSQL', match: ['nestjs', 'prisma', 'postgresql'] },
@@ -162,7 +166,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
   },
   {
     theme: 'unstable-rifts',
-    title: 'Game Development',
+    title: { en: 'Game Development', fr: 'Développement de jeux' },
     skills: [
       { label: 'Hytale modding (Java)', match: ['hytale', 'java'] },
       { label: 'Gameplay & combat systems', match: ['game systems', 'gameplay', 'game design', 'game balancing'] },
@@ -190,9 +194,9 @@ export const LANGUAGE_MATCH: Record<string, string[]> = {
 };
 
 /** Projects whose technologies contain any of the given tokens. */
-export function projectsMatching(tokens: string[]): Project[] {
+export function projectsMatching(tokens: string[], locale: Locale = DEFAULT_LOCALE): Project[] {
   const lowered = tokens.map((t) => t.toLowerCase().replaceAll('"', ''));
-  return getProjects().filter((project) =>
+  return getProjects(locale).filter((project) =>
     project.technologies.some((tech) => {
       const lowTech = tech.toLowerCase();
       return lowered.some((token) =>
@@ -250,13 +254,13 @@ export type JourneyNode = JourneyTeaser | JourneyMilestone;
  * The homepage journey: curated spine milestones + featured-project teaser
  * cards, merged chronologically (2020 baccalauréat → 2027 graduation).
  */
-export function getJourneyNodes(): JourneyNode[] {
-  const milestones: JourneyNode[] = getMasterTimeline()
+export function getJourneyNodes(locale: Locale = DEFAULT_LOCALE): JourneyNode[] {
+  const milestones: JourneyNode[] = getMasterTimeline(locale)
     .filter((tp) => JOURNEY_TYPES.has(tp.type) && !JOURNEY_EXCLUDE_IDS.has(tp.id))
     .map((point) => ({ kind: 'milestone' as const, date: point.date, point }));
 
   const teasers: JourneyNode[] = FEATURED_SLUGS.map((slug) => {
-    const project = getProject(slug);
+    const project = getProject(slug, locale);
     const date =
       TEASER_ANCHOR_OVERRIDES[slug] ?? project.timeline.startDate ?? project.startDate ?? '2026';
     return { kind: 'teaser' as const, date, project };

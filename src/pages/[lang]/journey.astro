@@ -1,20 +1,25 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Journey from '@components/home/journey/Journey.astro';
+import { localeFromUrl, localizePath, localePaths, t } from '@lib/i18n';
 
 // theme display fonts for the journey's project teaser cards
 import '@fontsource/press-start-2p/index.css';
 import '@fontsource/unbounded/index.css';
 import '@fontsource-variable/alegreya/index.css';
 import '@fontsource-variable/source-serif-4/index.css';
+
+export const getStaticPaths = localePaths;
+
+const locale = localeFromUrl(Astro.url);
 ---
 
 <BaseLayout
-  title="The journey | Louis Rollet"
-  description="A six-year route through education, internships and shipped projects, from the 2020 baccalaureate to now."
+  title={t('journeyPage.metaTitle', locale)}
+  description={t('journeyPage.metaDesc', locale)}
 >
   <div class="journey-page-head container">
-    <a class="back" href="/">← Back home</a>
+    <a class="back" href={localizePath('/', locale)}>{t('journeyPage.back', locale)}</a>
   </div>
   <Journey />
 </BaseLayout>

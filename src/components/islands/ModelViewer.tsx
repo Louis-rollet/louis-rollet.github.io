@@ -17,6 +17,9 @@ export interface ModelViewerProps {
   height?: number;
   /** Show variant skin picker. */
   showControls?: boolean;
+  /** Localizable microcopy (defaults English). */
+  loadingLabel?: string;
+  unavailableLabel?: string;
 }
 
 export default function ModelViewer({
@@ -26,6 +29,8 @@ export default function ModelViewer({
   label,
   height = 380,
   showControls = false,
+  loadingLabel = 'Loading',
+  unavailableLabel = 'model preview unavailable',
 }: ModelViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<ModelViewerHandle | null>(null);
@@ -75,7 +80,7 @@ export default function ModelViewer({
   if (state === 'error') {
     return (
       <div className="mv-fallback" style={{ height }} role="img" aria-label={label}>
-        <span>⚠ {label} — model preview unavailable</span>
+        <span>⚠ {label} — {unavailableLabel}</span>
       </div>
     );
   }
@@ -100,7 +105,7 @@ export default function ModelViewer({
               fontSize: '0.9rem',
             }}
           >
-            Loading {label}…
+            {loadingLabel} {label}…
           </span>
         )}
       </div>

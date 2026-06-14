@@ -1,9 +1,11 @@
 ---
 import { getHomepage, getOwner } from '@lib/portfolio';
+import { localeFromUrl } from '@lib/i18n';
 import HighlightedText from '@components/HighlightedText.astro';
 
-const { aboutCards } = getHomepage();
-const owner = getOwner();
+const locale = localeFromUrl(Astro.url);
+const { aboutCards } = getHomepage(locale);
+const owner = getOwner(locale);
 
 const BIO_KEYWORDS = [
   'AI',

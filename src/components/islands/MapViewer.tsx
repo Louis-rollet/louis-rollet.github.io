@@ -10,6 +10,8 @@ export interface MapViewerProps {
   width: number;
   height: number;
   alt: string;
+  /** Localizable loading microcopy (default English). */
+  loadingLabel?: string;
 }
 
 interface View {
@@ -18,7 +20,7 @@ interface View {
   scale: number;
 }
 
-export default function MapViewer({ src, width, height, alt }: MapViewerProps) {
+export default function MapViewer({ src, width, height, alt, loadingLabel = 'Loading map…' }: MapViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<View>({ x: 0, y: 0, scale: 0 });
   const [loaded, setLoaded] = useState(false);
@@ -175,7 +177,7 @@ export default function MapViewer({ src, width, height, alt }: MapViewerProps) {
             pointerEvents: 'none',
           }}
         >
-          Loading map…
+          {loadingLabel}
         </span>
       )}
     </div>

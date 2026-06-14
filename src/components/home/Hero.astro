@@ -3,11 +3,13 @@ import { getHomepage, getOwner } from '@lib/portfolio';
 import { getImage, getDoc } from '@lib/assets';
 import { HERO_PLACES, getHomepageFeaturedProjects, projectHref } from '@lib/curation';
 import { getProjectTheme, ORG_LOGO, PROJECT_LOGO } from '@lib/themes';
+import { localeFromUrl, localizePath, t } from '@lib/i18n';
 import Splash from '@components/Splash.astro';
 import HighlightedText from '@components/HighlightedText.astro';
 
-const { hero } = getHomepage();
-const owner = getOwner();
+const locale = localeFromUrl(Astro.url);
+const { hero } = getHomepage(locale);
+const owner = getOwner(locale);
 const portrait = getImage('icons/louis-rollet/picture');
 const cv = getDoc('cv');
 
@@ -32,7 +34,7 @@ const HERO_VISUAL_KEYS: Record<string, string> = {
 const HERO_VISUAL_FALLBACK: Record<string, string> = {
 };
 
-const heroVisuals = getHomepageFeaturedProjects().map((project, index) => {
+const heroVisuals = getHomepageFeaturedProjects(locale).map((project, index) => {
   const theme = getProjectTheme(project.slug);
   const logoKey = PROJECT_LOGO[project.slug];
   const logo = logoKey ? getImage(logoKey) : undefined;
@@ -45,7 +47,7 @@ const heroVisuals = getHomepageFeaturedProjects().map((project, index) => {
 
   return {
     project,
-    href: projectHref(project.slug),
+    href: projectHref(project.slug, locale),
     theme,
     logo,
     image,
@@ -62,7 +64,7 @@ const heroVisuals = getHomepageFeaturedProjects().map((project, index) => {
       <p class="eyebrow">{hero.eyebrow}</p>
       <h1 id="hero-title">
         Louis Rollet
-        <span class="aka">aka Paralaxe</span>
+        <span class="aka">{t('hero.aka', locale)}</span>
       </h1>
       <p class="subtitle">
         <HighlightedText text={owner.headline} keywords={HERO_KEYWORDS} />
@@ -78,32 +80,32 @@ const heroVisuals = getHomepageFeaturedProjects().map((project, index) => {
       }
 
       <div class="cta-row">
-        <a class="cta cta-primary" href="/projects/">View projects</a>
-        <a class="cta cta-secondary" href="#contact">Get in touch</a>
+        <a class="cta cta-primary" href={localizePath('/projects/', locale)}>{t('hero.viewProjects', locale)}</a>
+        <a class="cta cta-secondary" href="#contact">{t('hero.getInTouch', locale)}</a>
         {
           cv && (
             <a class="cta cta-secondary cta-cv" href={cv.src} download>
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" />
               </svg>
-              My CV
+              {t('hero.cv', locale)}
             </a>
           )
         }
       </div>
 
-      <nav class="places" aria-label="Education and companies">
+      <nav class="places" aria-label={t('hero.placesNav', locale)}>
         {
           (['education', 'company'] as const).map((kind) => (
             <span class="places-group">
-              <span class="places-label">{kind === 'education' ? 'Studied' : 'Worked'}</span>
+              <span class="places-label">{kind === 'education' ? t('hero.studied', locale) : t('hero.worked', locale)}</span>
               <span class="places-chips">
                 {HERO_PLACES.filter((place) => place.kind === kind).map((place) => {
                   const logoKey = place.logoKey ?? (place.org ? ORG_LOGO[place.org] : undefined);
                   const logo = logoKey ? getImage(logoKey) : undefined;
                   return (
                     <a
-                      href={place.href}
+                      href={localizePath(place.href, locale)}
                       data-org={place.org}
                       class="place-chip org-card"
                       aria-label={place.label}
@@ -131,7 +133,7 @@ const heroVisuals = getHomepageFeaturedProjects().map((project, index) => {
             <Splash color="#1a8fd1" variant={2} opacity={0.32} rotate={14} />
             <img
               src={portrait.src}
-              alt="Portrait of Louis Rollet"
+              alt={t('hero.portraitAlt', locale)}
               width={portrait.width}
               height={portrait.height}
               loading="eager"
@@ -140,7 +142,7 @@ const heroVisuals = getHomepageFeaturedProjects().map((project, index) => {
           </figure>
         )
       }
-      <section class="project-carousel" data-project-carousel data-theme={heroVisuals[0]?.theme.id} aria-label="Featured project visuals">
+      <section class="project-carousel" data-project-carousel data-theme={heroVisuals[0]?.theme.id} aria-label={t('hero.carouselLabel', locale)}>
         <div class="project-stage">
           {
             heroVisuals.map(({ project, href, theme, logo, image, fallback, metricText, index }) => (
@@ -202,13 +204,13 @@ const heroVisuals = getHomepageFeaturedProjects().map((project, index) => {
           }
         </div>
 
-        <div class="carousel-controls" aria-label="Featured project carousel controls">
-          <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous featured project">
+        <div class="carousel-controls" aria-label={t('hero.carouselControls', locale)}>
+          <button class="carousel-btn" type="button" data-carousel-prev aria-label={t('hero.prev', locale)}>
             <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m15 18-6-6 6-6" />
             </svg>
           </button>
-          <div class="carousel-dots" aria-label="Featured project index">
+          <div class="carousel-dots" aria-label={t('hero.index', locale)}>
             {
               heroVisuals.map(({ project, index }) => (
                 <button
@@ -216,13 +218,13 @@ const heroVisuals = getHomepageFeaturedProjects().map((project, index) => {
                   type="button"
                   data-carousel-dot
                   data-index={index}
-                  aria-label={`Show ${project.title}`}
+                  aria-label={t('hero.show', locale).replace('{name}', project.title)}
                   aria-current={index === 0 ? 'true' : 'false'}
                 />
               ))
             }
           </div>
-          <button class="carousel-btn" type="button" data-carousel-next aria-label="Next featured project">
+          <button class="carousel-btn" type="button" data-carousel-next aria-label={t('hero.next', locale)}>
             <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m9 18 6-6-6-6" />
             </svg>

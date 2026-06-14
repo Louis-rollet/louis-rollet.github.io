@@ -1,9 +1,13 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { localePaths, localeFromUrl, t } from '@lib/i18n';
+
+export const getStaticPaths = localePaths;
 import { getProject } from '@lib/portfolio';
 import '@fontsource-variable/source-serif-4/index.css';
 
-const project = getProject('biotemporal-har');
+const locale = localeFromUrl(Astro.url);
+const project = getProject('biotemporal-har', locale);
 
 /**
  * Decorative accelerometer-style traces (walking / running / standing),
@@ -22,23 +26,19 @@ function wave(amplitude: number, frequency: number, noise: number, baseline: num
 }
 
 const traces = [
-  { d: wave(26, 9, 7, 50), label: 'walking' },
-  { d: wave(38, 14, 10, 130), label: 'running' },
-  { d: wave(4, 2, 2.5, 205), label: 'standing' },
+  { d: wave(26, 9, 7, 50), label: t('bt.walking', locale) },
+  { d: wave(38, 14, 10, 130), label: t('bt.running', locale) },
+  { d: wave(4, 2, 2.5, 205), label: t('bt.standing', locale) },
 ];
 ---
 
 <ProjectLayout slug="biotemporal-har">
-  <section aria-label="Signals">
-    <h2>One signal, two questions</h2>
-    <p class="hint">
-      Smartphone and smartwatch inertial streams carry more than activity -
-      they carry identity. BioTemporal-HAR asks whether one compact model can
-      answer both <em>what you are doing</em> and <em>whether you are you</em>.
-    </p>
+  <section aria-label={t('bt.signalsAria', locale)}>
+    <h2>{t('bt.signalsTitle', locale)}</h2>
+    <p class="hint" set:html={t('bt.signalsHint', locale)} />
 
     <figure class="plot">
-      <svg viewBox="0 0 720 240" role="img" aria-label="Accelerometer traces for walking, running and standing">
+      <svg viewBox="0 0 720 240" role="img" aria-label={t('bt.tracesAria', locale)}>
         {traces.map((trace) => <path d={trace.d} pathLength="1" class="trace" data-scrub="draw" />)}
       </svg>
       <figcaption>
@@ -47,23 +47,23 @@ const traces = [
     </figure>
   </section>
 
-  <section aria-label="Approach">
-    <h2>Method</h2>
+  <section aria-label={t('bt.approachAria', locale)}>
+    <h2>{t('bt.method', locale)}</h2>
     <ul class="method">
-      <li data-scrub="rise"><strong>Windowed signal processing</strong> - sliding windows over multi-sensor streams.</li>
-      <li data-scrub="rise"><strong>CNN-LSTM</strong> - compact sequence model for activity and identity heads.</li>
-      <li data-scrub="rise"><strong>Multi-sensor fusion</strong> - phone + watch inertial channels combined.</li>
-      <li data-scrub="rise"><strong>Signal Detection Theory</strong> - calibration that makes false-alarm behavior explicit.</li>
+      <li data-scrub="rise"><strong>{t('bt.m1l', locale)}</strong> - {t('bt.m1d', locale)}</li>
+      <li data-scrub="rise"><strong>{t('bt.m2l', locale)}</strong> - {t('bt.m2d', locale)}</li>
+      <li data-scrub="rise"><strong>{t('bt.m3l', locale)}</strong> - {t('bt.m3d', locale)}</li>
+      <li data-scrub="rise"><strong>{t('bt.m4l', locale)}</strong> - {t('bt.m4d', locale)}</li>
     </ul>
   </section>
 
-  <section aria-label="Citation" class="cite-section">
-    <h2>The paper</h2>
+  <section aria-label={t('bt.citationAria', locale)} class="cite-section">
+    <h2>{t('bt.paper', locale)}</h2>
     <blockquote class="citation" data-scrub="rise">
       <p>
         {(project.authors ?? []).join(', ')}.
-        <cite> “BioTemporal-HAR: Human Activity Recognition and Biometric Identity Verification from Wearable Sensors.”</cite>
-        Tsinghua University, Time Series Analysis, 2026. Under review on OpenReview.
+        <cite> {t('bt.paperTitle', locale)}</cite>
+        {' '}{t('bt.venue', locale)}
       </p>
       {
         project.links?.[0] && (

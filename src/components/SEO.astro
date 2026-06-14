@@ -1,5 +1,6 @@
 ---
 import { getSeo } from '@lib/portfolio';
+import { localeFromUrl } from '@lib/i18n';
 
 interface Props {
   title?: string;
@@ -9,7 +10,8 @@ interface Props {
   ogType?: 'website' | 'article';
 }
 
-const seo = getSeo();
+const locale = localeFromUrl(Astro.url);
+const seo = getSeo(locale);
 const {
   title = 'Louis Rollet | Paralaxe.fr',
   description = seo.siteDescription,

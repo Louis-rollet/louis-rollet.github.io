@@ -11,8 +11,10 @@ import {
   projectsMatching,
   projectHref,
 } from '@lib/curation';
+import { localeFromUrl, t } from '@lib/i18n';
 
-const skills = getSkills();
+const locale = localeFromUrl(Astro.url);
+const skills = getSkills(locale);
 
 interface SkillEntry {
   id: string;
@@ -26,9 +28,9 @@ function register(tokens: string[]): string {
   const id = `skill-${nextId++}`;
   entries.push({
     id,
-    projects: projectsMatching(tokens).map((project) => ({
+    projects: projectsMatching(tokens, locale).map((project) => ({
       title: project.title,
-      href: projectHref(project.slug),
+      href: projectHref(project.slug, locale),
     })),
   });
   return id;
@@ -51,11 +53,11 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
 ---
 
 <section class="skills container" id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title">Skills</h2>
-  <p class="intro">Select any skill to see the projects where I used it.</p>
+  <h2 id="skills-title">{t('skills.title', locale)}</h2>
+  <p class="intro">{t('skills.intro', locale)}</p>
 
-  <p class="group-label">Programming languages</p>
-  <div class="lang-grid" role="list" aria-label="Programming languages">
+  <p class="group-label">{t('skills.languages', locale)}</p>
+  <div class="lang-grid" role="list" aria-label={t('skills.languages', locale)}>
     {
       languages.map((lang) => (
         <button
@@ -71,19 +73,19 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
     }
   </div>
 
-  <div class="reveal" id="skill-reveal" hidden>
+  <div class="reveal" id="skill-reveal" hidden data-none={t('skills.usedIn', locale)}>
     <p class="reveal-head">
-      <span id="skill-reveal-name"></span> appears in
+      <span id="skill-reveal-name"></span> {t('skills.appearsIn', locale)}
     </p>
     <ul id="skill-reveal-list"></ul>
   </div>
 
-  <p class="group-label">Technologies &amp; libraries</p>
+  <p class="group-label">{t('skills.tech', locale)}</p>
   <div class="domains">
     {
       domains.map((domain) => (
         <article class="domain" data-theme={domain.theme} data-scrub="rise">
-          <h3>{domain.title}</h3>
+          <h3>{domain.title[locale]}</h3>
           <ul class="domain-skills">
             {domain.skills.map((skill) => (
               <li>
@@ -156,7 +158,8 @@ const skillData = Object.fromEntries(entries.map((entry) => [entry.id, entry.pro
               })
             : [
                 Object.assign(document.createElement('li'), {
-                  textContent: 'Used in coursework and internal projects.',
+                  textContent:
+                    reveal.dataset.none ?? 'Used in coursework and internal projects.',
                   className: 'none',
                 }),
               ])

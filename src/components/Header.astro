@@ -2,15 +2,25 @@
 import { NAV_ITEMS } from '@lib/curation';
 import { getOwner } from '@lib/portfolio';
 import { getImage } from '@lib/assets';
+import {
+  t,
+  localizePath,
+  localeFromUrl,
+  LOCALES,
+  LOCALE_LABEL,
+  LOCALE_NAME,
+} from '@lib/i18n';
 
-const owner = getOwner();
 const portrait = getImage('icons/louis-rollet/picture');
 const path = Astro.url.pathname;
+const locale = localeFromUrl(Astro.url);
+const owner = getOwner(locale);
+const norm = (p: string) => p.replace(/\/+$/, '') || '/';
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="brand" aria-label="Louis Rollet home">
+    <a href={localizePath('/', locale)} class="brand" aria-label={t('brand.home', locale)}>
       {
         portrait ? (
           <img class="brand-avatar" src={portrait.src} alt="" width="26" height="26" loading="eager" />
@@ -34,22 +44,41 @@ const path = Astro.url.pathname;
       }
       <span>{owner.preferredName} Rollet</span>
     </a>
-    <nav aria-label="Main">
-      <ul>
+    <div class="header-right">
+      <nav aria-label={t('a11y.mainNav', locale)}>
+        <ul>
+          {
+            NAV_ITEMS.map((item) => {
+              const href = localizePath(item.href, locale);
+              const active = norm(path) === norm(href);
+              return (
+                <li>
+                  <a href={href} aria-current={active ? 'page' : undefined}>
+                    {t(item.key, locale)}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label={t('lang.change', locale)}>
         {
-          NAV_ITEMS.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={path === item.href ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
+          LOCALES.map((loc) => (
+            <a
+              href={localizePath(path, loc)}
+              class:list={['lang-opt', { 'is-active': loc === locale }]}
+              aria-current={loc === locale ? 'true' : undefined}
+              hreflang={loc}
+              lang={loc}
+              title={LOCALE_NAME[loc]}
+            >
+              {LOCALE_LABEL[loc]}
+            </a>
           ))
         }
-      </ul>
-    </nav>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -97,12 +126,58 @@ const path = Astro.url.pathname;
     flex-shrink: 0;
   }
 
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
   nav ul {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs) var(--space-m);
     list-style: none;
     padding: 0;
+  }
+
+  /* language switcher: a small segmented pill, each option a real link to the
+     same page in the other locale (works with no JS + view transitions) */
+  .lang-switch {
+    display: inline-flex;
+    flex-shrink: 0;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    background: var(--bg-raised);
+  }
+
+  .lang-opt {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .lang-opt:hover {
+    color: var(--accent);
+  }
+
+  .lang-opt.is-active {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  @media (max-width: 380px) {
+    .header-right {
+      gap: var(--space-s);
+    }
   }
 
   nav a {

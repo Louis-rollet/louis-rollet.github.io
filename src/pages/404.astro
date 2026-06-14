@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { DEFAULT_LOCALE, localizePath, t } from '@lib/i18n';
+
+const locale = DEFAULT_LOCALE;
 ---
 
-<BaseLayout title="Off the map - Louis Rollet" description="Page not found.">
+<BaseLayout title={t('nf.metaTitle', locale)} description={t('nf.metaDesc', locale)}>
   <section class="lost container--narrow">
     <svg
       class="compass"
@@ -19,16 +22,14 @@ import BaseLayout from '@layouts/BaseLayout.astro';
       <circle cx="32" cy="32" r="26"></circle>
       <path d="M42 22 36.5 36.5 22 42l5.5-14.5Z" fill="currentColor" stroke="none"></path>
     </svg>
-    <h1>Off the map</h1>
-    <p>
-      This waypoint doesn't exist - the fog of war hasn't been cleared here yet.
-    </p>
-    <a class="home-link" href="/">
+    <h1>{t('nf.title', locale)}</h1>
+    <p>{t('nf.body', locale)}</p>
+    <a class="home-link" href={localizePath('/', DEFAULT_LOCALE)}>
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
         <circle cx="12" cy="10" r="3"></circle>
       </svg>
-      Back to the journey
+      {t('nf.backHome', locale)}
     </a>
   </section>
 </BaseLayout>

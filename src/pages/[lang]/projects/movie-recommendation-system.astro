@@ -1,39 +1,24 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { localePaths, localeFromUrl, t } from '@lib/i18n';
+
+export const getStaticPaths = localePaths;
 import { getProject } from '@lib/portfolio';
 
-const project = getProject('movie-recommendation-system');
+const locale = localeFromUrl(Astro.url);
+const project = getProject('movie-recommendation-system', locale);
 
 const approaches = [
-  {
-    name: 'Matrix Factorization',
-    kind: 'Classical baseline',
-    detail:
-      'Decomposes the sparse user-movie rating matrix into latent factors, the standard collaborative-filtering reference point.',
-  },
-  {
-    name: 'Hybrid Neural CF',
-    kind: 'Main model',
-    detail:
-      'Neural collaborative filtering combining learned user/item embeddings with interaction history for personalized ranking.',
-  },
-  {
-    name: 'Zero-shot LLM',
-    kind: 'Benchmark',
-    detail:
-      'A general-purpose LLM prompted with a user\'s history and asked to recommend, with no task-specific training, to test how far prompting alone gets.',
-  },
+  { name: t('mr.a1.name', locale), kind: t('mr.a1.kind', locale), detail: t('mr.a1.detail', locale) },
+  { name: t('mr.a2.name', locale), kind: t('mr.a2.kind', locale), detail: t('mr.a2.detail', locale) },
+  { name: t('mr.a3.name', locale), kind: t('mr.a3.kind', locale), detail: t('mr.a3.detail', locale) },
 ];
 ---
 
 <ProjectLayout slug="movie-recommendation-system">
-  <section aria-label="Approach comparison">
-    <h2>Three recommenders, one question</h2>
-    <p class="hint">
-      Does a specialized recommender still beat a general-purpose LLM that has
-      never been trained on the task? The project puts both extremes and a
-      hybrid in the same ring.
-    </p>
+  <section aria-label={t('mr.compareAria', locale)}>
+    <h2>{t('mr.compareTitle', locale)}</h2>
+    <p class="hint">{t('mr.compareHint', locale)}</p>
     <div class="vs">
       {
         approaches.map((approach) => (
@@ -47,13 +32,13 @@ const approaches = [
     </div>
   </section>
 
-  <section aria-label="Publication">
-    <h2>The write-up</h2>
+  <section aria-label={t('mr.pubAria', locale)}>
+    <h2>{t('mr.writeup', locale)}</h2>
     <blockquote class="citation" data-scrub="rise">
       <p>
         Louis Rollet et al.
         <cite> "{project.subtitle}"</cite>
-        Tsinghua University, Machine Learning course, 2025.
+        {' '}{t('mr.venue', locale)}
       </p>
       {
         project.links?.[0] && (

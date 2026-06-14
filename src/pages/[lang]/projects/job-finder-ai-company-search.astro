@@ -1,43 +1,28 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { localePaths, localeFromUrl, t } from '@lib/i18n';
 
+export const getStaticPaths = localePaths;
+
+const locale = localeFromUrl(Astro.url);
 const results = [
-  {
-    title: 'AI-assisted NAF code mapping',
-    url: 'job-finder.search › sector-analysis',
-    snippet:
-      '"video game company" doesn\'t exist in the official registry - agents translate the intent into the right NAF activity codes before searching.',
-  },
-  {
-    title: 'French official company registry integration',
-    url: 'job-finder.search › sirene-registry',
-    snippet:
-      'Every result is a real registered company, filtered by city, sector and activity status.',
-  },
-  {
-    title: 'Deep research on each company',
-    url: 'job-finder.search › enrichment',
-    snippet:
-      'Agents dig for websites, contacts and signals that a company actually takes interns.',
-  },
-  {
-    title: 'Internship-oriented results',
-    url: 'job-finder.search › ranking',
-    snippet: 'Built by students who needed internships, for exactly that problem.',
-  },
+  { title: t('jf.r1.title', locale), url: 'job-finder.search › sector-analysis', snippet: t('jf.r1.snippet', locale) },
+  { title: t('jf.r2.title', locale), url: 'job-finder.search › sirene-registry', snippet: t('jf.r2.snippet', locale) },
+  { title: t('jf.r3.title', locale), url: 'job-finder.search › enrichment', snippet: t('jf.r3.snippet', locale) },
+  { title: t('jf.r4.title', locale), url: 'job-finder.search › ranking', snippet: t('jf.r4.snippet', locale) },
 ];
 ---
 
 <ProjectLayout slug="job-finder-ai-company-search" hideFeatures>
-  <section aria-label="Search demo">
+  <section aria-label={t('jf.demoAria', locale)}>
     <div class="searchbox" data-scrub="rise">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <circle cx="11" cy="11" r="7"></circle>
         <path d="m20 20-3.8-3.8"></path>
       </svg>
-      <p class="query"><span class="typed">video game company in Montpellier</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="query"><span class="typed">{t('jf.query', locale)}</span><span class="caret" aria-hidden="true"></span></p>
     </div>
-    <p class="result-count">About 23 genuinely relevant results (0.42 seconds, several LLM calls)</p>
+    <p class="result-count">{t('jf.resultCount', locale)}</p>
 
     <div class="results">
       {

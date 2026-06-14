@@ -13,24 +13,29 @@ import { getProject, formatRange } from '@lib/portfolio';
 import { assertFeaturedPagesExist, BESPOKE_SLUGS } from '@lib/curation';
 import { getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { getImage, getImagesByPrefix } from '@lib/assets';
+import { localeFromUrl, localizePath, localePaths, t } from '@lib/i18n';
 import '@fontsource/press-start-2p/index.css';
+
+export const getStaticPaths = localePaths;
+
+const locale = localeFromUrl(Astro.url);
 
 assertFeaturedPagesExist(import.meta.glob('./*.astro'));
 
-const SHELVES: { label: string; blurb: string; slugs: string[] }[] = [
+const SHELVES: { labelKey: string; blurbKey: string; slugs: string[] }[] = [
   {
-    label: 'Hytale mods',
-    blurb: 'Shipped to hundreds of thousands of players',
+    labelKey: 'projects.shelf.hytale.label',
+    blurbKey: 'projects.shelf.hytale.blurb',
     slugs: ['bettermap', 'unstable-rifts', 'hylamity'],
   },
   {
-    label: 'Games & engines',
-    blurb: 'From game jams to C++ engines',
+    labelKey: 'projects.shelf.games.label',
+    blurbKey: 'projects.shelf.games.blurb',
     slugs: ['naucto', 'electrain', 'r-type', 'zappy', 'arcade', 'raytracer'],
   },
   {
-    label: 'AI & machine learning',
-    blurb: 'Agents, anomaly detection and research',
+    labelKey: 'projects.shelf.ai.label',
+    blurbKey: 'projects.shelf.ai.blurb',
     slugs: [
       'epiwise-geospatial-llm-chatbot',
       'klesia-dsn-anomaly-detection',
@@ -40,8 +45,8 @@ const SHELVES: { label: string; blurb: string; slugs: string[] }[] = [
     ],
   },
   {
-    label: 'Web & systems',
-    blurb: 'Platforms, pipelines and a memory-war VM',
+    labelKey: 'projects.shelf.web.label',
+    blurbKey: 'projects.shelf.web.blurb',
     slugs: ['naucto', 'job-finder-ai-company-search', 'area', 'corewar'],
   },
 ];
@@ -51,7 +56,7 @@ const TILTS = [-1.6, 1.1, -0.7, 1.8, -1.2, 0.9];
 // Some categories are too long to read on a small cartridge label; a short
 // override keeps the sub-line to one clean line. Falls back to project.category.
 const CART_SUB: Record<string, string> = {
-  'movie-recommendation-system': 'Recommender systems',
+  'movie-recommendation-system': t('projects.cartSub.movie', locale),
 };
 
 // a slug may sit on two shelves (Naucto is a game AND a web platform);
@@ -60,8 +65,10 @@ const seenSlugs = new Set<string>();
 
 const shelves = SHELVES.map((shelf) => ({
   ...shelf,
+  label: t(shelf.labelKey, locale),
+  blurb: t(shelf.blurbKey, locale),
   projects: shelf.slugs.map((slug, index) => {
-    const project = getProject(slug);
+    const project = getProject(slug, locale);
     const theme = getProjectTheme(slug);
     const logoKey = PROJECT_LOGO[slug];
     const morph = !seenSlugs.has(slug);
@@ -82,16 +89,13 @@ const shelves = SHELVES.map((shelf) => ({
 ---
 
 <BaseLayout
-  title="Projects | Louis Rollet"
-  description="All projects as a game library: Hytale mods, games and engines, AI and machine learning, web platforms and systems."
+  title={t('projects.metaTitle', locale)}
+  description={t('projects.metaDesc', locale)}
 >
   <div class="container">
     <header class="page-head">
-      <h1>The project library</h1>
-      <p>
-        Pick a cartridge. Bright boxes open a full project page; the smaller
-        ones slide open right here on the shelf.
-      </p>
+      <h1>{t('projects.title', locale)}</h1>
+      <p>{t('projects.intro', locale)}</p>
     </header>
 
     <div class="library">
@@ -112,12 +116,12 @@ const shelves = SHELVES.map((shelf) => ({
                     data-boot
                     data-title={project.title}
                     data-logo={logo?.src ?? ''}
-                    href={`/projects/${project.slug}/`}
+                    href={localizePath(`/projects/${project.slug}/`, locale)}
                     transition:name={morph ? `proj-${project.slug}` : undefined}
                     style={`--tilt: ${tilt}deg`}
                     data-scrub="rise"
                   >
-                    <span class="cart-star" aria-hidden="true" title="Has a full project page">★</span>
+                    <span class="cart-star" aria-hidden="true" title={t('proj.hasPage', locale)}>★</span>
                     <span class="cart-grip" aria-hidden="true" />
                     <span class="cart-window">
                       {logo ? (
@@ -139,7 +143,7 @@ const shelves = SHELVES.map((shelf) => ({
                     <span class="cart-sub">
                       {metric ? (metric.displayValue ?? metric.value) + ' ' + metric.label : cartSub}
                     </span>
-                    <span class="cart-cta">Open page →</span>
+                    <span class="cart-cta">{t('proj.openPage', locale)}</span>
                   </a>
                 ) : (
                   <button
@@ -172,7 +176,7 @@ const shelves = SHELVES.map((shelf) => ({
                     </span>
                     <span class="cart-title">{project.title}</span>
                     <span class="cart-sub">{cartSub}</span>
-                    <span class="cart-cta">Insert ▾</span>
+                    <span class="cart-cta">{t('proj.insert', locale)}</span>
                   </button>
                 )
               )}
@@ -188,9 +192,9 @@ const shelves = SHELVES.map((shelf) => ({
                     <div class="tray-head">
                       <h3>{project.title}</h3>
                       <span class="tray-when">
-                        {formatRange(project.timeline.startDate || project.startDate, project.timeline.endDate ?? project.endDate)}
+                        {formatRange(project.timeline.startDate || project.startDate, project.timeline.endDate ?? project.endDate, locale)}
                       </span>
-                      <button type="button" class="tray-close" data-tray-close aria-label="Close details">
+                      <button type="button" class="tray-close" data-tray-close aria-label={t('proj.closeDetails', locale)}>
                         ✕
                       </button>
                     </div>
@@ -200,7 +204,7 @@ const shelves = SHELVES.map((shelf) => ({
                         {gallery.map(({ image }) => (
                           <img
                             src={image.src}
-                            alt={`${project.title} screenshot`}
+                            alt={t('proj.screenshotAlt', locale).replace('{name}', project.title)}
                             width={image.width}
                             height={image.height}
                             loading="lazy"

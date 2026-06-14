@@ -5,10 +5,13 @@
  * Esc, or by clicking the backdrop. Images inside links, viewers or videos
  * are left alone.
  */
+import { localeFromUrl, t } from '@lib/i18n';
+
+const locale = localeFromUrl(Astro.url);
 ---
 
-<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
-  <button type="button" class="lb-close" aria-label="Close image viewer">
+<dialog class="lightbox" id="lightbox" aria-label={t('ui.lightboxViewer', locale)}>
+  <button type="button" class="lb-close" aria-label={t('ui.lightboxClose', locale)}>
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
       <path d="M5 5l14 14M19 5 5 19"></path>
     </svg>

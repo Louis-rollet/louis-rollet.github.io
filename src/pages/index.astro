@@ -1,20 +1,26 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
-import Hero from '@components/home/Hero.astro';
-import Journey from '@components/home/journey/Journey.astro';
-import SkillsSection from '@components/home/SkillsSection.astro';
-import ContactSection from '@components/home/ContactSection.astro';
+/**
+ * Root redirect. The site lives under locale prefixes (/en/, /fr/); "/" sends
+ * visitors to the default locale, preserving any query string and hash.
+ */
+import { DEFAULT_LOCALE } from '@lib/i18n';
 
-// Theme display fonts for the journey's world-preview teaser cards.
-import '@fontsource/press-start-2p/index.css';
-import '@fontsource/unbounded/index.css';
-import '@fontsource-variable/alegreya/index.css';
-import '@fontsource-variable/source-serif-4/index.css';
+const target = `/${DEFAULT_LOCALE}/`;
 ---
 
-<BaseLayout>
-  <Hero />
-  <Journey preview />
-  <SkillsSection />
-  <ContactSection />
-</BaseLayout>
+<!doctype html>
+<html lang={DEFAULT_LOCALE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+    <title>Louis Rollet</title>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <a href={target}>Continue to Louis Rollet →</a>
+  </body>
+</html>

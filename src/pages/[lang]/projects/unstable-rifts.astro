@@ -1,5 +1,8 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { localePaths, localeFromUrl, t } from '@lib/i18n';
+
+export const getStaticPaths = localePaths;
 import ModelViewer from '@components/islands/ModelViewer.tsx';
 import WeaponModelPicker from '@components/islands/WeaponModelPicker.tsx';
 import LiteYouTube from '@components/LiteYouTube.astro';
@@ -8,17 +11,19 @@ import Placeholder from '@components/Placeholder.astro';
 import { getAllModels, getImage, getModel } from '@lib/assets';
 import '@fontsource/unbounded/index.css';
 
+const locale = localeFromUrl(Astro.url);
+
 const TRAILERS = [
-  { id: 'IgGZ_UWvgrk', title: 'Unstable Rifts - final trailer', label: 'Final trailer' },
-  { id: 'nLEJbjbvrg4', title: 'Unstable Rifts - first trailer', label: 'First trailer' },
+  { id: 'IgGZ_UWvgrk', title: t('ur.trailer1.title', locale), label: t('ur.trailer1.label', locale) },
+  { id: 'nLEJbjbvrg4', title: t('ur.trailer2.title', locale), label: t('ur.trailer2.label', locale) },
 ];
 
 const poster = getImage('images/unstable-rifts/modding-contest-page-image');
 
 const bosses = [
-  { id: 'excavator', name: 'The Excavator', blurb: 'Smashes, spins and throws dirt.' },
-  { id: 'forkcliff', name: 'Forkcliff', blurb: 'A forklift with a grudge.' },
-  { id: 'ceo-tank', name: 'CEO Tank', blurb: 'Final-floor artillery nightmare.' },
+  { id: 'excavator', name: 'The Excavator', blurb: t('ur.boss.excavator', locale) },
+  { id: 'forkcliff', name: 'Forkcliff', blurb: t('ur.boss.forkcliff', locale) },
+  { id: 'ceo-tank', name: 'CEO Tank', blurb: t('ur.boss.ceoTank', locale) },
 ].map((boss) => ({ ...boss, model: getModel(boss.id) }));
 
 const enemies = [
@@ -136,8 +141,8 @@ const armorSets = [
 
 <ProjectLayout slug="unstable-rifts">
   {/* ---- trailers ---- */}
-  <section aria-label="Trailers">
-    <h2>See it in motion</h2>
+  <section aria-label={t('ur.trailersAria', locale)}>
+    <h2>{t('ur.seeMotion', locale)}</h2>
     <div class="trailers">
       {
         TRAILERS.map((trailer, index) => (
@@ -155,12 +160,9 @@ const armorSets = [
   </section>
 
   {/* ---- bosses, in actual 3D ---- */}
-  <section aria-label="Bosses">
-    <h2>The bosses - actual in-game models</h2>
-    <p class="hint">
-      These are the real Blockbench models that ship with the mod, rendered
-      from GLB exports and animated in your browser. Drag to rotate.
-    </p>
+  <section aria-label={t('ur.bossesAria', locale)}>
+    <h2>{t('ur.bossesTitle', locale)}</h2>
+    <p class="hint">{t('ur.bossesHint', locale)}</p>
     <div class="boss-grid">
       {
         bosses.map((boss) =>
@@ -174,6 +176,8 @@ const armorSets = [
                 textureSrc={boss.model.texture}
                 label={boss.name}
                 height={340}
+                loadingLabel={t('island.loading', locale)}
+                unavailableLabel={t('island.modelUnavailable', locale)}
               />
             </article>
           ) : (
@@ -185,9 +189,9 @@ const armorSets = [
   </section>
 
   {/* ---- enemies ---- */}
-  <section aria-label="Enemies">
-    <h2>The bestiary</h2>
-    <p class="hint">I implemented every enemy in the mod - meet a few of them.</p>
+  <section aria-label={t('ur.enemiesAria', locale)}>
+    <h2>{t('ur.bestiary', locale)}</h2>
+    <p class="hint">{t('ur.bestiaryHint', locale)}</p>
     <div class="enemy-grid">
       {
         enemies.map((enemy) =>
@@ -199,6 +203,8 @@ const armorSets = [
                 textureSrc={enemy.model.texture}
                 label={enemy.name}
                 height={240}
+                loadingLabel={t('island.loading', locale)}
+                unavailableLabel={t('island.modelUnavailable', locale)}
               />
               <h3>{enemy.name}</h3>
             </article>
@@ -211,30 +217,34 @@ const armorSets = [
   </section>
 
   {/* ---- armory ---- */}
-  <section aria-label="Weapons">
-    <h2>The armory</h2>
-    <p class="hint">
-      Custom guns and melee weapons loaded from embedded GLB exports - pick a
-      3D weapon to preview below.
-    </p>
+  <section aria-label={t('ur.weaponsAria', locale)}>
+    <h2>{t('ur.armory', locale)}</h2>
+    <p class="hint">{t('ur.armoryHint', locale)}</p>
     {
       weaponPreviews.length > 0 && (
         <div data-scrub="rise">
-          <WeaponModelPicker client:visible weapons={weaponPreviews} height={250} />
+          <WeaponModelPicker
+            client:visible
+            weapons={weaponPreviews}
+            height={250}
+            optionsLabel={t('ur.chooseWeapon', locale)}
+            loadingLabel={t('island.loading', locale)}
+            unavailableLabel={t('island.modelUnavailable', locale)}
+          />
         </div>
       )
     }
   </section>
 
   {/* ---- armor ---- */}
-  <section aria-label="Armor sets">
-    <h2>Armor builds</h2>
+  <section aria-label={t('ur.armorAria', locale)}>
+    <h2>{t('ur.armorTitle', locale)}</h2>
     <div class="sets">
       {
         armorSets.map(([key, name]) => (
           <Shot
             imageKey={`images/unstable-rifts/wiki/${key}`}
-            alt={`${name} armor`}
+            alt={`${name} ${t('ur.armorAltSuffix', locale)}`}
             caption={name}
             scrub="rise"
           />
@@ -244,60 +254,57 @@ const armorSets = [
   </section>
 
   {/* ---- the dungeon ---- */}
-  <section aria-label="Dungeon">
-    <h2>Into the rift</h2>
+  <section aria-label={t('ur.dungeonAria', locale)}>
+    <h2>{t('ur.intoRift', locale)}</h2>
     <div class="dungeon">
       <Shot
         imageKey="images/unstable-rifts/wiki/gameplay-overview"
-        alt="Top-down co-op combat"
-        caption="Top-down co-op shooter combat"
+        alt={t('ur.d1Alt', locale)}
+        caption={t('ur.d1Cap', locale)}
         scrub="fog"
       />
       <Shot
         imageKey="images/unstable-rifts/wiki/dungeon-generation"
-        alt="Generated dungeon routes"
-        caption="Generated dungeon routes"
+        alt={t('ur.d2Alt', locale)}
+        caption={t('ur.d2Cap', locale)}
         scrub="fog"
       />
       <Shot
         imageKey="images/unstable-rifts/wiki/treasure-room"
-        alt="Treasure room"
-        caption="Treasure rooms & loot crates"
+        alt={t('ur.d3Alt', locale)}
+        caption={t('ur.d3Cap', locale)}
         scrub="fog"
       />
       <Shot
         imageKey="images/unstable-rifts/wiki/shop-room"
-        alt="Shop room with shopkeeper"
-        caption="Shops, altars & Rift Coins"
+        alt={t('ur.d4Alt', locale)}
+        caption={t('ur.d4Cap', locale)}
         scrub="fog"
       />
       <Shot
         imageKey="images/unstable-rifts/wiki/party-ui"
-        alt="Party UI"
-        caption="Party system - my code"
+        alt={t('ur.d5Alt', locale)}
+        caption={t('ur.d5Cap', locale)}
         scrub="fog"
       />
       <Shot
         imageKey="images/unstable-rifts/wiki/boss-health"
-        alt="Boss health bar"
-        caption="Floor bosses"
+        alt={t('ur.d6Alt', locale)}
+        caption={t('ur.d6Cap', locale)}
         scrub="fog"
       />
     </div>
   </section>
 
   {/* ---- art credits ---- */}
-  <section aria-label="Art credits">
-    <h2>Art credits</h2>
-    <p class="hint">
-      The 3D models and animations shown on this page are the work of the
-      Unstable Rifts art team.
-    </p>
+  <section aria-label={t('ur.creditsAria', locale)}>
+    <h2>{t('ur.creditsTitle', locale)}</h2>
+    <p class="hint">{t('ur.creditsHint', locale)}</p>
     <ul class="credits">
-      <li data-scrub="rise"><strong>NPC design</strong><span>That_Worm &amp; TheCommando315</span></li>
-      <li data-scrub="rise"><strong>NPC animations</strong><span>TheCommando315 &amp; danilerts</span></li>
-      <li data-scrub="rise"><strong>Custom weapons</strong><span>kill_dill</span></li>
-      <li data-scrub="rise"><strong>Props &amp; items</strong><span>Sylano</span></li>
+      <li data-scrub="rise"><strong>{t('ur.cr1', locale)}</strong><span>That_Worm &amp; TheCommando315</span></li>
+      <li data-scrub="rise"><strong>{t('ur.cr2', locale)}</strong><span>TheCommando315 &amp; danilerts</span></li>
+      <li data-scrub="rise"><strong>{t('ur.cr3', locale)}</strong><span>kill_dill</span></li>
+      <li data-scrub="rise"><strong>{t('ur.cr4', locale)}</strong><span>Sylano</span></li>
     </ul>
   </section>
 </ProjectLayout>

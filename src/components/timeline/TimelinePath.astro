@@ -8,13 +8,15 @@
  */
 import type { Timeline } from '@lib/types';
 import { dateValue, formatDate } from '@lib/portfolio';
+import { localeFromUrl, t } from '@lib/i18n';
 
 interface Props {
   timeline: Timeline;
   title?: string;
 }
 
-const { timeline, title = 'Timeline' } = Astro.props;
+const locale = localeFromUrl(Astro.url);
+const { timeline, title = t('proj.timeline', locale) } = Astro.props;
 
 const laneLabel = new Map(timeline.lanes.map((lane) => [lane.id, lane.label]));
 const points = [...timeline.timepoints].sort((a, b) => dateValue(a.date) - dateValue(b.date));
@@ -96,8 +98,8 @@ const stops = points.map((point, index) => ({
 
             <div class="tl-card" data-route-node data-type={point.type}>
               <p class="when">
-                {formatDate(point.date, point.date)}
-                {point.endDate && ` → ${formatDate(point.endDate)}`}
+                {formatDate(point.date, point.date, locale)}
+                {point.endDate && ` → ${formatDate(point.endDate, point.endDate, locale)}`}
                 {laneLabel.get(point.lane) && <span class="lane">{laneLabel.get(point.lane)}</span>}
               </p>
               <h3>{point.title}</h3>
@@ -108,7 +110,7 @@ const stops = points.map((point, index) => ({
       </ol>
 
       {recurring.length > 0 && (
-        <ul class="recurring" aria-label="Recurring work">
+        <ul class="recurring" aria-label={t('tl.recurring', locale)}>
           {recurring.map((item) => (
             <li>
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -117,7 +119,7 @@ const stops = points.map((point, index) => ({
               </svg>
               <div>
                 <strong>{item.title}</strong>
-                <span class="freq"> · {item.frequency}, since {formatDate(item.startDate)}</span>
+                <span class="freq"> · {item.frequency}, {t('tl.since', locale)} {formatDate(item.startDate, item.startDate, locale)}</span>
                 {item.description && <p>{item.description}</p>}
               </div>
             </li>

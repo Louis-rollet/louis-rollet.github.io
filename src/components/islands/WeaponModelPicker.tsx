@@ -18,6 +18,10 @@ export interface WeaponPickerOption {
 export interface WeaponModelPickerProps {
   weapons: WeaponPickerOption[];
   height?: number;
+  /** Localizable microcopy (defaults English). */
+  optionsLabel?: string;
+  loadingLabel?: string;
+  unavailableLabel?: string;
 }
 
 function getInitials(name: string) {
@@ -29,7 +33,13 @@ function getInitials(name: string) {
     .join('');
 }
 
-export default function WeaponModelPicker({ weapons, height = 300 }: WeaponModelPickerProps) {
+export default function WeaponModelPicker({
+  weapons,
+  height = 300,
+  optionsLabel = 'Choose weapon to preview',
+  loadingLabel,
+  unavailableLabel,
+}: WeaponModelPickerProps) {
   const [activeId, setActiveId] = useState(weapons[0]?.id ?? '');
   const activeWeapon = useMemo(
     () => weapons.find((weapon) => weapon.id === activeId) ?? weapons[0],
@@ -48,10 +58,12 @@ export default function WeaponModelPicker({ weapons, height = 300 }: WeaponModel
           textureSrc={null}
           label={activeWeapon.name}
           height={height}
+          loadingLabel={loadingLabel}
+          unavailableLabel={unavailableLabel}
         />
       </div>
 
-      <div className="weapon-picker-options" aria-label="Choose weapon to preview">
+      <div className="weapon-picker-options" aria-label={optionsLabel}>
         {weapons.map((weapon) => {
           const isActive = weapon.id === activeWeapon.id;
 

@@ -8,6 +8,7 @@ import { BESPOKE_SLUGS, projectHref } from '@lib/curation';
 import { getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { getImage, getImagesByPrefix } from '@lib/assets';
 import { formatRange } from '@lib/portfolio';
+import { localeFromUrl, t } from '@lib/i18n';
 import LinksRow from '@components/projects/shared/LinksRow.astro';
 
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const locale = localeFromUrl(Astro.url);
 const hasPage = BESPOKE_SLUGS.includes(project.slug);
 const theme = getProjectTheme(project.slug);
 const logoKey = PROJECT_LOGO[project.slug];
@@ -37,7 +39,7 @@ const Tag = hasPage ? 'a' : 'article';
 <Tag
   class="archive-card"
   id={hasPage ? undefined : project.slug}
-  href={hasPage ? projectHref(project.slug) : undefined}
+  href={hasPage ? projectHref(project.slug, locale) : undefined}
   data-theme={theme.id}
   data-project={project.slug}
   transition:name={hasPage ? `proj-${project.slug}` : undefined}
@@ -58,7 +60,7 @@ const Tag = hasPage ? 'a' : 'article';
     <div>
       <p class="category">{project.category}</p>
       <h3>{project.title}</h3>
-      <p class="when">{formatRange(project.timeline.startDate || project.startDate, project.timeline.endDate ?? project.endDate)}</p>
+      <p class="when">{formatRange(project.timeline.startDate || project.startDate, project.timeline.endDate ?? project.endDate, locale)}</p>
     </div>
   </div>
 
@@ -94,12 +96,12 @@ const Tag = hasPage ? 'a' : 'article';
   {
     hasPage ? (
       <span class="enter">
-        View project
+        {t('proj.viewProject', locale)}
         <span aria-hidden="true"> →</span>
       </span>
     ) : (
       <details>
-        <summary>More details</summary>
+        <summary>{t('edu.details', locale)}</summary>
         <div class="details-body">
           {project.longDescription && <p>{project.longDescription}</p>}
           {project.features && (

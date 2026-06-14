@@ -9,6 +9,7 @@
 import type { Project } from '@lib/types';
 import { getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { getImage } from '@lib/assets';
+import { localeFromUrl, localizePath, t } from '@lib/i18n';
 import Splash from '@components/Splash.astro';
 
 interface Props {
@@ -31,6 +32,7 @@ const thumb = TEASER_IMAGE[project.slug] ? getImage(TEASER_IMAGE[project.slug]!)
 const headlineMetric = project.metrics?.[0];
 const award = project.awards?.[0];
 const splashVariant = ((project.slug.length % 3) + 1) as 1 | 2 | 3;
+const locale = localeFromUrl(Astro.url);
 ---
 
 <div class="teaser-wrap">
@@ -38,7 +40,7 @@ const splashVariant = ((project.slug.length % 3) + 1) as 1 | 2 | 3;
   <a
     class="teaser"
     data-theme={theme.id}
-    href={`/projects/${project.slug}/`}
+    href={localizePath(`/projects/${project.slug}/`, locale)}
     transition:name={`proj-${project.slug}`}
   >
     <span class="teaser-head">
@@ -86,7 +88,7 @@ const splashVariant = ((project.slug.length % 3) + 1) as 1 | 2 | 3;
       {award && <span class="badge badge-award">🏆 {award.placement ?? award.title}</span>}
     </span>
 
-    <span class="enter">View project →</span>
+    <span class="enter">{t('proj.viewProject', locale)}</span>
   </a>
 </div>
 

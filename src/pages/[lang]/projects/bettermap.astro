@@ -1,5 +1,8 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { localePaths, localeFromUrl, t } from '@lib/i18n';
+
+export const getStaticPaths = localePaths;
 import MapViewer from '@components/islands/MapViewer.tsx';
 import LiteYouTube from '@components/LiteYouTube.astro';
 import Shot from '@components/projects/shared/Shot.astro';
@@ -7,18 +10,19 @@ import Placeholder from '@components/Placeholder.astro';
 import { getImage } from '@lib/assets';
 import '@fontsource-variable/alegreya/index.css';
 
+const locale = localeFromUrl(Astro.url);
 const bigmap = getImage('images/bettermap/bigmap');
 
 const TRAILERS = [
-  { id: 'mdUiaKpZ6JI', title: 'BetterMap 1.3.0 trailer', label: 'Version 1.3.0 trailer' },
-  { id: 'FHfsJJ_DvOU', title: 'BetterMap first release trailer', label: 'First release trailer' },
+  { id: 'mdUiaKpZ6JI', title: t('bm.trailer1.title', locale), label: t('bm.trailer1.label', locale) },
+  { id: 'FHfsJJ_DvOU', title: t('bm.trailer2.title', locale), label: t('bm.trailer2.label', locale) },
 ];
 ---
 
 <ProjectLayout slug="bettermap">
   {/* ---- trailers ---- */}
-  <section aria-label="Trailers">
-    <h2>Release trailers</h2>
+  <section aria-label={t('bm.trailersAria', locale)}>
+    <h2>{t('bm.releaseTrailers', locale)}</h2>
     <div class="trailers">
       {
         TRAILERS.map((trailer) => (
@@ -32,7 +36,7 @@ const TRAILERS = [
   </section>
 
   {/* ---- the real map, pannable like in game ---- */}
-  <section class="atlas" aria-label="Explore the map">
+  <section class="atlas" aria-label={t('bm.atlasAria', locale)}>
     <svg
       class="compass"
       data-scrub="spin"
@@ -51,11 +55,8 @@ const TRAILERS = [
       <path d="M32 8v6M32 50v6M8 32h6M50 32h6"></path>
       <path d="M40 24 34.5 34.5 24 40l5.5-10.5Z" fill="currentColor" stroke="none"></path>
     </svg>
-    <h2>Explore the actual map</h2>
-    <p class="hint">
-      This is a real world map rendered by BetterMap - drag to pan, scroll or
-      pinch to zoom, exactly like players do in game.
-    </p>
+    <h2>{t('bm.exploreTitle', locale)}</h2>
+    <p class="hint">{t('bm.exploreHint', locale)}</p>
     <div class="atlas-frame">
       <span class="corner corner-tl" aria-hidden="true"></span>
       <span class="corner corner-tr" aria-hidden="true"></span>
@@ -68,111 +69,106 @@ const TRAILERS = [
             src={bigmap.src}
             width={bigmap.width!}
             height={bigmap.height!}
-            alt="BetterMap world map"
+            alt={t('bm.mapAlt', locale)}
+            loadingLabel={t('island.loadingMap', locale)}
           />
         ) : (
-          <Placeholder label="World map" ratio="16 / 9" />
+          <Placeholder label={t('bm.mapPlaceholder', locale)} ratio="16 / 9" />
         )
       }
     </div>
   </section>
 
   {/* ---- cave mode: fog-of-war reveal on scroll ---- */}
-  <section class="caves" aria-label="Cave mode">
-    <h2>Cave mode</h2>
-    <p class="hint">
-      Underground exploration gets its own map layer - cave chunks and a
-      configurable fog of war. Watch the fog lift as you scroll.
-    </p>
+  <section class="caves" aria-label={t('bm.cavesAria', locale)}>
+    <h2>{t('bm.caves', locale)}</h2>
+    <p class="hint">{t('bm.cavesHint', locale)}</p>
     <div class="duo">
       <Shot
         imageKey="images/bettermap/1.3/cave-mode"
-        alt="Cave mode map rendering"
-        caption="Cave chunks revealed while spelunking"
+        alt={t('bm.cave1Alt', locale)}
+        caption={t('bm.cave1Cap', locale)}
         scrub="fog"
       />
       <Shot
         imageKey="images/bettermap/1.3/cave-mode-2"
-        alt="Cave mode with fog of war"
-        caption="Configurable cave fog of war"
+        alt={t('bm.cave2Alt', locale)}
+        caption={t('bm.cave2Cap', locale)}
         scrub="fog"
       />
     </div>
   </section>
 
   {/* ---- waypoints ---- */}
-  <section aria-label="Waypoints">
-    <h2>Waypoints, evolved</h2>
+  <section aria-label={t('bm.waypointsAria', locale)}>
+    <h2>{t('bm.waypointsTitle', locale)}</h2>
     <div class="trio">
       <Shot
         imageKey="images/bettermap/1.2/waypoint-menu"
-        alt="Waypoint menu"
-        caption="Waypoint menu"
+        alt={t('bm.wp1Alt', locale)}
+        caption={t('bm.wp1Cap', locale)}
         scrub="rise"
       />
       <Shot
         imageKey="images/bettermap/1.3/waypoint-create"
-        alt="Waypoint creation dialog"
-        caption="Creation with icons & colors"
+        alt={t('bm.wp2Alt', locale)}
+        caption={t('bm.wp2Cap', locale)}
         scrub="rise"
       />
       <Shot
         imageKey="images/bettermap/1.3/waypoint-conextmenu"
-        alt="Waypoint context menu"
-        caption="Context editing on the map"
+        alt={t('bm.wp3Alt', locale)}
+        caption={t('bm.wp3Cap', locale)}
         scrub="rise"
       />
     </div>
   </section>
 
   {/* ---- quality settings ---- */}
-  <section aria-label="Performance">
-    <h2>Built to perform at scale</h2>
-    <p class="hint">
-      Dynamic chunk loading plus LOW / MEDIUM / HIGH map quality keep the map
-      smooth on every machine - essential at 100,000+ users.
-    </p>
+  <section aria-label={t('bm.perfAria', locale)}>
+    <h2>{t('bm.perfTitle', locale)}</h2>
+    <p class="hint">{t('bm.perfHint', locale)}</p>
     <div class="duo">
       <Shot
         imageKey="images/bettermap/example-map-quality-low"
-        alt="Map at LOW quality"
-        caption="LOW - fastest"
+        alt={t('bm.qLowAlt', locale)}
+        caption={t('bm.qLowCap', locale)}
         scrub="rise"
       />
       <Shot
         imageKey="images/bettermap/example-map-quality-medium"
-        alt="Map at MEDIUM quality"
-        caption="MEDIUM - balanced"
+        alt={t('bm.qMedAlt', locale)}
+        caption={t('bm.qMedCap', locale)}
         scrub="rise"
       />
     </div>
   </section>
 
   {/* ---- config ---- */}
-  <section aria-label="Configuration">
-    <h2>Every detail configurable</h2>
+  <section aria-label={t('bm.configAria', locale)}>
+    <h2>{t('bm.configTitle', locale)}</h2>
     <div class="duo">
       <Shot
         imageKey="images/bettermap/1.3/bettermap-config-ui"
-        alt="BetterMap configuration UI"
-        caption="In-game configuration UI"
+        alt={t('bm.configUiAlt', locale)}
+        caption={t('bm.configUiCap', locale)}
         scrub="rise"
       />
       <Shot
         imageKey="images/bettermap/1.3/bettermap-help-ui"
-        alt="BetterMap help UI"
-        caption="Built-in help"
+        alt={t('bm.helpUiAlt', locale)}
+        caption={t('bm.helpUiCap', locale)}
         scrub="rise"
       />
     </div>
   </section>
 
   {/* ---- get the mod ---- */}
-  <section class="cf-band" aria-label="Get the mod" data-scrub="rise">
+  <section class="cf-band" aria-label={t('bm.getAria', locale)} data-scrub="rise">
     <div class="cf-inner">
       <p class="cf-line">
-        <span class="cf-big" data-countup>824,090 downloads</span>
-        <span class="cf-sub">and a 100,000+ player community, with weekly compatibility updates every Hytale pre-release</span>
+        <span class="cf-big" data-countup>{t('bm.downloads', locale)}</span>
+        <span class="cf-sub">{t('bm.getSub', locale)}</span>
       </p>
       <a
         class="cf-btn"
@@ -180,7 +176,7 @@ const TRAILERS = [
         rel="noopener noreferrer"
         target="_blank"
       >
-        Get BetterMap on CurseForge
+        {t('bm.getBtn', locale)}
       </a>
     </div>
   </section>

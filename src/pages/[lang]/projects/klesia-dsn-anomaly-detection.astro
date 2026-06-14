@@ -1,5 +1,8 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { localePaths, localeFromUrl, t } from '@lib/i18n';
+
+export const getStaticPaths = localePaths;
 
 /**
  * Two build-time-generated SVG diagrams, animated on scroll:
@@ -7,15 +10,16 @@ import ProjectLayout from '@layouts/ProjectLayout.astro';
  *    decision trees, statistical analysis) converging on selected features.
  * 2. The final PyTorch network those features feed.
  */
+const locale = localeFromUrl(Astro.url);
 
 // ---- diagram 1: method exploration ----
 const EX_W = 900;
 const EX_H = 560;
 const dataBox = { x: 60, y: 230, w: 130, h: 100 };
 const methods = [
-  { x: 430, y: 95, label: 'KNN', sub: 'neighborhood structure' },
-  { x: 430, y: 275, label: 'Decision trees', sub: 'feature splits' },
-  { x: 430, y: 455, label: 'Statistics', sub: 'distributions & correlation' },
+  { x: 430, y: 95, label: t('kl.m1l', locale), sub: t('kl.m1s', locale) },
+  { x: 430, y: 275, label: t('kl.m2l', locale), sub: t('kl.m2s', locale) },
+  { x: 430, y: 455, label: t('kl.m3l', locale), sub: t('kl.m3s', locale) },
 ];
 const featureBox = { x: 740, y: 275 };
 
@@ -59,22 +63,15 @@ const knnDots = [
 ---
 
 <ProjectLayout slug="klesia-dsn-anomaly-detection">
-  <section aria-label="Feature exploration">
-    <h2>Hunting for the right features</h2>
-    <p class="hint">
-      DSN payroll declarations have hundreds of candidate signals, most of them
-      noise. Before building the final model I explored the data with several
-      methods - KNN for neighborhood structure, decision trees for split
-      importance, classical statistics for distributions - and kept only the
-      features that consistently carried signal. (Diagrams are illustrative -
-      the real data is confidential.)
-    </p>
+  <section aria-label={t('kl.exploreAria', locale)}>
+    <h2>{t('kl.exploreTitle', locale)}</h2>
+    <p class="hint">{t('kl.exploreHint', locale)}</p>
 
     <figure class="diagram">
       <svg
         viewBox={`0 0 ${EX_W} ${EX_H}`}
         role="img"
-        aria-label="Raw DSN data explored with KNN, decision trees and statistics, converging on selected features"
+        aria-label={t('kl.diagram1Aria', locale)}
       >
         {/* flows: data → methods → features */}
         {
@@ -109,7 +106,7 @@ const knnDots = [
               class="data-row"
             />
           ))}
-          <text x={dataBox.x + dataBox.w / 2} y={dataBox.y - 14} class="label">Raw DSN data</text>
+          <text x={dataBox.x + dataBox.w / 2} y={dataBox.y - 14} class="label">{t('kl.rawData', locale)}</text>
         </g>
 
         {/* KNN glyph */}
@@ -207,22 +204,19 @@ const knnDots = [
               class="feature-chip"
             />
           ))}
-          <text x={featureBox.x} y={featureBox.y - 58} class="label">Selected features</text>
-          <text x={featureBox.x} y={featureBox.y + 52} class="sublabel">→ into the network below</text>
+          <text x={featureBox.x} y={featureBox.y - 58} class="label">{t('kl.selectedFeatures', locale)}</text>
+          <text x={featureBox.x} y={featureBox.y + 52} class="sublabel">{t('kl.intoNetwork', locale)}</text>
         </g>
       </svg>
     </figure>
   </section>
 
-  <section aria-label="Neural network">
-    <h2>The model those features feed</h2>
-    <p class="hint">
-      The surviving features train a PyTorch network on Azure ML, benchmarked
-      against Klesia's existing rule-based detector.
-    </p>
+  <section aria-label={t('kl.nnAria', locale)}>
+    <h2>{t('kl.nnTitle', locale)}</h2>
+    <p class="hint">{t('kl.nnHint', locale)}</p>
 
     <figure class="diagram">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Neural network diagram with an anomaly output highlighted">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('kl.diagram2Aria', locale)}>
         {
           nnEdges.map((edge) => (
             <path
@@ -246,31 +240,31 @@ const knnDots = [
         }
       </svg>
       <figcaption>
-        <span class="legend"><span class="dot dot-in"></span> selected features</span>
-        <span class="legend"><span class="dot dot-hidden"></span> hidden layers (PyTorch)</span>
-        <span class="legend"><span class="dot dot-anomaly"></span> anomaly alert</span>
+        <span class="legend"><span class="dot dot-in"></span> {t('kl.legIn', locale)}</span>
+        <span class="legend"><span class="dot dot-hidden"></span> {t('kl.legHidden', locale)}</span>
+        <span class="legend"><span class="dot dot-anomaly"></span> {t('kl.legAnomaly', locale)}</span>
       </figcaption>
     </figure>
   </section>
 
-  <section aria-label="Pipeline">
-    <h2>The pipeline</h2>
+  <section aria-label={t('kl.pipelineAria', locale)}>
+    <h2>{t('kl.pipelineTitle', locale)}</h2>
     <ol class="steps">
       <li data-scrub="rise">
         <span class="step-n">01</span>
-        <div><strong>Extract</strong><p>Query Klesia's warehouses with SAS Enterprise Guide.</p></div>
+        <div><strong>{t('kl.s1l', locale)}</strong><p>{t('kl.s1d', locale)}</p></div>
       </li>
       <li data-scrub="rise">
         <span class="step-n">02</span>
-        <div><strong>Explore</strong><p>Probe the cleaned DSN data with KNN, decision trees and statistical analysis to find features that carry signal.</p></div>
+        <div><strong>{t('kl.s2l', locale)}</strong><p>{t('kl.s2d', locale)}</p></div>
       </li>
       <li data-scrub="rise">
         <span class="step-n">03</span>
-        <div><strong>Train</strong><p>PyTorch networks on Azure ML, iterating on the selected feature set.</p></div>
+        <div><strong>{t('kl.s3l', locale)}</strong><p>{t('kl.s3d', locale)}</p></div>
       </li>
       <li data-scrub="rise">
         <span class="step-n">04</span>
-        <div><strong>Compare</strong><p>Benchmark against the existing rule-based detector to find where ML wins.</p></div>
+        <div><strong>{t('kl.s4l', locale)}</strong><p>{t('kl.s4d', locale)}</p></div>
       </li>
     </ol>
   </section>

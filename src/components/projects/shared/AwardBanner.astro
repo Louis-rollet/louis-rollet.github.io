@@ -1,15 +1,17 @@
 ---
 import type { ProjectAward } from '@lib/types';
 import { formatDate } from '@lib/portfolio';
+import { localeFromUrl, t } from '@lib/i18n';
 
 interface Props {
   award: ProjectAward;
 }
 
 const { award } = Astro.props;
+const locale = localeFromUrl(Astro.url);
 ---
 
-<aside class="award" aria-label="Award">
+<aside class="award" aria-label={t('proj.award', locale)}>
   <svg
     class="trophy"
     viewBox="0 0 24 24"
@@ -29,8 +31,8 @@ const { award } = Astro.props;
     <p class="title">{award.title}</p>
     <p class="result">
       {[award.placement, award.prize].filter(Boolean).join(' · ')}
-      {award.date && ` · ${formatDate(award.date)}`}
-      {award.organizers?.length ? ` · by ${award.organizers.join(' × ')}` : ''}
+      {award.date && ` · ${formatDate(award.date, award.date, locale)}`}
+      {award.organizers?.length ? ` · ${t('proj.by', locale)} ${award.organizers.join(' × ')}` : ''}
     </p>
   </div>
 </aside>

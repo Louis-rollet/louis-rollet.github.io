@@ -8,23 +8,27 @@ import { getExperience, getProjectById, formatRange } from '@lib/portfolio';
 import { ORG_OF, ORG_LOGO, getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { projectHref } from '@lib/curation';
 import { getImage } from '@lib/assets';
+import { localeFromUrl, localizePath, LOCALES, t } from '@lib/i18n';
 
 export function getStaticPaths() {
   // exp-ninesliced has its own bespoke page (exp-ninesliced.astro)
-  return getExperience()
-    .filter((experience) => experience.id !== 'exp-ninesliced')
-    .map((experience) => ({
-      params: { id: experience.id },
-      props: { experience },
-    }));
+  return LOCALES.flatMap((lang) =>
+    getExperience(lang)
+      .filter((experience) => experience.id !== 'exp-ninesliced')
+      .map((experience) => ({
+        params: { lang, id: experience.id },
+        props: { experience },
+      }))
+  );
 }
 
 const { experience } = Astro.props;
+const locale = localeFromUrl(Astro.url);
 const org = ORG_OF[experience.id];
 const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
 
 const related = (experience.relatedProjectIds ?? [])
-  .map((id) => getProjectById(id))
+  .map((id) => getProjectById(id, locale))
   .filter((p) => p !== undefined);
 
 function monthsBetween(start: string, end: string | null): number {
@@ -35,12 +39,12 @@ function monthsBetween(start: string, end: string | null): number {
 
 const months = monthsBetween(experience.startDate, experience.endDate);
 const stats = [
-  { value: experience.current ? `${months}+` : String(months), label: months > 1 ? 'months' : 'month' },
+  { value: experience.current ? `${months}+` : String(months), label: months > 1 ? t('exp.months', locale) : t('exp.month', locale) },
   experience.technologies?.length
-    ? { value: String(experience.technologies.length), label: 'technologies' }
+    ? { value: String(experience.technologies.length), label: t('exp.technologies', locale) }
     : null,
   related.length
-    ? { value: String(related.length), label: related.length > 1 ? 'projects shipped' : 'project shipped' }
+    ? { value: String(related.length), label: related.length > 1 ? t('exp.projectsShipped', locale) : t('exp.projectShipped', locale) }
     : null,
 ].filter(Boolean) as { value: string; label: string }[];
 ---
@@ -77,9 +81,9 @@ const stats = [
           <span class="org">@ {experience.organization}</span>
         </h1>
         <p class="meta">
-          {formatRange(experience.startDate, experience.endDate)}
+          {formatRange(experience.startDate, experience.endDate, locale)}
           {experience.location && ` · ${experience.location}`}
-          {experience.current && <span class="current">current</span>}
+          {experience.current && <span class="current">{t('exp.current', locale)}</span>}
         </p>
         <p class="summary">{experience.summary}</p>
       </div>
@@ -99,8 +103,8 @@ const stats = [
     <div class="body">
       {
         experience.achievements && experience.achievements.length > 0 && (
-          <section aria-label="Achievements">
-            <h2>Highlights</h2>
+          <section aria-label={t('exp.highlightsAria', locale)}>
+            <h2>{t('exp.highlights', locale)}</h2>
             <ul class="achievements">
               {experience.achievements.map((item) => (
                 <li data-scrub="rise">{item}</li>
@@ -112,8 +116,8 @@ const stats = [
 
       {
         experience.responsibilities && experience.responsibilities.length > 0 && (
-          <section aria-label="Responsibilities">
-            <h2>What I did</h2>
+          <section aria-label={t('exp.responsibilitiesAria', locale)}>
+            <h2>{t('exp.whatIDid', locale)}</h2>
             <ul class="resp">
               {experience.responsibilities.map((item) => (
                 <li data-scrub="rise">{item}</li>
@@ -123,12 +127,12 @@ const stats = [
         )
       }
 
-      <TimelinePath timeline={experience.timeline} title="How it unfolded" />
+      <TimelinePath timeline={experience.timeline} title={t('exp.howUnfolded', locale)} />
 
       {
         experience.technologies && (
-          <section aria-label="Technologies">
-            <h2>Stack</h2>
+          <section aria-label={t('exp.technologiesAria', locale)}>
+            <h2>{t('exp.stack', locale)}</h2>
             <ul class="tech">
               {experience.technologies.map((tech) => (
                 <li>{tech}</li>
@@ -140,15 +144,15 @@ const stats = [
 
       {
         related.length > 0 && (
-          <section aria-label="Related projects">
-            <h2>Projects from this period</h2>
+          <section aria-label={t('exp.relatedAria', locale)}>
+            <h2>{t('exp.projectsFromPeriod', locale)}</h2>
             <div class="related">
               {related.map((project) => {
                 const theme = getProjectTheme(project.slug);
                 const logoKey = PROJECT_LOGO[project.slug];
                 const logo = logoKey ? getImage(logoKey) : undefined;
                 return (
-                  <a class="related-card" data-theme={theme.id} href={projectHref(project.slug)}>
+                  <a class="related-card" data-theme={theme.id} href={projectHref(project.slug, locale)}>
                     {logo && <img src={logo.src} alt="" width="36" height="36" loading="lazy" />}
                     <span>
                       <span class="related-title">{project.title}</span>
@@ -162,7 +166,7 @@ const stats = [
         )
       }
 
-      <a class="back" href="/experience/">← All experience</a>
+      <a class="back" href={localizePath('/experience/', locale)}>{t('exp.allExperience', locale)}</a>
     </div>
   </article>
 </BaseLayout>

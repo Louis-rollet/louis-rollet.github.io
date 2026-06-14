@@ -1,24 +1,25 @@
 ---
 import ProjectLayout from '@layouts/ProjectLayout.astro';
+import { localePaths, localeFromUrl, t } from '@lib/i18n';
+
+export const getStaticPaths = localePaths;
 import { getImage } from '@lib/assets';
 import Placeholder from '@components/Placeholder.astro';
 import '@fontsource/press-start-2p/index.css';
 
+const locale = localeFromUrl(Astro.url);
 const screens = [
-  { key: 'images/naucto/hub', label: 'COMMUNITY HUB', desc: 'Publish, play, comment and like games made by others.' },
-  { key: 'images/naucto/code', label: 'CODE EDITOR', desc: 'The collaborative code editor - my WebRTC/Yjs sync underneath.' },
-  { key: 'images/naucto/popular-category', label: 'DISCOVER', desc: 'Browse popular creations.' },
-  { key: 'images/naucto/profile', label: 'PROFILE', desc: 'Creator profiles with published cartridges.' },
+  { key: 'images/naucto/hub', label: t('nau.s1.label', locale), desc: t('nau.s1.desc', locale) },
+  { key: 'images/naucto/code', label: t('nau.s2.label', locale), desc: t('nau.s2.desc', locale) },
+  { key: 'images/naucto/popular-category', label: t('nau.s3.label', locale), desc: t('nau.s3.desc', locale) },
+  { key: 'images/naucto/profile', label: t('nau.s4.label', locale), desc: t('nau.s4.desc', locale) },
 ].map((screen) => ({ ...screen, image: getImage(screen.key) }));
 ---
 
 <ProjectLayout slug="naucto">
-  <section aria-label="Platform tour">
-    <h2>Insert cartridge</h2>
-    <p class="hint">
-      Naucto is a fantasy console living in the browser - here are real screens
-      from the beta, framed the way they deserve.
-    </p>
+  <section aria-label={t('nau.tourAria', locale)}>
+    <h2>{t('nau.insertCartridge', locale)}</h2>
+    <p class="hint">{t('nau.tourHint', locale)}</p>
 
     <div class="consoles">
       {
@@ -29,7 +30,7 @@ const screens = [
               {screen.image ? (
                 <img
                   src={screen.image.src}
-                  alt={`Naucto - ${screen.label.toLowerCase()}`}
+                  alt={t('nau.shotAlt', locale).replace('{name}', screen.label.toLowerCase())}
                   width={screen.image.width}
                   height={screen.image.height}
                   loading="lazy"
@@ -45,18 +46,14 @@ const screens = [
     </div>
   </section>
 
-  <section aria-label="Collaboration" class="collab">
-    <h2>Multiplayer, even in the editor</h2>
-    <p class="hint">
-      I built the real-time collaboration core: WebRTC mesh + Yjs CRDTs so
-      friends edit the same game at once - shared cursors, conflict-free,
-      peer-to-peer.
-    </p>
+  <section aria-label={t('nau.collabAria', locale)} class="collab">
+    <h2>{t('nau.collabTitle', locale)}</h2>
+    <p class="hint">{t('nau.collabHint', locale)}</p>
     <div class="collab-stats">
-      <div class="stat" data-scrub="rise"><span class="n">WebRTC</span><span>peer-to-peer sync</span></div>
-      <div class="stat" data-scrub="rise"><span class="n">Yjs</span><span>conflict-free editing</span></div>
-      <div class="stat" data-scrub="rise"><span class="n">829</span><span>frontend commits</span></div>
-      <div class="stat" data-scrub="rise"><span class="n">399</span><span>backend commits</span></div>
+      <div class="stat" data-scrub="rise"><span class="n">WebRTC</span><span>{t('nau.st1l', locale)}</span></div>
+      <div class="stat" data-scrub="rise"><span class="n">Yjs</span><span>{t('nau.st2l', locale)}</span></div>
+      <div class="stat" data-scrub="rise"><span class="n">829</span><span>{t('nau.st3l', locale)}</span></div>
+      <div class="stat" data-scrub="rise"><span class="n">399</span><span>{t('nau.st4l', locale)}</span></div>
     </div>
   </section>
 </ProjectLayout>

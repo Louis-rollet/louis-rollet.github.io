@@ -6,6 +6,7 @@
  * markers appear when the route crosses into a new year.
  */
 import { getJourneyNodes } from '@lib/curation';
+import { localeFromUrl, localizePath, t } from '@lib/i18n';
 import JourneyConnector from './JourneyConnector.astro';
 import MilestoneCard from './MilestoneCard.astro';
 import ProjectTeaserCard from './ProjectTeaserCard.astro';
@@ -16,8 +17,9 @@ interface Props {
 }
 
 const { preview = false } = Astro.props;
+const locale = localeFromUrl(Astro.url);
 
-const allNodes = getJourneyNodes();
+const allNodes = getJourneyNodes(locale);
 // the preview shows the most recent run of milestones (the strongest stretch)
 const nodes = preview ? allNodes.slice(-6) : allNodes;
 
@@ -41,20 +43,12 @@ const rows = nodes.map((node, index) => {
 <section class="journey" id="journey" aria-labelledby="journey-title">
   <div class="container">
     <header class="journey-head">
-      <h2 id="journey-title">{preview ? 'The journey, lately' : 'The journey'}</h2>
+      <h2 id="journey-title">{preview ? t('journey.titlePreview', locale) : t('journey.title', locale)}</h2>
       {
         preview ? (
-          <p>
-            The most recent stops on a six-year route through
-            <mark class="hl">education</mark>, <mark class="hl">internships</mark> and
-            <mark class="hl">shipped projects</mark>.
-          </p>
+          <p set:html={t('journey.leadPreview', locale)} />
         ) : (
-          <p>
-            Six years of <mark class="hl">education</mark>, <mark class="hl">internships</mark> and
-            <mark class="hl">shipped projects</mark>, in order. The large stops open full project
-            pages.
-          </p>
+          <p set:html={t('journey.leadFull', locale)} />
         )
       }
     </header>
@@ -104,14 +98,14 @@ const rows = nodes.map((node, index) => {
     {
       preview ? (
         <div class="journey-expand">
-          <a class="expand-btn" href="/journey/">
-            Explore the full journey
-            <span aria-hidden="true">2020 → now ↗</span>
+          <a class="expand-btn" href={localizePath('/journey/', locale)}>
+            {t('journey.explore', locale)}
+            <span aria-hidden="true">{locale === 'fr' ? '2020 → aujourd’hui ↗' : '2020 → now ↗'}</span>
           </a>
         </div>
       ) : (
         <p class="road-ahead" data-scrub="rise">
-          <span aria-hidden="true">···</span> next stop: EPITECH graduation, 2027
+          <span aria-hidden="true">···</span> {t('journey.roadAhead', locale)}
         </p>
       )
     }

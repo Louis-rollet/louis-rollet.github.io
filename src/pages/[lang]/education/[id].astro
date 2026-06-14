@@ -14,67 +14,53 @@ import { getEducation, getProjectById, formatRange } from '@lib/portfolio';
 import { ORG_OF, ORG_LOGO, getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { projectHref } from '@lib/curation';
 import { getImage } from '@lib/assets';
+import { localeFromUrl, localizePath, LOCALES, t } from '@lib/i18n';
 
 export function getStaticPaths() {
-  return getEducation().map((education) => ({
-    params: { id: education.id },
-    props: { education },
-  }));
+  return LOCALES.flatMap((lang) =>
+    getEducation(lang).map((education) => ({
+      params: { lang, id: education.id },
+      props: { education },
+    }))
+  );
 }
 
 const { education } = Astro.props;
+const locale = localeFromUrl(Astro.url);
 const org = ORG_OF[education.id];
 const orgLogo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
 
 const related = (education.relatedProjectIds ?? [])
-  .map((id) => getProjectById(id))
+  .map((id) => getProjectById(id, locale))
   .filter((p) => p !== undefined);
 
 const inProgress = education.status === 'current' || education.status === 'in_progress';
-const statusStamp = inProgress ? 'IN PROGRESS' : 'COMPLETED';
+const statusStamp = inProgress ? t('edu.inProgress', locale) : t('edu.completed', locale);
 
 /**
- * What each course actually covered. Keyed by lowercased course name; edit
- * freely to refine. Courses without an entry still list, just without an
- * expandable note.
+ * Each course's description lives in the ui lang files under "course.<slug>"
+ * (slug = lowercased course name, non-alphanumerics → "-"). Courses without a
+ * matching key still list, just without an expandable note.
  */
-const COURSE_DESCRIPTIONS: Record<string, string> = {
-  // Tsinghua
-  'advanced machine learning':
-    'Graduate-level ML: kernel methods, ensemble learning, deep architectures, optimisation and the probabilistic foundations behind them.',
-  'distributed databases':
-    'Replication, partitioning, consistency models and distributed transactions - how databases stay correct and fast across many machines.',
-  'big data':
-    'Large-scale data processing with distributed compute frameworks, storage formats and the systems trade-offs of working at scale.',
-  'combinatorics and algorithms':
-    'Advanced algorithm design and the combinatorial mathematics behind complexity, counting and optimisation problems.',
-  'natural language processing':
-    'From classical language models to transformer-based architectures for understanding and generating text.',
-  'computer graphics':
-    'The rendering pipeline, transformations, shading and rasterisation - the maths and GPU work behind real-time 3D.',
-  'web information retrieval':
-    'How search engines index, rank and retrieve documents: inverted indexes, ranking models and relevance evaluation.',
-  'time series analysis':
-    'Modelling sequential data: stationarity, forecasting, and signal models - the basis for my BioTemporal-HAR research.',
-  // EPITECH
-  'c programming':
-    'Low-level C, memory management and re-implementing standard library tools from scratch on Linux.',
-  'advanced c++':
-    'Modern C++: templates, RAII, the STL and object-oriented design, applied to engines and a multiplayer game.',
-  'artificial intelligence / machine learning':
-    'Foundations of AI and ML, including building a neural network from scratch and training models on real data.',
-  cybersecurity: 'Offensive and defensive security fundamentals, cryptography and secure-by-design thinking.',
-  devops: 'CI/CD pipelines, containerisation with Docker and the automation behind shipping software reliably.',
-  'functional programming':
-    'Pure functional thinking in Haskell: immutability, higher-order functions and type-driven design.',
-  'object-oriented programming':
-    'Designing maintainable systems with classes, polymorphism and design patterns.',
+const courseDescKey = (name: string) =>
+  'course.' +
+  name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const courseDesc = (name: string): string | undefined => {
+  const key = courseDescKey(name);
+  const value = t(key, locale);
+  return value === key ? undefined : value;
 };
 
 const courses = (education.courses ?? []).map((course, index) => ({
   name: course,
   index,
-  desc: COURSE_DESCRIPTIONS[course.toLowerCase()],
+  desc: courseDesc(course),
 }));
 ---
 
@@ -105,11 +91,11 @@ const courses = (education.courses ?? []).map((course, index) => ({
           <span class="seal-ring"></span>
         </div>
         <div class="head-text">
-          <p class="doc-label">Official transcript</p>
+          <p class="doc-label">{t('edu.officialTranscript', locale)}</p>
           <h1>{education.institution}</h1>
           <p class="program">{education.degreeOrProgram}</p>
           <p class="terms">
-            {formatRange(education.startDate, education.endDate)}
+            {formatRange(education.startDate, education.endDate, locale)}
             {education.location && ` · ${education.location}`}
           </p>
         </div>
@@ -117,7 +103,7 @@ const courses = (education.courses ?? []).map((course, index) => ({
           education.gpa && (
             <div class="gpa">
               <span class="gpa-num" data-countup>{education.gpa}</span>
-              <span class="gpa-label">GPA</span>
+              <span class="gpa-label">{t('edu.gpa', locale)}</span>
             </div>
           )
         }
@@ -127,10 +113,10 @@ const courses = (education.courses ?? []).map((course, index) => ({
 
       {
         courses.length > 0 && (
-          <section class="ledger" aria-label="Coursework">
+          <section class="ledger" aria-label={t('edu.courseworkAria', locale)}>
             <div class="ledger-head">
-              <span>Course</span>
-              <span class="col-status">Details</span>
+              <span>{t('edu.course', locale)}</span>
+              <span class="col-status">{t('edu.details', locale)}</span>
             </div>
             {courses.map((course) =>
               course.desc ? (
@@ -163,8 +149,8 @@ const courses = (education.courses ?? []).map((course, index) => ({
 
       {
         education.highlights && education.highlights.length > 0 && (
-          <section class="block" aria-label="Distinctions">
-            <h2>Distinctions</h2>
+          <section class="block" aria-label={t('edu.distinctionsAria', locale)}>
+            <h2>{t('edu.distinctions', locale)}</h2>
             <ul class="distinctions">
               {education.highlights.map((item) => (
                 <li data-scrub="rise">{item}</li>
@@ -176,8 +162,8 @@ const courses = (education.courses ?? []).map((course, index) => ({
 
       {
         education.activities && education.activities.length > 0 && (
-          <section class="block" aria-label="Activities">
-            <h2>Extracurricular</h2>
+          <section class="block" aria-label={t('edu.activitiesAria', locale)}>
+            <h2>{t('edu.extracurricular', locale)}</h2>
             <ul class="chips">
               {education.activities.map((activity) => (
                 <li>{activity}</li>
@@ -188,22 +174,22 @@ const courses = (education.courses ?? []).map((course, index) => ({
       }
 
       <div class="sheet-foot">
-        <span class="signature">Recorded for L. Rollet</span>
+        <span class="signature">{t('edu.recordedFor', locale)}</span>
         <span class:list={['status-stamp', { progress: inProgress }]}>{statusStamp}</span>
       </div>
     </div>
 
     {
       related.length > 0 && (
-        <section class="block" aria-label="Related projects">
-          <h2 class="outside">Projects built during this curriculum</h2>
+        <section class="block" aria-label={t('edu.relatedAria', locale)}>
+          <h2 class="outside">{t('edu.projectsBuilt', locale)}</h2>
           <div class="related">
             {related.map((project) => {
               const theme = getProjectTheme(project.slug);
               const logoKey = PROJECT_LOGO[project.slug];
               const logo = logoKey ? getImage(logoKey) : undefined;
               return (
-                <a class="related-card" data-theme={theme.id} href={projectHref(project.slug)}>
+                <a class="related-card" data-theme={theme.id} href={projectHref(project.slug, locale)}>
                   {logo && <img src={logo.src} alt="" width="36" height="36" loading="lazy" />}
                   <span>
                     <span class="related-title">{project.title}</span>
@@ -217,9 +203,9 @@ const courses = (education.courses ?? []).map((course, index) => ({
       )
     }
 
-    <TimelinePath timeline={education.timeline} title="Academic record" />
+    <TimelinePath timeline={education.timeline} title={t('edu.academicRecord', locale)} />
 
-    <a class="back" href="/education/">← All education</a>
+    <a class="back" href={localizePath('/education/', locale)}>{t('edu.allEducation', locale)}</a>
   </article>
 </BaseLayout>
 

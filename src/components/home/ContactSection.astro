@@ -1,9 +1,11 @@
 ---
 import { getOwner, getLanguages } from '@lib/portfolio';
+import { localeFromUrl, t } from '@lib/i18n';
 import Splash from '@components/Splash.astro';
 
-const owner = getOwner();
-const languages = getLanguages();
+const locale = localeFromUrl(Astro.url);
+const owner = getOwner(locale);
+const languages = getLanguages(locale);
 const { contacts } = owner;
 
 const links = [
@@ -17,8 +19,8 @@ const links = [
 <section class="contact container--narrow" id="contact" aria-labelledby="contact-title">
   <div class="panel">
     <Splash color="var(--accent-2)" variant={3} opacity={0.14} rotate={-18} />
-    <h2 id="contact-title">Get in touch</h2>
-    <p class="pitch">{owner.availability?.summary ?? 'Open to new opportunities.'}</p>
+    <h2 id="contact-title">{t('contact.title', locale)}</h2>
+    <p class="pitch">{owner.availability?.summary ?? t('contact.openTo', locale)}</p>
 
     {
       contacts.email && (
@@ -46,7 +48,7 @@ const links = [
 
     <dl class="facts">
       <div>
-        <dt>Languages</dt>
+        <dt>{t('contact.languages', locale)}</dt>
         <dd>
           {
             languages
@@ -56,7 +58,7 @@ const links = [
         </dd>
       </div>
       <div>
-        <dt>Based in</dt>
+        <dt>{t('contact.basedIn', locale)}</dt>
         <dd>
           {owner.location.base}
           {owner.location.currentContext && ` - ${owner.location.currentContext}`}

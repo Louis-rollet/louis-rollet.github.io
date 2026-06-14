@@ -7,6 +7,7 @@ import Lightbox from '@components/Lightbox.astro';
 import ScrollExtras from '@components/ScrollExtras.astro';
 import type { ThemeId } from '@lib/themes';
 import { THEMES } from '@lib/themes';
+import { localeFromUrl, t } from '@lib/i18n';
 
 // base fonts (every page)
 import '@fontsource-variable/space-grotesk/index.css';
@@ -38,10 +39,11 @@ interface Props {
 
 const { title, description, theme = 'louis', org, ogImage, ogType } = Astro.props;
 const themeMeta = THEMES[theme];
+const locale = localeFromUrl(Astro.url);
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme} data-org={org}>
+<html lang={locale} data-theme={theme} data-org={org}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,7 +55,7 @@ const themeMeta = THEMES[theme];
     <ClientRouter />
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link">{t('a11y.skip', locale)}</a>
     <Header />
     <main id="main">
       <slot />
@@ -70,6 +72,7 @@ const themeMeta = THEMES[theme];
         if (theme) document.documentElement.dataset.theme = theme;
         if (org) document.documentElement.dataset.org = org;
         else delete document.documentElement.dataset.org;
+        if (next.documentElement.lang) document.documentElement.lang = next.documentElement.lang;
       });
     </script>
     <script>

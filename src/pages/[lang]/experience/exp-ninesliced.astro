@@ -14,9 +14,13 @@ import { getExperienceById, getProject, formatRange } from '@lib/portfolio';
 import { PROJECT_LOGO } from '@lib/themes';
 import { projectHref } from '@lib/curation';
 import { getImage } from '@lib/assets';
+import { localeFromUrl, localizePath, localePaths, t } from '@lib/i18n';
 import '@fontsource-variable/baloo-2/index.css';
 
-const experience = getExperienceById('exp-ninesliced');
+export const getStaticPaths = localePaths;
+
+const locale = localeFromUrl(Astro.url);
+const experience = getExperienceById('exp-ninesliced', locale);
 const mascot = getImage('icons/modding/modding/ninesliced-modding-mascot');
 
 const startYear = Number(experience.startDate.slice(0, 4));
@@ -24,34 +28,32 @@ const startMonth = Number(experience.startDate.slice(5, 7) || '1');
 const now = new Date();
 const months = Math.max((now.getFullYear() - startYear) * 12 + (now.getMonth() + 1 - startMonth) + 1, 1);
 const stats = [
-  { value: `${months}+`, label: 'months' },
-  { value: '4', label: 'mods & games' },
-  { value: '824K+', label: 'downloads' },
+  { value: `${months}+`, label: t('exp.months', locale) },
+  { value: '4', label: t('ns.label.mods', locale) },
+  { value: '824K+', label: t('ns.label.downloads', locale) },
 ];
 
 const showcases = [
   {
-    project: getProject('unstable-rifts'),
+    project: getProject('unstable-rifts', locale),
     videoId: 'IgGZ_UWvgrk',
-    blurb:
-      'A top-down roguelike shooter game mode with custom guns, armors and enemies. 5th place at the Hytale x CurseForge New Worlds contest.',
+    blurb: t('ns.blurb.unstableRifts', locale),
   },
   {
-    project: getProject('bettermap'),
+    project: getProject('bettermap', locale),
     videoId: 'mdUiaKpZ6JI',
-    blurb:
-      "Hytale's most downloaded map mod: saved exploration, cave rendering, waypoints and shared maps. 824K+ downloads on CurseForge.",
+    blurb: t('ns.blurb.bettermap', locale),
   },
 ];
 
 const minis = [
   {
-    project: getProject('hylamity'),
-    blurb: 'Terraria/Calamity-inspired community mod - volunteer systems & weapons developer.',
+    project: getProject('hylamity', locale),
+    blurb: t('ns.blurb.hylamity', locale),
   },
   {
-    project: getProject('electrain'),
-    blurb: '48-hour game jam: an electric robot defending a train, made with Godot.',
+    project: getProject('electrain', locale),
+    blurb: t('ns.blurb.electrain', locale),
   },
 ];
 ---
@@ -62,7 +64,7 @@ const minis = [
   ogType="article"
   org="ninesliced"
 >
-  <OrgEntry org="ninesliced" label="Ninesliced" sub="Game Programmer" logoSrc={mascot?.src} />
+  <OrgEntry org="ninesliced" label="Ninesliced" sub={t('ns.gameProgrammer', locale)} logoSrc={mascot?.src} />
   <article class="ns">
     {/* the brand-orange lives in this band; the rest of the page stays calm */}
     <header class="ns-hero">
@@ -71,11 +73,11 @@ const minis = [
           <Splash color="#fbeec6" variant={2} opacity={0.5} rotate={10} />
           {mascot && <img class="mascot" src={mascot.src} alt="" width="110" height="110" />}
         </div>
-        <p class="kind">{experience.type} · {formatRange(experience.startDate, experience.endDate)}</p>
-        <h1 class="bubble">Game Programmer <span class="at">@ Ninesliced</span></h1>
+        <p class="kind">{experience.type} · {formatRange(experience.startDate, experience.endDate, locale)}</p>
+        <h1 class="bubble">{t('ns.gameProgrammer', locale)} <span class="at">{t('ns.at', locale)}</span></h1>
         <p class="summary">{experience.summary}</p>
         <a class="ns-btn" href="https://ninesliced.com/" rel="noopener noreferrer" target="_blank">
-          ninesliced.com ↗
+          {t('ns.site', locale)}
         </a>
 
         <dl class="ns-stats">
@@ -91,8 +93,8 @@ const minis = [
       </div>
     </header>
 
-    <section class="container" aria-label="Mods">
-      <h2 class="bubble">Modding</h2>
+    <section class="container" aria-label={t('ns.modsAria', locale)}>
+      <h2 class="bubble">{t('ns.modding', locale)}</h2>
       <div class="shows">
         {
           showcases.map(({ project, videoId, blurb }, index) => {
@@ -100,7 +102,7 @@ const minis = [
             return (
               <div class:list={['show', { 'show-flip': index % 2 === 1 }]} data-scrub="rise">
                 <div class="show-video">
-                  <LiteYouTube videoId={videoId} title={`${project.title} trailer`} />
+                  <LiteYouTube videoId={videoId} title={`${project.title} ${t('trailer.suffix', locale)}`} />
                 </div>
                 <div class="show-card">
                   {logo && <img class="show-logo" src={logo.src} alt="" width="64" height="64" />}
@@ -114,8 +116,8 @@ const minis = [
                           {link.label}
                         </a>
                       ))}
-                    <a class="ns-btn ns-btn-sm ns-btn-dark" href={projectHref(project.slug)}>
-                      My project page →
+                    <a class="ns-btn ns-btn-sm ns-btn-dark" href={projectHref(project.slug, locale)}>
+                      {t('ns.myProjectPage', locale)}
                     </a>
                   </div>
                 </div>
@@ -130,7 +132,7 @@ const minis = [
           minis.map(({ project, blurb }) => {
             const logo = PROJECT_LOGO[project.slug] ? getImage(PROJECT_LOGO[project.slug]!) : undefined;
             return (
-              <a class="mini" href={projectHref(project.slug)} data-scrub="rise">
+              <a class="mini" href={projectHref(project.slug, locale)} data-scrub="rise">
                 {logo && (
                   <img src={logo.src} alt="" width="44" height="44" class:list={{ pixelated: logo.pixelArt }} />
                 )}
@@ -146,8 +148,8 @@ const minis = [
       </div>
     </section>
 
-    <section class="container" aria-label="Highlights">
-      <h2 class="bubble">Highlights</h2>
+    <section class="container" aria-label={t('ns.highlightsAria', locale)}>
+      <h2 class="bubble">{t('ns.highlights', locale)}</h2>
       <ul class="stickers">
         {
           (experience.achievements ?? []).map((item, index) => (
@@ -159,16 +161,16 @@ const minis = [
       </ul>
     </section>
 
-    <section class="container" aria-label="Responsibilities">
-      <h2 class="bubble">What I do there</h2>
+    <section class="container" aria-label={t('ns.responsibilitiesAria', locale)}>
+      <h2 class="bubble">{t('ns.whatIDoThere', locale)}</h2>
       <ul class="duties">
         {(experience.responsibilities ?? []).map((item) => <li data-scrub="rise">{item}</li>)}
       </ul>
     </section>
 
     <div class="container">
-      <TimelinePath timeline={experience.timeline} title="How it unfolded" />
-      <a class="back" href="/experience/">← All experience</a>
+      <TimelinePath timeline={experience.timeline} title={t('exp.howUnfolded', locale)} />
+      <a class="back" href={localizePath('/experience/', locale)}>{t('exp.allExperience', locale)}</a>
     </div>
   </article>
 </BaseLayout>

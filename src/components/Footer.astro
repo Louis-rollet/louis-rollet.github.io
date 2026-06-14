@@ -1,7 +1,9 @@
 ---
 import { getOwner } from '@lib/portfolio';
+import { localeFromUrl } from '@lib/i18n';
 
-const owner = getOwner();
+const locale = localeFromUrl(Astro.url);
+const owner = getOwner(locale);
 const year = new Date().getFullYear();
 ---
 

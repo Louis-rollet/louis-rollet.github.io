@@ -4,8 +4,12 @@ import GradCard from '@components/GradCard.astro';
 import { getEducation, formatRange } from '@lib/portfolio';
 import { ORG_OF, ORG_LOGO } from '@lib/themes';
 import { getImage } from '@lib/assets';
+import { localeFromUrl, localizePath, localePaths, t } from '@lib/i18n';
 
-const education = getEducation();
+export const getStaticPaths = localePaths;
+
+const locale = localeFromUrl(Astro.url);
+const education = getEducation(locale);
 
 const SHORT: Record<string, string> = {
   'education-tsinghua-exchange': 'Tsinghua University',
@@ -17,14 +21,14 @@ const caps = education.map((entry) => {
   const org = ORG_OF[entry.id];
   const logo = org && ORG_LOGO[org] ? getImage(ORG_LOGO[org]!) : undefined;
   return {
-    href: `/education/${entry.id}/`,
+    href: localizePath(`/education/${entry.id}/`, locale),
     org,
     logoSrc: logo?.src,
     monogram: entry.institution[0]!,
     kicker: entry.type,
     title: SHORT[entry.id] ?? entry.institution,
     subtitle: entry.degreeOrProgram,
-    dates: formatRange(entry.startDate, entry.endDate),
+    dates: formatRange(entry.startDate, entry.endDate, locale),
     gpa: entry.gpa,
     current: entry.status === 'current',
   };
@@ -32,17 +36,13 @@ const caps = education.map((entry) => {
 ---
 
 <BaseLayout
-  title="Education | Louis Rollet"
-  description="EPITECH engineering curriculum, Tsinghua University exchange year, and earlier studies."
+  title={t('edu.metaTitle', locale)}
+  description={t('edu.metaDesc', locale)}
 >
   <div class="container">
     <header class="page-head">
-      <h1>Education</h1>
-      <p>
-        From a math-focused baccalaureate to EPITECH's project-based
-        curriculum and a computer science exchange year at Tsinghua University.
-        Pick a student card to enroll.
-      </p>
+      <h1>{t('edu.title', locale)}</h1>
+      <p>{t('edu.intro', locale)}</p>
     </header>
 
     <div class="wall">

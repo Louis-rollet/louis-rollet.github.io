@@ -9,6 +9,7 @@ import type { MasterTimepoint } from '@lib/types';
 import { formatDate, getProjectById } from '@lib/portfolio';
 import { projectHref } from '@lib/curation';
 import { ORG_OF, getProjectTheme } from '@lib/themes';
+import { localeFromUrl, localizePath } from '@lib/i18n';
 
 interface Props {
   point: MasterTimepoint;
@@ -16,17 +17,18 @@ interface Props {
 
 const { point } = Astro.props;
 const org = ORG_OF[point.parentId];
+const locale = localeFromUrl(Astro.url);
 
 let href: string | undefined;
 let projectTheme: string | undefined;
 if (point.collection === 'experience') {
-  href = `/experience/${point.parentId}/`;
+  href = localizePath(`/experience/${point.parentId}/`, locale);
 } else if (point.collection === 'education') {
-  href = `/education/${point.parentId}/`;
+  href = localizePath(`/education/${point.parentId}/`, locale);
 } else if (point.collection === 'projects') {
-  const project = getProjectById(point.parentId);
+  const project = getProjectById(point.parentId, locale);
   if (project) {
-    href = projectHref(project.slug);
+    href = projectHref(project.slug, locale);
     projectTheme = getProjectTheme(project.slug).id;
   }
 }
@@ -66,7 +68,7 @@ const Tag = href ? 'a' : 'div';
   </span>
   <span class="body">
     <span class="when">
-      <time datetime={point.date}>{formatDate(point.date, point.date)}</time>
+      <time datetime={point.date}>{formatDate(point.date, point.date, locale)}</time>
       <span class="parent">{point.parentTitle}</span>
     </span>
     <span class="title">{point.title}</span>

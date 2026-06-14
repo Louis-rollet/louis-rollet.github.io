@@ -1,15 +1,18 @@
 ---
+import { localeFromUrl, t } from '@lib/i18n';
+
 interface Props {
   technologies: string[];
 }
 
 const { technologies } = Astro.props;
+const locale = localeFromUrl(Astro.url);
 ---
 
 {
   technologies.length > 0 && (
-    <section class="tech" aria-label="Technologies">
-      <h2>Built with</h2>
+    <section class="tech" aria-label={t('proj.technologies', locale)}>
+      <h2>{t('proj.builtWith', locale)}</h2>
       <ul>
         {technologies.map((tech) => (
           <li>{tech}</li>

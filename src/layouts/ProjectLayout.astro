@@ -16,6 +16,7 @@ import { getProject, formatRange } from '@lib/portfolio';
 import { BESPOKE_SLUGS } from '@lib/curation';
 import { getProjectTheme, PROJECT_LOGO } from '@lib/themes';
 import { getImage } from '@lib/assets';
+import { localeFromUrl, localizePath, t } from '@lib/i18n';
 
 interface Props {
   slug: string;
@@ -24,7 +25,8 @@ interface Props {
 }
 
 const { slug, hideFeatures = false } = Astro.props;
-const project = getProject(slug);
+const locale = localeFromUrl(Astro.url);
+const project = getProject(slug, locale);
 const theme = getProjectTheme(slug);
 const logoKey = PROJECT_LOGO[slug];
 const logo = logoKey ? getImage(logoKey) : undefined;
@@ -32,8 +34,16 @@ const logo = logoKey ? getImage(logoKey) : undefined;
 const index = BESPOKE_SLUGS.indexOf(slug);
 const prevSlug = BESPOKE_SLUGS[(index + BESPOKE_SLUGS.length - 1) % BESPOKE_SLUGS.length]!;
 const nextSlug = BESPOKE_SLUGS[(index + 1) % BESPOKE_SLUGS.length]!;
-const prev = getProject(prevSlug);
-const next = getProject(nextSlug);
+const prev = getProject(prevSlug, locale);
+const next = getProject(nextSlug, locale);
+const STATUS_LABELS: Record<string, Record<typeof locale, string>> = {
+  released: { en: 'released', fr: 'publié' },
+  in_progress: { en: 'in progress', fr: 'en cours' },
+  in_progress_beta: { en: 'in progress beta', fr: 'bêta en cours' },
+  completed: { en: 'completed', fr: 'terminé' },
+  research_draft: { en: 'research draft', fr: 'brouillon de recherche' },
+};
+const statusLabel = STATUS_LABELS[project.status]?.[locale] ?? project.status.replaceAll('_', ' ');
 ---
 
 <BaseLayout
@@ -69,7 +79,7 @@ const next = getProject(nextSlug);
         {
           project.role && (
             <div>
-              <dt>Role</dt>
+              <dt>{t('proj.role', locale)}</dt>
               <dd>{project.role}</dd>
             </div>
           )
@@ -77,18 +87,18 @@ const next = getProject(nextSlug);
         {
           project.teamSize && (
             <div>
-              <dt>Team</dt>
+              <dt>{t('proj.team', locale)}</dt>
               <dd>{project.teamSize}</dd>
             </div>
           )
         }
         <div>
-          <dt>When</dt>
-          <dd>{formatRange(project.timeline.startDate, project.timeline.endDate)}</dd>
+          <dt>{t('proj.when', locale)}</dt>
+          <dd>{formatRange(project.timeline.startDate, project.timeline.endDate, locale)}</dd>
         </div>
         <div>
-          <dt>Status</dt>
-          <dd>{project.status.replaceAll('_', ' ')}</dd>
+          <dt>{t('proj.status', locale)}</dt>
+          <dd>{statusLabel}</dd>
         </div>
       </dl>
 
@@ -107,13 +117,13 @@ const next = getProject(nextSlug);
             <div class="problem-solution">
               {project.problem && (
                 <div class="ps-card">
-                  <h2>The problem</h2>
+                  <h2>{t('proj.problem', locale)}</h2>
                   <p>{project.problem}</p>
                 </div>
               )}
               {project.solution && (
                 <div class="ps-card ps-solution">
-                  <h2>The solution</h2>
+                  <h2>{t('proj.solution', locale)}</h2>
                   <p>{project.solution}</p>
                 </div>
               )}
@@ -128,8 +138,8 @@ const next = getProject(nextSlug);
 
       {
         project.responsibilities && project.responsibilities.length > 0 && (
-          <section aria-label="My role">
-            <h2>What I did</h2>
+          <section aria-label={t('proj.myRoleAria', locale)}>
+            <h2>{t('proj.whatIDid', locale)}</h2>
             <ul class="resp">
               {project.responsibilities.map((item) => (
                 <li>{item}</li>
@@ -139,17 +149,17 @@ const next = getProject(nextSlug);
         )
       }
 
-      <TimelinePath timeline={project.timeline} title="Project timeline" />
+      <TimelinePath timeline={project.timeline} title={t('proj.timeline', locale)} />
 
       <TechStack technologies={project.technologies} />
 
-      <nav class="world-nav" aria-label="More projects">
-        <a href={`/projects/${prevSlug}/`} class="world-link" data-theme={getProjectTheme(prevSlug).id}>
-          <span class="dir">← Previous project</span>
+      <nav class="world-nav" aria-label={t('proj.moreProjects', locale)}>
+        <a href={localizePath(`/projects/${prevSlug}/`, locale)} class="world-link" data-theme={getProjectTheme(prevSlug).id}>
+          <span class="dir">{t('proj.prev', locale)}</span>
           <span class="name">{prev.title}</span>
         </a>
-        <a href={`/projects/${nextSlug}/`} class="world-link world-next" data-theme={getProjectTheme(nextSlug).id}>
-          <span class="dir">Next project →</span>
+        <a href={localizePath(`/projects/${nextSlug}/`, locale)} class="world-link world-next" data-theme={getProjectTheme(nextSlug).id}>
+          <span class="dir">{t('proj.next', locale)}</span>
           <span class="name">{next.title}</span>
         </a>
       </nav>
