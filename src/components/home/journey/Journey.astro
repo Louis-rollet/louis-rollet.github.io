@@ -20,8 +20,10 @@ const { preview = false } = Astro.props;
 const locale = localeFromUrl(Astro.url);
 
 const allNodes = getJourneyNodes(locale);
-// the preview shows the most recent run of milestones (the strongest stretch)
-const nodes = preview ? allNodes.slice(-6) : allNodes;
+// the preview shows the most recent run of milestones (the strongest stretch);
+// both views read newest-first so the route starts at "now" and travels back
+const recent = preview ? allNodes.slice(-6) : allNodes;
+const nodes = [...recent].reverse();
 
 // horizontal anchors (viewBox %) the route travels through - varied on
 // purpose so the path wanders across the page instead of zigzagging
