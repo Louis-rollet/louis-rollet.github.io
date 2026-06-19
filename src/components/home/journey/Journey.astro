@@ -102,7 +102,7 @@ const rows = nodes.map((node, index) => {
         <div class="journey-expand">
           <a class="expand-btn" href={localizePath('/journey/', locale)}>
             {t('journey.explore', locale)}
-            <span aria-hidden="true">{locale === 'fr' ? '2020 → aujourd’hui ↗' : '2020 → now ↗'}</span>
+            <span aria-hidden="true">{locale === 'fr' ? 'aujourd’hui → 2020 ↗' : 'now → 2020 ↗'}</span>
           </a>
         </div>
       ) : (
