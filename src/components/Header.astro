@@ -44,7 +44,20 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
       }
       <span>{owner.preferredName} Rollet</span>
     </a>
-    <div class="header-right">
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-controls="site-menu"
+      aria-expanded="false"
+      aria-label={t('a11y.menu', locale)}
+    >
+      <span class="nav-toggle-box" aria-hidden="true">
+        <span class="nav-toggle-bar" />
+        <span class="nav-toggle-bar" />
+        <span class="nav-toggle-bar" />
+      </span>
+    </button>
+    <div class="header-right" id="site-menu">
       <nav aria-label={t('a11y.mainNav', locale)}>
         <ul>
           {
@@ -82,6 +95,50 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
   </div>
 </header>
 
+<script>
+  // mobile nav: hamburger toggles the dropdown panel. Re-runs on every
+  // view-transition navigation; document-level listeners bind only once.
+  let headerMenuGlobalBound = false;
+
+  function closeHeaderMenu() {
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.getElementById('site-menu');
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('is-open');
+  }
+
+  function setupHeaderMenu() {
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.getElementById('site-menu');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      menu.classList.toggle('is-open', !open);
+    });
+
+    // picking a link should dismiss the panel
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeHeaderMenu));
+
+    if (!headerMenuGlobalBound) {
+      headerMenuGlobalBound = true;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeHeaderMenu();
+      });
+      document.addEventListener('click', (e) => {
+        const t = document.querySelector('.nav-toggle');
+        const m = document.getElementById('site-menu');
+        const target = e.target as Node;
+        if (t && m && !m.contains(target) && !t.contains(target)) closeHeaderMenu();
+      });
+    }
+  }
+
+  document.addEventListener('astro:page-load', setupHeaderMenu);
+</script>
+
 <style>
   .site-header {
     position: sticky;
@@ -94,6 +151,7 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
   }
 
   .header-inner {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -124,6 +182,70 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
     object-fit: cover;
     border: 2px solid var(--accent);
     flex-shrink: 0;
+  }
+
+  /* hamburger: hidden on desktop, the only control shown on phones */
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.4rem -0.4rem -0.4rem 0;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+    color: var(--text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nav-toggle-box {
+    position: relative;
+    display: block;
+    width: 1.15rem;
+    height: 0.85rem;
+  }
+
+  .nav-toggle-bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+  }
+
+  .nav-toggle-bar:nth-child(1) {
+    top: 0;
+  }
+  .nav-toggle-bar:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .nav-toggle-bar:nth-child(3) {
+    bottom: 0;
+  }
+
+  /* bars morph into an X when the menu is open */
+  .nav-toggle[aria-expanded='true'] .nav-toggle-bar:nth-child(1) {
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .nav-toggle[aria-expanded='true'] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle[aria-expanded='true'] .nav-toggle-bar:nth-child(3) {
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
   }
 
   .header-right {
@@ -174,12 +296,6 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
     color: var(--on-accent);
   }
 
-  @media (max-width: 380px) {
-    .header-right {
-      gap: var(--space-s);
-    }
-  }
-
   nav a {
     position: relative;
     color: var(--text-muted);
@@ -213,9 +329,63 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
     transform: scaleX(1) rotate(-1deg);
   }
 
-  @media (max-width: 480px) {
-    .brand span {
-      display: none;
+  /* phones: collapse the nav + language switcher into a tidy dropdown
+     panel toggled by the hamburger; everything else stays on one line */
+  @media (max-width: 720px) {
+    .nav-toggle {
+      display: inline-flex;
+    }
+
+    .header-right {
+      position: absolute;
+      top: calc(100% + var(--space-2xs));
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-m);
+      padding: var(--space-m);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-overlay);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+
+      /* hidden by default - slides down + fades in when opened */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-0.5rem);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+
+    .header-right.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    nav ul {
+      flex-direction: column;
+      gap: var(--space-s);
+    }
+
+    nav a {
+      display: inline-block;
+      font-size: var(--step-0);
+    }
+
+    .lang-switch {
+      align-self: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header-right,
+    .nav-toggle-bar {
+      transition: none;
     }
   }
 </style>
