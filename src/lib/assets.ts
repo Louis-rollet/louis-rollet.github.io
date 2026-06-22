@@ -44,6 +44,18 @@ export function getDoc(prefix: string): { src: string } | undefined {
   return key ? docs[key] : undefined;
 }
 
+/**
+ * Locale-aware document lookup: prefers a doc whose key starts with `prefix`
+ * and ends with `-<locale>` (e.g. getLocalizedDoc('cv', 'fr') matches
+ * "cv-louis-rollet-fr"), falling back to any doc matching the prefix.
+ */
+export function getLocalizedDoc(prefix: string, locale: string): { src: string } | undefined {
+  const keys = Object.keys(docs).filter((k) => k.startsWith(prefix));
+  const localized = keys.find((k) => k.endsWith(`-${locale}`));
+  const key = localized ?? keys[0];
+  return key ? docs[key] : undefined;
+}
+
 /** Look up an image by manifest key, e.g. "images/bettermap/bigmap". */
 export function getImage(key: string): ImageAsset | undefined {
   return images[key];

@@ -1,7 +1,7 @@
 ---
 import { NAV_ITEMS } from '@lib/curation';
 import { getOwner } from '@lib/portfolio';
-import { getImage } from '@lib/assets';
+import { getImage, getLocalizedDoc } from '@lib/assets';
 import {
   t,
   localizePath,
@@ -16,6 +16,7 @@ const path = Astro.url.pathname;
 const locale = localeFromUrl(Astro.url);
 const owner = getOwner(locale);
 const norm = (p: string) => p.replace(/\/+$/, '') || '/';
+const cv = getLocalizedDoc('cv', locale);
 ---
 
 <header class="site-header">
@@ -75,6 +76,23 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
           }
         </ul>
       </nav>
+      {
+        cv && (
+          <a
+            class="cv-link"
+            href={cv.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('cv.download', locale)}
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M9 13h6M9 17h4" />
+            </svg>
+            CV
+          </a>
+        )
+      }
       <div class="lang-switch" role="group" aria-label={t('lang.change', locale)}>
         {
           LOCALES.map((loc) => (
@@ -260,6 +278,30 @@ const norm = (p: string) => p.replace(/\/+$/, '') || '/';
     gap: var(--space-xs) var(--space-m);
     list-style: none;
     padding: 0;
+  }
+
+  /* compact CV link, styled to sit beside the language switcher */
+  .cv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+    padding: 0.2rem 0.6rem;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-raised);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cv-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
   /* language switcher: a small segmented pill, each option a real link to the

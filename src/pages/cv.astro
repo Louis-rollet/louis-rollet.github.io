@@ -1,0 +1,32 @@
+---
+/**
+ * Shareable short link: /cv opens the CV PDF in the browser. The language is
+ * picked from the visitor's browser preference (French → FR, otherwise EN),
+ * with a no-JS fallback to the default-locale PDF.
+ */
+import { getLocalizedDoc } from '@lib/assets';
+import { DEFAULT_LOCALE } from '@lib/i18n';
+
+const en = getLocalizedDoc('cv', 'en');
+const fr = getLocalizedDoc('cv', 'fr');
+const fallback = getLocalizedDoc('cv', DEFAULT_LOCALE);
+const target = fallback?.src ?? '/';
+---
+
+<!doctype html>
+<html lang={DEFAULT_LOCALE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+    <title>CV · Louis Rollet</title>
+    <script is:inline define:vars={{ en: en?.src ?? target, fr: fr?.src ?? target }}>
+      const lang = (navigator.language || 'en').toLowerCase();
+      location.replace(lang.startsWith('fr') ? fr : en);
+    </script>
+  </head>
+  <body>
+    <a href={target}>Open CV →</a>
+  </body>
+</html>

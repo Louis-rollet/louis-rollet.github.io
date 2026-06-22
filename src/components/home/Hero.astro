@@ -1,17 +1,17 @@
 ---
 import { getHomepage, getOwner } from '@lib/portfolio';
-import { getImage, getDoc } from '@lib/assets';
+import { getImage } from '@lib/assets';
 import { HERO_PLACES, getHomepageFeaturedProjects, projectHref } from '@lib/curation';
 import { getProjectTheme, ORG_LOGO, PROJECT_LOGO } from '@lib/themes';
 import { localeFromUrl, localizePath, t } from '@lib/i18n';
 import Splash from '@components/Splash.astro';
 import HighlightedText from '@components/HighlightedText.astro';
+import CvMenu from '@components/CvMenu.astro';
 
 const locale = localeFromUrl(Astro.url);
 const { hero } = getHomepage(locale);
 const owner = getOwner(locale);
 const portrait = getImage('icons/louis-rollet/picture');
-const cv = getDoc('cv');
 
 const HERO_KEYWORDS = [
   'AI',
@@ -86,16 +86,7 @@ const heroVisuals = getHomepageFeaturedProjects(locale).map((project, index) => 
       <div class="cta-row">
         <a class="cta cta-primary" href={localizePath('/projects/', locale)}>{t('hero.viewProjects', locale)}</a>
         <a class="cta cta-secondary" href="#contact">{t('hero.getInTouch', locale)}</a>
-        {
-          cv && (
-            <a class="cta cta-secondary cta-cv" href={cv.src} download>
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" />
-              </svg>
-              {t('hero.cv', locale)}
-            </a>
-          )
-        }
+        <CvMenu variant="cta" />
       </div>
 
       <nav class="places" aria-label={t('hero.placesNav', locale)}>
@@ -436,12 +427,6 @@ const heroVisuals = getHomepageFeaturedProjects(locale).map((project, index) => 
   .cta-secondary {
     background: var(--bg-raised);
     color: var(--ink);
-  }
-
-  .cta-cv {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2xs);
   }
 
   /* ------- strips ------- */

@@ -2,6 +2,7 @@
 import { getOwner, getLanguages } from '@lib/portfolio';
 import { localeFromUrl, t } from '@lib/i18n';
 import Splash from '@components/Splash.astro';
+import CvMenu from '@components/CvMenu.astro';
 
 const locale = localeFromUrl(Astro.url);
 const owner = getOwner(locale);
@@ -33,6 +34,10 @@ const links = [
         </a>
       )
     }
+
+    <div class="cv-wrap">
+      <CvMenu variant="panel" />
+    </div>
 
     <ul class="links">
       {
@@ -116,6 +121,11 @@ const links = [
   .email-cta:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 rgb(32 36 58 / 0.14);
+  }
+
+  /* CV download menu (selected language + other language, with preview) */
+  .cv-wrap {
+    margin-bottom: var(--space-l);
   }
 
   .links {

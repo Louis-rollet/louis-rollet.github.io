@@ -1,0 +1,256 @@
+---
+/**
+ * CV download menu: a split button that opens a small popover listing the CV
+ * in every language, each with a download link and a "preview in new tab"
+ * action. The current locale is listed first. Falls back gracefully - renders
+ * nothing if no CV document is present in the manifest.
+ */
+import { getLocalizedDoc } from '@lib/assets';
+import { LOCALES, LOCALE_LABEL, LOCALE_NAME, localeFromUrl, t } from '@lib/i18n';
+
+interface Props {
+  /** visual flavour: 'cta' for the hero sticker row, 'panel' for the contact card */
+  variant?: 'cta' | 'panel';
+}
+
+const { variant = 'cta' } = Astro.props;
+const locale = localeFromUrl(Astro.url);
+
+// current language first, then any others that have a CV
+const ordered = [locale, ...LOCALES.filter((l) => l !== locale)];
+const items = ordered
+  .map((loc) => ({ loc, doc: getLocalizedDoc('cv', loc) }))
+  .filter((entry): entry is { loc: (typeof LOCALES)[number]; doc: { src: string } } => !!entry.doc);
+
+const id = `cvmenu-${Math.random().toString(36).slice(2, 8)}`;
+const fileName = (loc: string) => `CV-Louis-Rollet-${loc.toUpperCase()}.pdf`;
+---
+
+{
+  items.length > 0 && (
+    <div class:list={['cv-menu', variant]} data-cv-menu>
+      <button
+        type="button"
+        class="cv-trigger"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls={id}
+        data-cv-trigger
+      >
+        <svg class="cv-dl-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" />
+        </svg>
+        <span>{t('cv.download', locale)}</span>
+        <svg class="cv-caret" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <div class="cv-pop" id={id} role="menu" data-cv-pop hidden>
+        {items.map(({ loc, doc }) => (
+          <div class="cv-pop-row" role="none">
+            <a class="cv-pop-dl" href={doc.src} download={fileName(loc)} role="menuitem">
+              <span class="cv-tag">{LOCALE_LABEL[loc]}</span>
+              <span class="cv-name">{LOCALE_NAME[loc]}</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16" />
+              </svg>
+            </a>
+            <a
+              class="cv-pop-view"
+              href={doc.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              role="menuitem"
+              title={t('cv.preview', locale)}
+              aria-label={`${t('cv.preview', locale)} · ${LOCALE_NAME[loc]}`}
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<script>
+  // shared across every CvMenu instance on the page; document-level listeners
+  // bind only once and re-running on view transitions only wires new menus.
+  let cvGlobalBound = false;
+
+  function closeAllCvMenus() {
+    document.querySelectorAll<HTMLElement>('[data-cv-menu]').forEach((menu) => {
+      menu.querySelector('[data-cv-trigger]')?.setAttribute('aria-expanded', 'false');
+      const pop = menu.querySelector<HTMLElement>('[data-cv-pop]');
+      if (pop) pop.hidden = true;
+    });
+  }
+
+  function setupCvMenus() {
+    document.querySelectorAll<HTMLElement>('[data-cv-menu]').forEach((menu) => {
+      if (menu.dataset.ready === 'true') return;
+      menu.dataset.ready = 'true';
+
+      const trigger = menu.querySelector<HTMLElement>('[data-cv-trigger]');
+      const pop = menu.querySelector<HTMLElement>('[data-cv-pop]');
+      if (!trigger || !pop) return;
+
+      trigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        closeAllCvMenus();
+        if (!isOpen) {
+          trigger.setAttribute('aria-expanded', 'true');
+          pop.hidden = false;
+        }
+      });
+
+      pop.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeAllCvMenus));
+    });
+
+    if (!cvGlobalBound) {
+      cvGlobalBound = true;
+      document.addEventListener('click', closeAllCvMenus);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeAllCvMenus();
+      });
+    }
+  }
+
+  document.addEventListener('astro:page-load', setupCvMenus);
+</script>
+
+<style>
+  .cv-menu {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* trigger: a sticker button matching the hero/contact CTAs */
+  .cv-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sticker);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cv-trigger:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgb(32 36 58 / 0.14);
+  }
+
+  /* the hero CTA row stays clean - no leading download glyph on the trigger */
+  .cv-menu.cta .cv-dl-icon {
+    display: none;
+  }
+
+  .cv-caret {
+    transition: transform 0.18s ease;
+  }
+
+  .cv-trigger[aria-expanded='true'] .cv-caret {
+    transform: rotate(180deg);
+  }
+
+  .cv-pop {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 30;
+    min-width: 15rem;
+    display: grid;
+    gap: 2px;
+    padding: var(--space-2xs);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    box-shadow: 6px 6px 0 rgb(32 36 58 / 0.16);
+  }
+
+  /* author display:grid would otherwise beat the [hidden] UA rule */
+  .cv-pop[hidden] {
+    display: none;
+  }
+
+  /* centre the popover under the trigger inside the contact card */
+  .cv-menu.panel .cv-pop {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cv-pop-row {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .cv-pop-dl {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .cv-pop-dl:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .cv-pop-dl svg {
+    color: var(--text-muted);
+  }
+
+  .cv-tag {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.7rem;
+    line-height: 1;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 5px;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .cv-name {
+    flex: 1;
+  }
+
+  .cv-pop-view {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cv-pop-view:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cv-trigger,
+    .cv-caret {
+      transition: none;
+    }
+  }
+</style>
