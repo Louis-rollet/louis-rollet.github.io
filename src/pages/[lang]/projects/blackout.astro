@@ -10,6 +10,8 @@ const locale = localeFromUrl(Astro.url);
 
 const SUBMISSION_URL =
   'https://hytalemodjam.com/submissions/da78d7af-5783-4d5d-ac69-d574f517ea63';
+const JUDGING_STREAM_URL = 'https://www.youtube.com/watch?v=1V6IQ2PZ2M0';
+const JUSTKERP_PLAYTEST_URL = 'https://www.youtube.com/watch?v=aJveEtBknnI';
 
 const FLOORS = [
   {
@@ -73,6 +75,12 @@ const PERL = [
         </svg>
         {t('bo.ctaTrailer', locale)}
       </a>
+      <a class="cta cta-ghost" href={JUDGING_STREAM_URL} rel="noopener noreferrer" target="_blank">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+          <path d="M8 5.14v13.72L19 12 8 5.14Z" />
+        </svg>
+        {t('bo.ctaJudging', locale)}
+      </a>
       <a
         class="cta cta-ghost"
         href="https://github.com/Lordimass/Blackout"
@@ -117,17 +125,30 @@ const PERL = [
         caption={t('bo.runsCap', locale)}
         scrub="fog"
       />
-      <ol class="run-times">
-        {
-          RUNS.map((run, index) => (
-            <li data-scrub="rise">
-              <span class="run-place" aria-hidden="true">#{index + 1}</span>
-              <span class="run-team">{run.team}</span>
-              <span class="run-time">{run.time}</span>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="run-board">
+        <ol class="run-times">
+          {
+            RUNS.map((run, index) => (
+              <li data-scrub="rise">
+                <span class="run-place" aria-hidden="true">#{index + 1}</span>
+                <span class="run-team">{run.team}</span>
+                <span class="run-time">{run.time}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <a
+          class="cta cta-run"
+          href={JUSTKERP_PLAYTEST_URL}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+            <path d="M8 5.14v13.72L19 12 8 5.14Z" />
+          </svg>
+          {t('bo.ctaJustKerp', locale)}
+        </a>
+      </div>
     </div>
   </section>
 
@@ -301,6 +322,17 @@ const PERL = [
     margin: 0;
     display: grid;
     gap: var(--space-s);
+  }
+
+  .run-board {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+
+  .cta-run {
+    font-size: var(--step--1);
+    padding-inline: var(--space-m);
   }
 
   .run-times li {

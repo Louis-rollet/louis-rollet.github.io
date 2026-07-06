@@ -1859,6 +1859,16 @@
           "url": "https://hytalemodjam.com/submissions/da78d7af-5783-4d5d-ac69-d574f517ea63"
         },
         {
+          "type": "youtube",
+          "label": "Live judging stream",
+          "url": "https://www.youtube.com/watch?v=1V6IQ2PZ2M0"
+        },
+        {
+          "type": "youtube",
+          "label": "JustKerp playtest with friends",
+          "url": "https://www.youtube.com/watch?v=aJveEtBknnI"
+        },
+        {
           "type": "github",
           "label": "GitHub",
           "url": "https://github.com/Lordimass/Blackout"
