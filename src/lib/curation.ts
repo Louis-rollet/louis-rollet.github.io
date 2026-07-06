@@ -122,6 +122,7 @@ const JOURNEY_EXCLUDE_IDS = new Set([
  */
 const TEASER_ANCHOR_OVERRIDES: Partial<Record<FeaturedSlug, string>> = {
   naucto: '2024-09', // project data says "2025" but development started in 2024
+  'unstable-rifts': '2026-04-06', // the jam truly started 2026-03-05; dock the card after the "first version released" node
   'job-finder-ai-company-search': '2025-11', // Tsinghua Web IR course period
 };
 
