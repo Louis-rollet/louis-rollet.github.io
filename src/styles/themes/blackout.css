@@ -1,0 +1,46 @@
+/* Blackout - co-op backrooms escape, the "lights-off" sibling of the mod
+   family: warm blackout black, flashlight-amber accent from the winged-eye
+   logo, pool-rooms glow as the second accent, mono-yellow wallpaper haze.
+   Only colours, ink, display font and motif change - structure (borders,
+   chunky shadows, radius, body font) is inherited from :root. */
+[data-theme='blackout'] {
+  --bg: #14120b;
+  --bg-raised: #1e1a0f;
+  --bg-overlay: #1e1a0fee;
+  --text: #f1ead0;
+  --text-muted: #b0a878;
+  --ink: #f3e9c4;
+  --accent: #ffc72e;
+  --accent-2: #8ba2e8;
+  --on-accent: #1d1607;
+  --border: #464021;
+  --shadow-color: rgb(0 0 0 / 0.6);
+
+  --wallpaper: #b7ac3d;
+  --pool-blue: #2b3fb0;
+  --hazard-red: #d64545;
+
+  --font-display: 'VT323', 'Cascadia Code', ui-monospace, monospace;
+  --theme-color: #14120b;
+
+  /* faint ceiling-tile grid (shared mod-family motif) + a flashlight cone
+     from above + the mono-yellow haze of the wallpaper below */
+  --motif-bg: linear-gradient(rgb(243 233 196 / 0.04) 2px, transparent 2px),
+    linear-gradient(90deg, rgb(243 233 196 / 0.04) 2px, transparent 2px),
+    radial-gradient(ellipse at 50% -10%, rgb(255 199 46 / 0.13), transparent 55%),
+    radial-gradient(ellipse at 85% 115%, rgb(183 172 61 / 0.12), transparent 50%);
+
+  color-scheme: dark;
+}
+
+[data-theme='blackout'] body {
+  background-size: 32px 32px, 32px 32px, auto, auto;
+}
+
+/* VT323 only ships one weight and runs small for a display face - give the
+   pixel headings a little extra size and tracking so they stay legible. */
+[data-theme='blackout'] h1,
+[data-theme='blackout'] h2,
+[data-theme='blackout'] h3 {
+  letter-spacing: 0.02em;
+}

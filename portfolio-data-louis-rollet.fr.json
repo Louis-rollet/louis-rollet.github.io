@@ -1788,6 +1788,254 @@
       ]
     },
     {
+      "id": "project-blackout",
+      "slug": "blackout",
+      "title": "Blackout",
+      "subtitle": "Mini-jeu coopératif classé 3e au Hytale ModJam : s’échapper de cinq étages des backrooms avant la fin du chrono — coopérer, communiquer, fabriquer, survivre.",
+      "category": "Mod Hytale / Mini-jeu",
+      "status": "released",
+      "startDate": "2026-06",
+      "endDate": "2026-06",
+      "teamSize": "4 personnes (équipe PERL)",
+      "role": "Programmeur gameplay",
+      "shortDescription": "Un mini-jeu coopératif chronométré créé en 7 jours pour The Hytale ModJam (juin 2026) : on entre dans les backrooms en no-clip et on doit s’en échapper à travers cinq étages emblématiques, trois nouveaux monstres et des dizaines d’objets et de mécaniques inédits. 3e place en catégorie Mini-jeux.",
+      "longDescription": "Blackout a été créé par l’équipe PERL (quatre personnes) pour The Hytale ModJam, un événement de modding de 7 jours organisé par HytaleModding et financé par Hypixel Studios. Le mod transforme Hytale en évasion coopérative des backrooms : une carte générée dynamiquement, unique à chaque partie, cinq étages aux règles distinctes — défense de base dans les Office Rooms, Pool Rooms à l’eau bouillante, Garage Floor balayé par les alarmes, l’escalier infini et l’étendue brumeuse du Level 10 — plus trois nouveaux monstres, de l’artisanat et des fortifications, et une bande-son entièrement originale. Le mod a pris la 3e place de la catégorie Mini-jeux lors du stream de jugement en direct.",
+      "responsibilities": [
+        "Conception et implémentation des systèmes de gameplay en Java sur les cinq étages des backrooms avec l’équipe PERL, dans le délai de 7 jours du jam.",
+        "Construction de la boucle d’évasion coopérative autour de la communication : progression chronométrée, défense de base, énigmes et rencontres de monstres avec des contre-mesures distinctes.",
+        "Intégration de la génération dynamique de carte sur une version modifiée de Gridwave pour que chaque tentative d’évasion se joue sur une disposition unique.",
+        "Équilibrage de la difficulté et du rythme des étages via des playtests en équipe jusqu’à la date limite de soumission."
+      ],
+      "features": [
+        "5 étages emblématiques des backrooms, chacun avec ses propres règles",
+        "3 nouveaux monstres avec des contre-mesures uniques",
+        "Carte générée dynamiquement — unique à chaque partie",
+        "Évasion coopérative chronométrée, en solo ou entre amis",
+        "Artisanat, fortifications et défense de base",
+        "Des dizaines de nouveaux objets et mécaniques",
+        "Bande-son originale composée par Ev0"
+      ],
+      "awards": [
+        {
+          "title": "The Hytale ModJam - catégorie Mini-jeux",
+          "placement": "3e place",
+          "date": "2026-06",
+          "organizers": [
+            "HytaleModding",
+            "Hypixel Studios"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "label": "étages des backrooms",
+          "value": "5"
+        },
+        {
+          "label": "nouveaux monstres",
+          "value": "3"
+        },
+        {
+          "label": "jours pour le créer",
+          "value": "7"
+        },
+        {
+          "label": "meilleure évasion communautaire",
+          "value": "46:37"
+        }
+      ],
+      "technologies": [
+        "Java",
+        "Hytale modding",
+        "Génération procédurale",
+        "Game design coopératif",
+        "Game systems",
+        "Level design"
+      ],
+      "links": [
+        {
+          "type": "modjam",
+          "label": "Soumission ModJam & trailer",
+          "url": "https://hytalemodjam.com/submissions/da78d7af-5783-4d5d-ac69-d574f517ea63"
+        },
+        {
+          "type": "github",
+          "label": "GitHub",
+          "url": "https://github.com/Lordimass/Blackout"
+        },
+        {
+          "type": "official_contest",
+          "label": "The Hytale ModJam",
+          "url": "https://hytalemodjam.com/"
+        }
+      ],
+      "timeline": {
+        "startDate": "2026-06-15",
+        "endDate": "2026-06-28",
+        "precision": "day",
+        "summary": "Sept jours entre la révélation du thème secret et la soumission : concept, cinq étages, trois monstres, génération dynamique de carte et bande-son originale — puis vote communautaire, stream de jugement en direct et une 3e place.",
+        "lanes": [
+          {
+            "id": "idea",
+            "label": "Idée",
+            "order": 1
+          },
+          {
+            "id": "planning",
+            "label": "Planification / Recherche",
+            "order": 2
+          },
+          {
+            "id": "development",
+            "label": "Développement",
+            "order": 3
+          },
+          {
+            "id": "release",
+            "label": "Publication / Livraison",
+            "order": 4
+          },
+          {
+            "id": "impact",
+            "label": "Impact / Résultat",
+            "order": 5
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "order": 6
+          }
+        ],
+        "timepoints": [
+          {
+            "id": "blackout-jam-start",
+            "date": "2026-06-15",
+            "endDate": null,
+            "precision": "day",
+            "approximate": true,
+            "type": "start",
+            "title": "Lancement du ModJam - thème secret révélé",
+            "description": "The Hytale ModJam a ouvert sa fenêtre de 7 jours et l’équipe PERL (Paralaxe, Ev0, Riprod, Lordimass) s’est formée autour d’une évasion coopérative des backrooms.",
+            "tags": [
+              "Hytale",
+              "mod jam",
+              "équipe PERL"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "blackout-concept",
+            "date": "2026-06-15",
+            "endDate": "2026-06-16",
+            "precision": "day",
+            "approximate": true,
+            "type": "planning",
+            "title": "Concept d’évasion des backrooms validé",
+            "description": "Cadrage d’une évasion coopérative chronométrée à travers cinq étages des backrooms, avec répartition des étages, monstres, objets et musique entre les quatre membres de l’équipe.",
+            "tags": [
+              "game design",
+              "cadrage",
+              "backrooms"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "planning"
+          },
+          {
+            "id": "blackout-floors-development",
+            "date": "2026-06-16",
+            "endDate": "2026-06-21",
+            "precision": "day",
+            "approximate": true,
+            "type": "development",
+            "title": "Cinq étages en cinq jours",
+            "description": "Construction des étages et de leurs mécaniques — défense de base des Office Rooms, Pool Rooms bouillantes, Garage Floor sous alarmes, escalier infini et Level 10 — sur une génération dynamique de carte via un Gridwave modifié.",
+            "tags": [
+              "Java",
+              "level design",
+              "génération procédurale"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "development"
+          },
+          {
+            "id": "blackout-submission",
+            "date": "2026-06-22",
+            "endDate": null,
+            "precision": "day",
+            "approximate": false,
+            "type": "release",
+            "title": "Soumission au jam",
+            "description": "Blackout est soumis au ModJam avec son trailer et ses captures, et la première version publique sort sur GitHub le même jour.",
+            "tags": [
+              "publication",
+              "soumission"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          },
+          {
+            "id": "blackout-community-voting",
+            "date": "2026-06-22",
+            "endDate": "2026-06-27",
+            "precision": "day",
+            "approximate": false,
+            "type": "community",
+            "title": "Semaine de vote communautaire",
+            "description": "Les joueurs ont testé les soumissions et voté ; les meilleures entrées ont accédé au stream de jugement en direct.",
+            "tags": [
+              "communauté",
+              "vote"
+            ],
+            "status": null,
+            "metrics": [],
+            "links": [],
+            "lane": "release"
+          },
+          {
+            "id": "blackout-jam-result",
+            "date": "2026-06-28",
+            "endDate": null,
+            "precision": "day",
+            "approximate": true,
+            "type": "award",
+            "title": "3e place - catégorie Mini-jeux",
+            "description": "Jugé en direct par le panel du ModJam, Blackout prend la 3e place de la catégorie Mini-jeux.",
+            "tags": [
+              "prix",
+              "3e place",
+              "Mini-jeux"
+            ],
+            "status": null,
+            "metrics": [
+              {
+                "label": "Classement",
+                "value": "3e"
+              }
+            ],
+            "links": [],
+            "lane": "impact"
+          }
+        ]
+      },
+      "tags": [
+        "Hytale",
+        "Java",
+        "Backrooms",
+        "Coop",
+        "Mod jam",
+        "3e place"
+      ]
+    },
+    {
       "id": "project-naucto",
       "slug": "naucto",
       "title": "Naucto",
@@ -4259,6 +4507,17 @@
       ]
     },
     {
+      "id": "award-blackout-hytale-modjam",
+      "title": "The Hytale ModJam - catégorie Mini-jeux",
+      "result": "3e place",
+      "date": "2026-06",
+      "projectId": "project-blackout",
+      "organizers": [
+        "HytaleModding",
+        "Hypixel Studios"
+      ]
+    },
+    {
       "id": "highlight-bettermap-downloads",
       "title": "BetterMap a atteint plus de 824 000 téléchargements sur CurseForge",
       "date": "2026-06",
@@ -5666,6 +5925,48 @@
         "approximate": false,
         "type": "award",
         "title": "Placement dans le top 5 du concours",
+        "lane": "impact",
+        "status": null
+      },
+      {
+        "id": "project-blackout::blackout-jam-start",
+        "parentId": "project-blackout",
+        "parentTitle": "Blackout",
+        "collection": "projects",
+        "date": "2026-06-15",
+        "endDate": null,
+        "precision": "day",
+        "approximate": true,
+        "type": "start",
+        "title": "Début du Hytale ModJam",
+        "lane": "planning",
+        "status": null
+      },
+      {
+        "id": "project-blackout::blackout-submission",
+        "parentId": "project-blackout",
+        "parentTitle": "Blackout",
+        "collection": "projects",
+        "date": "2026-06-22",
+        "endDate": null,
+        "precision": "day",
+        "approximate": false,
+        "type": "release",
+        "title": "Blackout soumis au jam",
+        "lane": "release",
+        "status": null
+      },
+      {
+        "id": "project-blackout::blackout-jam-result",
+        "parentId": "project-blackout",
+        "parentTitle": "Blackout",
+        "collection": "projects",
+        "date": "2026-06-28",
+        "endDate": null,
+        "precision": "day",
+        "approximate": true,
+        "type": "award",
+        "title": "3e place - Hytale ModJam Mini-jeux",
         "lane": "impact",
         "status": null
       },

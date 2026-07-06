@@ -21,6 +21,7 @@ import type { MasterTimepoint, Project } from './types';
 export const FEATURED_SLUGS = [
   'bettermap',
   'unstable-rifts',
+  'blackout',
   'electrain',
   'naucto',
   'epiwise-geospatial-llm-chatbot',
@@ -104,6 +105,9 @@ const JOURNEY_EXCLUDE_IDS = new Set([
   'exp-ninesliced::ninesliced-contest-result', // = unstable-rifts award
   'education-epitech::epitech-naucto-greenlight', // = naucto greenlight jury
   'project-electrain::electrain-jam-start', // keep only the jam submission
+  // the Blackout teaser card docks on the jam window; keep only the award
+  'project-blackout::blackout-jam-start',
+  'project-blackout::blackout-submission',
   // folded into the BetterMap / Naucto teaser cards as badges
   'project-bettermap::bettermap-release-1-2-0',
   'project-bettermap::bettermap-release-1-3-0',
@@ -223,6 +227,7 @@ export interface HeroBadge {
 export const HERO_WORLDS: HeroBadge[] = [
   { label: 'BetterMap', theme: 'bettermap', href: '/projects/bettermap/', logoKey: 'icons/bettermap/bettermap/bettermap-logo-vec-orange-nostar' },
   { label: 'Unstable Rifts', theme: 'unstable-rifts', href: '/projects/unstable-rifts/', logoKey: 'icons/unstablerifts/unstablerifts/unstablerifts-logo-256x256' },
+  { label: 'Blackout', theme: 'blackout', href: '/projects/blackout/', logoKey: 'icons/blackout/logo' },
   { label: 'Naucto', theme: 'naucto', href: '/projects/naucto/', logoKey: 'icons/naucto/logo' },
   { label: 'EpiWise', theme: 'epiwise', href: '/projects/epiwise-geospatial-llm-chatbot/', logoKey: 'icons/epiwise/logo' },
 ];

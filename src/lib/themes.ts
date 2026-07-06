@@ -10,6 +10,7 @@ export type ThemeId =
   | 'louis'
   | 'bettermap'
   | 'unstable-rifts'
+  | 'blackout'
   | 'naucto'
   | 'epiwise'
   | 'klesia'
@@ -32,6 +33,7 @@ export interface ThemeMeta {
 export const PROJECT_LOGO: Record<string, string> = {
   bettermap: 'icons/bettermap/bettermap/bettermap-logo-vec-orange-nostar',
   'unstable-rifts': 'icons/unstablerifts/unstablerifts/unstablerifts-logo-256x256',
+  blackout: 'icons/blackout/logo',
   naucto: 'icons/naucto/logo',
   'epiwise-geospatial-llm-chatbot': 'icons/epiwise/logo',
   hylamity: 'icons/hylamity/hylamity-icon-no-background',
@@ -59,6 +61,13 @@ export const THEMES: Record<ThemeId, ThemeMeta> = {
     accent: '#c9a227',
     logoKey: 'icons/unstablerifts/unstablerifts/unstablerifts-logo-transp',
     vibe: 'Voxel dungeon crawl',
+  },
+  blackout: {
+    id: 'blackout',
+    themeColor: '#14120b',
+    accent: '#ffc72e',
+    logoKey: 'icons/blackout/logo',
+    vibe: 'Co-op backrooms escape',
   },
   naucto: {
     id: 'naucto',
@@ -98,6 +107,7 @@ export const THEMES: Record<ThemeId, ThemeMeta> = {
 export const PROJECT_THEME: Record<FeaturedSlug, ThemeId> = {
   bettermap: 'bettermap',
   'unstable-rifts': 'unstable-rifts',
+  blackout: 'blackout',
   electrain: 'naucto',
   naucto: 'naucto',
   'epiwise-geospatial-llm-chatbot': 'epiwise',

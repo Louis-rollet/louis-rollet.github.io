@@ -45,6 +45,16 @@ const THEMES = [
     logo: 'public/assets/icons/unstablerifts/unstablerifts/unstablerifts-logo-256x256.png',
   },
   {
+    id: 'blackout',
+    bg: '#14120b',
+    accent: '#ffc72e',
+    accent2: '#8ba2e8',
+    text: '#f1ead0',
+    title: 'Blackout',
+    subtitle: '3rd place · Hytale ModJam co-op backrooms escape',
+    logo: 'public/assets/icons/blackout/logo.webp',
+  },
+  {
     id: 'naucto',
     bg: '#1a1c2c',
     accent: '#e0d068',

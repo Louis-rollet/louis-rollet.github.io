@@ -144,7 +144,11 @@ export function formatRange(
   locale: Locale = DEFAULT_LOCALE
 ): string {
   const fallback = locale === 'fr' ? 'Aujourd’hui' : 'Present';
-  return `${formatDate(start, '', locale)} - ${formatDate(end, fallback, locale)}`.trim();
+  const from = formatDate(start, '', locale);
+  const to = formatDate(end, fallback, locale);
+  // single-month projects (jams) read better as one date than "Jun - Jun"
+  if (from === to) return from;
+  return `${from} - ${to}`.trim();
 }
 
 /** Sortable numeric value for a partial date ("2026" < "2026-05" < "2026-05-12"). */

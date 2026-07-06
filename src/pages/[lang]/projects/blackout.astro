@@ -1,0 +1,389 @@
+---
+import ProjectLayout from '@layouts/ProjectLayout.astro';
+import Shot from '@components/projects/shared/Shot.astro';
+import { localePaths, localeFromUrl, t } from '@lib/i18n';
+import '@fontsource/vt323/index.css';
+
+export const getStaticPaths = localePaths;
+
+const locale = localeFromUrl(Astro.url);
+
+const SUBMISSION_URL =
+  'https://hytalemodjam.com/submissions/da78d7af-5783-4d5d-ac69-d574f517ea63';
+
+const FLOORS = [
+  {
+    num: '01',
+    name: t('bo.floor1.name', locale),
+    blurb: t('bo.floor1.blurb', locale),
+    imageKey: 'images/blackout/defenses',
+    caption: t('bo.shot.defenses', locale),
+  },
+  {
+    num: '02',
+    name: t('bo.floor2.name', locale),
+    blurb: t('bo.floor2.blurb', locale),
+    imageKey: 'images/blackout/explore',
+    caption: t('bo.shot.explore', locale),
+  },
+  {
+    num: '03',
+    name: t('bo.floor3.name', locale),
+    blurb: t('bo.floor3.blurb', locale),
+    imageKey: 'images/blackout/discover',
+    caption: t('bo.shot.discover', locale),
+  },
+  {
+    num: '04',
+    name: t('bo.floor4.name', locale),
+    blurb: t('bo.floor4.blurb', locale),
+  },
+  {
+    num: '05',
+    name: t('bo.floor5.name', locale),
+    blurb: t('bo.floor5.blurb', locale),
+    imageKey: 'images/blackout/escape',
+    caption: t('bo.shot.escape', locale),
+  },
+] as const;
+
+const RUNS = [
+  { team: 'Brugo · Ikari · Kerp · Syprus · Riprod', time: '46:37' },
+  { team: 'Kiri · Zenkuro · Lordimass · Ikari · Neil · Riprod · Edilan', time: '46:48' },
+  { team: `Zorbze (${t('bo.runsSolo', locale)})`, time: '1:23:52' },
+];
+
+const PERL = [
+  { letter: 'P', name: 'Paralaxe', role: t('bo.team.me', locale) },
+  { letter: 'E', name: 'Ev0', role: t('bo.team.music', locale) },
+  { letter: 'R', name: 'Riprod', role: t('bo.team.dev', locale) },
+  { letter: 'L', name: 'Lordimass', role: t('bo.team.dev', locale) },
+];
+---
+
+<ProjectLayout slug="blackout">
+  {/* ---- lights-out intro ---- */}
+  <section aria-label={t('bo.introAria', locale)} class="lights-out" data-scrub="rise">
+    <p class="tagline">{t('bo.tagline', locale)}</p>
+    <p class="intro-hint">{t('bo.introHint', locale)}</p>
+    <div class="ctas">
+      <a class="cta" href={SUBMISSION_URL} rel="noopener noreferrer" target="_blank">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+          <path d="M8 5.14v13.72L19 12 8 5.14Z" />
+        </svg>
+        {t('bo.ctaTrailer', locale)}
+      </a>
+      <a
+        class="cta cta-ghost"
+        href="https://github.com/Lordimass/Blackout"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        {t('bo.ctaGithub', locale)}
+      </a>
+    </div>
+  </section>
+
+  {/* ---- the five floors ---- */}
+  <section aria-label={t('bo.floorsAria', locale)}>
+    <h2>{t('bo.floorsTitle', locale)}</h2>
+    <p class="hint">{t('bo.floorsHint', locale)}</p>
+    <ol class="floors">
+      {
+        FLOORS.map((floor) => (
+          <li class="floor" data-scrub="rise">
+            <div class="floor-head">
+              <span class="floor-num" aria-hidden="true">{floor.num}</span>
+              <h3>{floor.name}</h3>
+            </div>
+            <p class="floor-blurb">{floor.blurb}</p>
+            {'imageKey' in floor && floor.imageKey && (
+              <Shot imageKey={floor.imageKey} alt={floor.name} caption={floor.caption} scrub="fog" />
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  {/* ---- community escapes ---- */}
+  <section aria-label={t('bo.runsAria', locale)}>
+    <h2>{t('bo.runsTitle', locale)}</h2>
+    <p class="hint">{t('bo.runsHint', locale)}</p>
+    <div class="runs">
+      <Shot
+        imageKey="images/blackout/completionists"
+        alt={t('bo.shotAlt', locale)}
+        caption={t('bo.runsCap', locale)}
+        scrub="fog"
+      />
+      <ol class="run-times">
+        {
+          RUNS.map((run, index) => (
+            <li data-scrub="rise">
+              <span class="run-place" aria-hidden="true">#{index + 1}</span>
+              <span class="run-team">{run.team}</span>
+              <span class="run-time">{run.time}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {/* ---- team PERL ---- */}
+  <section aria-label={t('bo.teamAria', locale)}>
+    <h2>{t('bo.teamTitle', locale)}</h2>
+    <p class="hint">{t('bo.teamHint', locale)}</p>
+    <ul class="perl">
+      {
+        PERL.map((member) => (
+          <li data-scrub="rise">
+            <span class="perl-letter" aria-hidden="true">{member.letter}</span>
+            <strong>{member.name}</strong>
+            <span class="perl-role">{member.role}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="music-note">{t('bo.musicNote', locale)}</p>
+  </section>
+</ProjectLayout>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-s);
+  }
+
+  .hint {
+    color: var(--text-muted);
+    max-width: 46rem;
+    margin-bottom: var(--space-l);
+  }
+
+  /* ---- lights-out intro: a dark room lit by one flashlight cone ---- */
+  .lights-out {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(ellipse at 50% -30%, rgb(255 199 46 / 0.16), transparent 60%),
+      color-mix(in srgb, var(--bg) 62%, black);
+    box-shadow: var(--shadow);
+    padding: var(--space-2xl) var(--space-l);
+    text-align: center;
+  }
+
+  .tagline {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1.05;
+    color: var(--accent);
+    text-shadow: 0 0 22px rgb(255 199 46 / 0.35);
+    animation: flicker 5s linear infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    88% { opacity: 1; }
+    89% { opacity: 0.35; }
+    90% { opacity: 1; }
+    93% { opacity: 0.6; }
+    94% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tagline {
+      animation: none;
+    }
+  }
+
+  .intro-hint {
+    color: var(--text-muted);
+    max-width: 40rem;
+    margin: var(--space-s) auto var(--space-l);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: var(--space-xs) var(--space-l);
+    text-decoration: none;
+    box-shadow: 4px 4px 0 rgb(0 0 0 / 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cta:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgb(0 0 0 / 0.45);
+  }
+
+  .cta-ghost {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  /* ---- floors ---- */
+  .floors {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+
+  .floor {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+    padding: var(--space-m);
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: var(--space-s);
+  }
+
+  .floor-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+  }
+
+  .floor-num {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: 0 0 14px rgb(255 199 46 / 0.3);
+  }
+
+  .floor-head h3 {
+    font-size: var(--step-1);
+  }
+
+  .floor-head h3::before {
+    /* the red guide arrows from the Pool Rooms */
+    content: '▸ ';
+    color: var(--hazard-red, #d64545);
+  }
+
+  .floor-blurb {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  /* ---- community escapes ---- */
+  .runs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: var(--space-l);
+    align-items: start;
+  }
+
+  .run-times {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .run-times li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-s);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+    padding: var(--space-s) var(--space-m);
+  }
+
+  .run-times li:first-child {
+    border-left-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-raised));
+  }
+
+  .run-times li:not(:first-child) {
+    border-left-color: var(--accent-2);
+  }
+
+  .run-place {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--accent);
+  }
+
+  .run-team {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    overflow-wrap: anywhere;
+  }
+
+  .run-time {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--text);
+  }
+
+  /* ---- team PERL ---- */
+  .perl {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: var(--space-s);
+  }
+
+  .perl li {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-raised);
+    padding: var(--space-m);
+    display: grid;
+    gap: 2px;
+    justify-items: start;
+  }
+
+  .perl-letter {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: 0 0 14px rgb(255 199 46 / 0.3);
+  }
+
+  .perl strong {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+  }
+
+  .perl-role {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .music-note {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    margin-top: var(--space-m);
+    max-width: 46rem;
+  }
+</style>
